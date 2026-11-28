@@ -51,13 +51,20 @@ class HybridRuntimeQualification(unittest.TestCase):
             import sys
             from vrs_operations import Operations
             from vrs_desktop_api import page_evidence_summary
+            from vrs_diagnostics import Profiler
+            import psutil
+            def report_phase(name,profiler,pages):
+                value=profiler.report();value.update(stage=name,pages=pages,scope='pinned real source; synthetic unapproved inventory; qualification process',backend='cpu')
+                print('RC2_05_PHASE_PROFILE '+json.dumps(value,sort_keys=True),flush=True)
             ops=Operations(root);ops.save_settings(dict(ops.settings(),evidence_mode='hybrid'))
             ops.save_ops(dict(cpu_threads=2,ram_mib=0,disk_mib=0))
             file('run.json',manifest)
             run=ops.command(sys.executable,'register','run.json')['run_id']
             app=Runtime(root,hybrid_evidence=True)
             self.assertEqual(app.register(manifest),run)
-            self.assertEqual(app.sweep(),[dict(run_id=run,stage='script_regions',control='READY',reason='NONE')])
+            with Profiler() as region_profile:
+                self.assertEqual(app.sweep(),[dict(run_id=run,stage='script_regions',control='READY',reason='NONE')])
+            report_phase('script_regions',region_profile,[1,4,12,127,214])
             print('script_regions completed',round(time.perf_counter()-start,2),flush=True)
             checkpoint=app.ledger.checkpoint
             def stop_after_real_page(*args):
@@ -66,8 +73,9 @@ class HybridRuntimeQualification(unittest.TestCase):
                 data=c.load(c.artifact(root,cp['artifact']))
                 if len(data['pages'])==2:
                     app.stop.set()
-            with patch.object(app.ledger,'checkpoint',side_effect=stop_after_real_page):
+            with Profiler() as first_segment_profile,patch.object(app.ledger,'checkpoint',side_effect=stop_after_real_page):
                 result=app.sweep()
+            report_phase('glyph_segmentation_before_checkpoint',first_segment_profile,[1,4])
             self.assertEqual(result[0]['control'],'STOP_REQUESTED',result)
             status=app.ledger.status(run)
             self.assertFalse(status['locked'])
@@ -93,8 +101,9 @@ class HybridRuntimeQualification(unittest.TestCase):
             def observe(run,stage,page,source,attempt):
                 calls.append(page)
                 return original(run,stage,page,source,attempt)
-            with patch.object(resumed,'_page',side_effect=observe):
+            with Profiler() as resumed_segment_profile,patch.object(resumed,'_page',side_effect=observe):
                 result=resumed.sweep()
+            report_phase('glyph_segmentation_after_resume',resumed_segment_profile,[12,127,214])
             self.assertEqual(result[0]['control'],'READY',result)
             self.assertEqual(calls,[12,127,214])
             status=resumed.ledger.status(run)
@@ -185,11 +194,18 @@ class HybridRuntimeQualification(unittest.TestCase):
                 with fitz.open(root/'source.pdf') as doc:qt_page,_=ink.native_page(doc[3])
                 qt_view.display(qt_page,None);qt_app.processEvents()
             try:
-                session=ops.start(sys.executable)
+                managed_started=time.perf_counter();session=ops.start(sys.executable)
                 self.assertEqual(session['evidence_mode'],'hybrid')
+                measured_process=psutil.Process(session['pid']);first_cpu=None;last_cpu=None;peak_worker_rss=None;sample_count=0;sample_errors=0;locked_samples=0
                 deadline=time.monotonic()+600
                 while time.monotonic()<deadline:
                     job=next(x for x in ops.jobs() if x['id']==run)
+                    try:
+                        usage=measured_process.cpu_times();cpu=usage.user+usage.system;rss=measured_process.memory_info().rss
+                        if first_cpu is None:first_cpu=cpu
+                        last_cpu=cpu;peak_worker_rss=max(peak_worker_rss or 0,rss);sample_count+=1
+                        locked_samples+=int(job['locked'] and job['stage']=='glyph_classification')
+                    except (psutil.Error,OSError):sample_errors+=1
                     if job['control'] in ('BLOCKED','PAUSED','CANCELLED'):break
                     self.assertEqual(ops.session()['state'],'RUNNING')
                     if qt_view is not None and job['locked'] and job['stage']=='glyph_classification' and len(qt_samples)<60:
@@ -201,6 +217,8 @@ class HybridRuntimeQualification(unittest.TestCase):
                         if current['locked'] and current['stage']=='glyph_classification' and cpu_delta>0:qt_samples.extend(batch);qt_cpu.append(cpu_delta)
                     time.sleep(.1 if qt_view is not None else .5)
                 self.assertEqual((job['control'],job['stage'],job['reason']),('BLOCKED','exception_review','REVIEW_PENDING'),job)
+                wall=time.perf_counter()-managed_started
+                print('RC2_05_MANAGED_PROFILE '+json.dumps(dict(scope='worker start through durable review queue; includes scheduling and queue creation, not pure classifier latency',backend='cpu',cpu_threads=2,wall_seconds=wall,candidates=expected_total,candidates_per_wall_second=expected_total/wall,observed_worker_cpu_seconds=None if first_cpu is None else max(0,last_cpu-first_cpu),sampled_worker_rss_max_bytes=peak_worker_rss,samples=sample_count,sample_errors=sample_errors,locked_classification_samples=locked_samples,scientific_status='UNADJUDICATED')),flush=True)
                 q=ops.review(run,limit=1)
                 self.assertEqual(q['snapshot']['pending'],expected_total)
                 self.assertEqual(q['snapshot']['resolved'],0)
