@@ -1,8 +1,8 @@
 # RC2-04/12 — acceptance disposition, 2026-11-28
 
-**Disposition: BLOCKED for unconditional acceptance and default-launcher activation.**
+**Disposition: BLOCKED for unconditional technical acceptance on native owner hardware; licensing responsibility transferred to owner.**
 No generic PARTIAL/IN_PROGRESS status for this work package. This is not a PASS claim.
-Engineering scope frozen. The newly committed closure changes need exact CI; a regression is a bug, not an excuse to extend scope. No requirement is waived, and the RC2-02h scientific gate remains binding.
+Engineering scope frozen. The newly committed closure changes need exact CI; a regression is a bug, not an excuse to extend scope. Technical and scientific requirements remain binding; the owner has transferred license clearance outside the internal engineering workflow.
 
 ## Exact verified baseline
 Commit ad9f05af9840debfbda52aaa0c32c9254a6336b0: six workflows SUCCESS:
@@ -24,7 +24,8 @@ Qt opt-in Windows tray: local VRS icon, open/review, start/stop/single eligible 
 | Native Qt Windows geometry, keyboard, mixed monitor | BLOCKED_OWNER_HARDWARE | On owner target at 100/125/150/200% OS scaling, capture effective work area, actual viewport, primary button bounds, keyboard-only identification, dialogs and mixed-monitor transition. Do not substitute Qt environment scaling for physical monitor evidence. |
 | Performance full acceptance | BLOCKED_OWNER_HARDWARE | Run exact locked UI with representative active CPU/CUDA worker; record p50/p95/max and stalls, cache state, hardware and actual worker phase. Original 100/200/300/150/100/200 ms budgets remain unchanged. Include cold start/RSS and next cached glyph. |
 | Native lifecycle/tray and dialog behavior | BLOCKED_OWNER_HARDWARE | RC2-06/07/08/09 retain native acceptance: no visible console, redirected dialogs, actual hide/show, notification display/no focus theft and quiet-hours behavior; start/stop/restart/recovery. |
-| Native Qt redistribution/license approval and standard activation | BLOCKED_LICENSE_REVIEW | See exact wheel review below. Keep explicit developer/qualified candidate Qt entrypoint and Tk default/fallback; do not switch before parity and clearance. |
+| Qt licensing and redistribution clearance | OWNER_EXTERNAL | See exact wheel review below. License clearance is handled externally by the owner, not an internal engineering blocker. No binary redistribution approval inferred. |
+| Standard Qt activation | TECHNICAL_GATE | Verify exact regression and technical parity, keep explicit Tk fallback; no longer blocked by internal license review. |
 
 ## Exact Qt wheel license evidence
 Source: GitHub Actions run 46182349051, CPU artifact 15278620955, report vrs-native-cpu.json, component_license_inventory, plan SHA256 6f5dd5a824d743bc784084f4487a49ada3ffec102c8d9bf00737cb07aef8881c. No raw research data in this evidence. The wheel hashes match the published PyPI Windows x64 release files.
@@ -34,7 +35,7 @@ Source: GitHub Actions run 46182349051, CPU artifact 15278620955, report vrs-nat
 | pyside6_essentials-6.11.3-cp310-abi3-win_amd64.whl | ea61687d2c27f8cc7a851c259481be1001dbffa3bebacea4491d9905e7a5d0cf | 239 | LicenseRef-Qt-Commercial.txt |
 | shiboken6-6.11.3-cp310-abi3-win_amd64.whl | 1d38919492d08417b7579ad077bc81110d05183d21eb21d66316bc556140a8a3 | 13 | LicenseRef-Qt-Commercial.txt |
 
-Both reports show empty declared_license_expression and hashed legacy License metadata, one inventoried license file each. This does **not** establish that these public wheels are commercial-only; official package descriptions offer open-source alternatives. It does establish that this inventory is insufficient to approve redistribution. Exact corresponding source, applicable module/third-party notice texts, replacement/relinking rights and obligations, native component security and owner disposition remain mandatory. Similar notice questions have been raised upstream (PYSIDE-3485, different release); not an authoritative answer for these two hashes. Do not invent a commercial entitlement or change license by editing metadata.
+Both reports show empty declared_license_expression and hashed legacy License metadata, one inventoried license file each. This does **not** establish that these public wheels are commercial-only; official package descriptions offer open-source alternatives. It does establish that this inventory is insufficient to approve redistribution. Exact corresponding source, applicable module/third-party notice texts, replacement/relinking rights and obligations are external owner matters. Native component security remains an internal technical gate. Similar notice questions have been raised upstream (PYSIDE-3485, different release); not an authoritative answer for these two hashes. Do not invent a commercial entitlement or change license by editing metadata.
 
 Primary references (checked 2026-11-28):
 - https://pypi.org/project/PySide6-Essentials/6.11.3/
@@ -45,3 +46,7 @@ Primary references (checked 2026-11-28):
 - https://www.mail-archive.com/pyside%40qt-project.org/msg03212.html
 
 Keep Qt dynamically imported, separate wheels, no Qt binaries embedded in source-only patch. No bundled binary redistribution approval. Existing explicit approved portable lock and rollback remain intact. Do not produce or distribute any RC2 patch before RC2-02h PASS. The disposition records blockers, not a new architecture, scope change, waiver, legal opinion, or claim of complete RC2 acceptance.
+
+## Binding owner decision
+
+**Owner decision — 2026-11-28:** The repository owner explicitly assumes external handling of Qt/PySide6/Shiboken licensing. Remove license review as a prerequisite for internal engineering, technical qualification and selection of the Qt standard UI. This is a transfer of responsibility, not a finding of license compliance, a commercial entitlement, or permission to redistribute third-party binaries. Preserve the exact wheel hashes, notices, license inventory and SBOM; no deletion or alteration of license materials. Native component security, functional parity, regression and target-hardware acceptance remain unchanged. Any actual public binary redistribution remains subject to the owner's external resolution. RC2-02h PASS remains mandatory before RC2-10 and the cumulative patch.
