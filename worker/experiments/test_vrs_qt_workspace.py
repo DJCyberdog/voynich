@@ -18,7 +18,11 @@ class WorkspaceTests(unittest.TestCase):
         from unittest.mock import patch
         f=fixtures.RuntimeTests();self.addCleanup(f.doCleanups)
         with patch.object(tempfile,'tempdir',str(Path(tempfile.gettempdir()).resolve())):f.setUp()
+        from PIL import Image
         run=f.run_to_review();api=Operations(f.root);db=ReadLedger(f.root).db;before=sha(db)
+        image=f.root/'glyph.png';Image.new('RGB',(20,30),'white').save(image)
+        catalog=f.file('guided-catalog.json',dict(schema=1,preview=True,schemes=[dict(id='Eva-',name='EVA',version='fixture',source='synthetic',coverage='subset',entries=[dict(label='a',samples=[dict(file=image.name,sha256=sha(image),source='fixture page')])])]))
+        cfg=api.settings();cfg.update(reviewer='fixture',interpreter=sys.executable,catalog=catalog['path']);api.save_settings(cfg)
         app=W.QApplication.instance() or W.QApplication([])
         window=Workspace(api);window.show()
         def settle(status=False):
@@ -45,6 +49,12 @@ class WorkspaceTests(unittest.TestCase):
             self.assertEqual(api.settings()['theme'],'light');self.assertEqual(window.nav_buttons['Overview'].text(),'Overview')
             window.navigate('Review');settle();self.assertIs(window.canvas,canvas);self.assertEqual(window.item['id'],item)
             self.assertTrue(window.toolbar.isVisible())
+            window.navigate('Identify');settle();g=window.guided
+            g.scheme_box.setCurrentText('Eva-');settle();self.assertEqual(len(g.tiles),1);self.assertFalse(g.draft.isEnabled());self.assertFalse(g.tiles[0][1].isChecked())
+            g.tiles[0][1].click();self.assertEqual(window.maps['Eva-'][1].currentData(),'a');self.assertFalse(g.draft.isEnabled());self.assertEqual(window.maps['STA1'][0].currentText(),'unreviewed')
+            g.scheme_box.setCurrentText('STA1');settle();self.assertEqual(len(g.tiles),0);g.unknown.click();self.assertTrue(g.draft.isEnabled());self.assertEqual(window.maps['STA1'][0].currentText(),'unknown')
+            g.draft.click();settle();self.assertEqual(len(api.candidate_drafts(window.item,window.queue['snapshot'])),1)
+            window.navigate('Review');settle();self.assertEqual(window.maps['Eva-'][1].currentData(),'a');self.assertEqual(window.maps['STA1'][0].currentText(),'unknown')
             self.assertEqual(sha(db),before);self.assertEqual(f.app.ledger.outbox(),[])
             window.resize(1024,650);app.processEvents()
             print('QT_WORKSPACE_GEOMETRY',window.width(),window.height(),window.review_panel.width(),window.review_panel.height(),flush=True)

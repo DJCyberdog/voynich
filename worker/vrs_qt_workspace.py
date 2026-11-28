@@ -8,6 +8,7 @@ import time
 from pathlib import Path
 from PySide6 import QtCore as C, QtGui as G, QtWidgets as W
 from vrs_qt_desktop import ReviewWindow,Task
+from vrs_qt_guided import Guided
 from vrs_operations import Operations
 from vrs_ui_format import human,gpu_telemetry,log_line,status_fields
 from vrs_portable_logs import records,LEVELS,MODULES
@@ -25,7 +26,7 @@ DE={'Overview':'Übersicht','Review':'Review','Sources':'Quellen','Evidence':'Ev
     'Compact scientific workspace':'Kompakter Forschungsarbeitsplatz','Settings saved':'Einstellungen gespeichert',
     'Select a run first':'Zuerst einen Run auswählen','Loading…':'Laden…','Local status unavailable':'Lokaler Status nicht verfügbar',
     'Dark':'Dunkel','Light':'Hell','Import local source':'Lokale Quelle importieren','Source role':'Quellenrolle',
-    'Pending / sending / sent':'Offen / Versand / gesendet','Scientific status: UNADJUDICATED':'Wissenschaftlicher Status: UNADJUDICATED'}
+    'Identify':'Zeichen erkennen','Pending / sending / sent':'Offen / Versand / gesendet','Scientific status: UNADJUDICATED':'Wissenschaftlicher Status: UNADJUDICATED'}
 
 
 def read_status(api):
@@ -47,9 +48,11 @@ class Workspace(ReviewWindow):
         nav=W.QHBoxLayout();self.nav_group=W.QButtonGroup(self);self.nav_group.setExclusive(True);self.nav_buttons={}
         for i,name in enumerate(NAV,1):
             b=self.button(name,lambda n=name:self.navigate(n));b.setCheckable(True);b.setShortcut(G.QKeySequence(f'Ctrl+{i}'));self.nav_group.addButton(b);nav.addWidget(b);self.nav_buttons[name]=b
+        self.identify_button=self.button('Identify',lambda:self.navigate('Identify'));self.identify_button.setCheckable(True);self.identify_button.setShortcut(G.QKeySequence('Ctrl+8'));self.nav_group.addButton(self.identify_button);nav.addWidget(self.identify_button);self.nav_buttons['Identify']=self.identify_button
         outer.addLayout(nav)
         self.stack=W.QStackedWidget();outer.addWidget(self.stack,1)
         self.pages['Review']=review;self.stack.addWidget(review)
+        self.guided=Guided(self);self.pages['Identify']=self.guided;self.stack.addWidget(self.guided)
         self.overview_table=self.run_page('Overview','Research runs',False)
         self.jobs_table=self.run_page('Jobs','Read-only local operations',True)
         self.source_page();self.evidence_page();self.logs_page();self.settings_page()
@@ -120,7 +123,7 @@ class Workspace(ReviewWindow):
         for w,key in self.buttons:w.setText(self.tr_label(key))
         for table,headers in self.tables:table.setHorizontalHeaderLabels([self.tr_label(x) for x in headers])
         self.theme_choice.setItemText(0,self.tr_label('Dark'));self.theme_choice.setItemText(1,self.tr_label('Light'))
-        self.log_query.setPlaceholderText(self.tr_label('Filter'));self.render_metrics(self.status_value)
+        self.log_query.setPlaceholderText(self.tr_label('Filter'));self.render_metrics(self.status_value);self.guided.retranslate()
     def apply_theme(self,theme):
         bg,panel,fg,edge,accent=('#101820','#1b2934','#e4edf3','#3d5261','#57d7c3') if theme=='dark' else ('#f4f6f8','#ffffff','#172b38','#c9d4dc','#147d75')
         app=W.QApplication.instance();palette=G.QPalette()
@@ -133,7 +136,22 @@ class Workspace(ReviewWindow):
             self.nav_buttons[self.active].setChecked(True);self.statusBar().showMessage(self.tr_label('Loading…'));return
         self.active=name;self.stack.setCurrentWidget(self.pages[name]);self.nav_buttons[name].setChecked(True)
         self.toolbar.setVisible(name=='Review');self.vector_toolbar.setVisible(name=='Review')
-        if refresh and name!='Review':self.refresh_page(name)
+        if name=='Identify':self.guided.sync();self.guided.load_tiles()
+        elif refresh and name!='Review':self.refresh_page(name)
+    def work(self,fn,callback):
+        started=super().work(fn,callback)
+        if started and hasattr(self,'guided'):self.guided.update_decisions()
+        return started
+    @C.Slot(object,object)
+    def finished(self,result,error):
+        super().finished(result,error)
+        if hasattr(self,'guided'):self.guided.update_decisions()
+    def crop_loaded(self,result):
+        super().crop_loaded(result)
+        if hasattr(self,'guided') and self.active=='Identify':self.guided.sync();self.guided.load_tiles()
+    def clear_candidate(self):
+        super().clear_candidate()
+        if hasattr(self,'guided'):self.guided.sync()
     def refresh_page(self,name):
         if self.task is not None:return
         if name=='Overview':self.work(self.api.runs,lambda rows:self.fill_runs(self.overview_table,rows,False))

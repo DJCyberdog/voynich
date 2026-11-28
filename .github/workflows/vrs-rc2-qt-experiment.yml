@@ -6,6 +6,7 @@ on:
       - 'worker/experiments/rc2_ui_framework.py'
       - 'worker/vrs_qt_desktop.py'
       - 'worker/vrs_qt_workspace.py'
+      - 'worker/vrs_qt_guided.py'
       - 'worker/experiments/test_vrs_qt_workspace.py'
       - 'worker/vrs_ui_format.py'
       - 'worker/experiments/test_vrs_qt_desktop.py'
