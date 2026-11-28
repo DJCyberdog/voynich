@@ -71,3 +71,49 @@ def compare(batches, inventories, models, *, device='cpu', repeats=3):
                 cpu_gpu_parity='VERIFIED' if device=='cuda' else 'NOT_RUN',
                 median_seconds={mode:statistics.median(x['seconds'] for x in measurements if x['mode']==mode) for mode in ('legacy','prepared')},
                 measurements=measurements)
+
+
+def compare_cpu_page(manifest, proposals, open_crop, inventories, models):
+    """Streaming full-page CPU parity, one crop and <=64 feature rows at a time.
+
+    Both paths see exactly the same verified decoded RGB crop and batch order.
+    Alternate which path runs first. Include one-time prepared model setup;
+    exclude file I/O and comparison from both timing totals. No persistent cache.
+    """
+    import torch
+    import glyphs as g
+    import numpy as np
+    if len(manifest['regions'])!=len(proposals):
+        raise ValueError('Region denominator mismatch')
+    count=batches=0;legacy_seconds=prepared_seconds=0.
+    start=time.perf_counter()
+    with torch.inference_mode():
+        prototypes={n:torch.tensor(p,dtype=torch.float32,device='cpu') for n,p in models.items()}
+    setup=time.perf_counter()-start
+    def prepared(im,boxes):
+        with torch.inference_mode():
+            features=torch.from_numpy(np.stack([g.feature(im.crop(b)) for b in boxes]))
+            rows=[{} for _ in boxes]
+            for name,proto in prototypes.items():
+                for row,(i,d,gap) in zip(rows,g.classify(features,proto)):
+                    row[name]=dict(label=inventories[name][0][i],distance=d,margin=gap)
+            return rows
+    for region,proposal in zip(manifest['regions'],proposals):
+        if region['id']!=proposal['id']:raise ValueError('Region order mismatch')
+        if not proposal['boxes']:continue
+        with open_crop(region) as im:
+            for offset in range(0,len(proposal['boxes']),64):
+                boxes=proposal['boxes'][offset:offset+64]
+                results={}
+                for mode in ('legacy','prepared') if batches%2==0 else ('prepared','legacy'):
+                    start=time.perf_counter()
+                    results[mode]=rec.classify(boxes,im,inventories,models) if mode=='legacy' else prepared(im,boxes)
+                    elapsed=time.perf_counter()-start
+                    if mode=='legacy':legacy_seconds+=elapsed
+                    else:prepared_seconds+=elapsed
+                if len(results['legacy'])!=len(boxes) or results['legacy']!=results['prepared']:
+                    raise ValueError('Full page CPU parity failed')
+                count+=len(boxes);batches+=1
+    return dict(scope='FULL_PAGE_STREAMING_CPU_SCORING',scientific_status='UNADJUDICATED',backend='cpu',
+                candidates=count,batches=batches,legacy_seconds=legacy_seconds,prepared_seconds=prepared_seconds+setup,
+                prepared_setup_seconds=setup,exact_output_parity=True,torch_threads=torch.get_num_threads())

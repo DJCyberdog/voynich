@@ -584,3 +584,5 @@ Exact 0e450a0: PR 46187673526 SUCCESS, CPU 46187672688 SUCCESS (61 tests includi
 RC2-05: baseline instrumentation submitted; no changes to runtime scientific algorithms or Qt implementation.
 
 **RC2-05 preparation experiment:** isolated bounded prepared model tensors and shared CPU/GPU feature extraction comparator; exact frozen output equality, unchanged CPU/GPU parity; deterministic real-source sample, alternating timings and phase breakdown. Production Runtime/recognition unchanged; no GPU measurement or speedup asserted. Existing CPU and portable checks remain binding.
+
+**RC2-05 verified baseline:** e2880ae all four hosted SUCCESS; real source 17,516 candidates, CPU managed start-to-review 52.287 s, segmentation 89.103 s combined, prepared comparator 36 actual candidates exact parity and 1.47–1.57x median microbenchmark speed. Expand to streaming full page parity and timing, split raster replay/sidecar validation; no production activation or CUDA claim. See [RC2-05 evidence](VRS-RC2-05.md).

@@ -117,7 +117,9 @@ class HybridRuntimeQualification(unittest.TestCase):
                 value=load_page(c.artifact(root,row['proposals']))
                 mp=c.artifact(root,value['source']); m=load_page(mp)
                 # Recompute the unchanged raster baseline from original receipt crops.
+                raster_started=time.perf_counter()
                 legacy,lineage=segmentation.generate(m,lambda region:Image.open(mp.parent/region['file']))
+                print('RC2_05_RASTER_REPLAY '+json.dumps(dict(page=row['page'],seconds=time.perf_counter()-raster_started,candidates=row['candidates'],scope='legacy raster generation and lineage assembly')),flush=True)
                 self.assertEqual(legacy,value['regions'])
                 self.assertEqual(lineage,value['dedup'])
                 # Frozen, bounded real crop sample; experimental scoring only.
@@ -136,7 +138,17 @@ class HybridRuntimeQualification(unittest.TestCase):
                         profile=compare_prepared(batches,inv,models,device=os.environ.get('VRS_RC2_COMPUTE_PROBE_DEVICE','cpu'),repeats=3)
                         profile.update(page=row['page'],source_sha256=source['sha256'],sample='deterministic bounded region positions; no corpus estimate')
                         print('RC2_05_PREPARED_COMPARATOR '+json.dumps(profile,sort_keys=True),flush=True)
+                from vrs_rc2_compute_probe import compare_cpu_page
+                inv,models,_,_=recognition_inputs(root,manifest)
+                def verified_crop(region):
+                    return Image.open(c.artifact(root,dict(path=(mp.parent/region['file']).relative_to(root).as_posix(),sha256=region['sha256'])))
+                full=compare_cpu_page(m,legacy,verified_crop,inv,models)
+                self.assertEqual(full['candidates'],row['candidates'])
+                full.update(page=row['page'],source_sha256=source['sha256'])
+                print('RC2_05_FULL_CPU_COMPARATOR '+json.dumps(full,sort_keys=True),flush=True)
+                verify_started=time.perf_counter()
                 evidence=hybrid.validate_ref(root,value,m,expected_source=source,required=True)
+                print('RC2_05_HYBRID_VALIDATION '+json.dumps(dict(page=row['page'],seconds=time.perf_counter()-verify_started,scope='persisted sidecar geometry validation; not generation')),flush=True)
                 self.assertEqual(evidence['comparison']['legacy'],row['candidates'])
                 self.assertEqual(evidence['scientific_status'],'UNADJUDICATED')
                 self.assertFalse(evidence['exclusion_authorized'])
