@@ -164,22 +164,22 @@ class Guided(W.QWidget):
         if not any(n==label and valid for n,_,valid in self.tiles):return
         state,combo=o.maps[self.scheme];index=combo.findData(label)
         if index<0:return
-        o.kind.setCurrentText('glyph');combo.setCurrentIndex(index);state.setCurrentText('mapped');self.update_decisions()
+        o.kind.set_token('glyph');combo.setCurrentIndex(index);state.set_token('mapped');self.update_decisions()
     def mark_unknown(self):
         o=self.owner
         if o.task is not None or self.scheme not in o.maps:return
-        o.kind.setCurrentText('glyph');state,combo=o.maps[self.scheme];combo.setCurrentIndex(0);state.setCurrentText('unknown');self.update_decisions()
+        o.kind.set_token('glyph');state,combo=o.maps[self.scheme];combo.setCurrentIndex(0);state.set_token('unknown');self.update_decisions()
     def set_kind(self,kind):
         if self.owner.task is not None or self.identity is None:return
-        self.owner.kind.setCurrentText(kind);self.update_decisions()
+        self.owner.kind.set_token(kind);self.update_decisions()
     def update_decisions(self):
-        o=self.owner;kind=o.kind.currentText();ready=self.identity is not None and o.task is None
-        complete=ready and bool(o.reviewer.text().strip()) and (kind!='glyph' or all(s.currentText() in ('unknown','absent') or (s.currentText()=='mapped' and l.currentData() is not None) for s,l in o.maps.values()))
-        self.decisions.setText(self.text('Disposition')+': '+(self.text({'deferred':'Later','false_positive':'NotSign','compound':'Compound'}[kind]) if kind!='glyph' else ' · '.join(n+': '+(str(l.currentData()) if s.currentText()=='mapped' else self.text('Unknown') if s.currentText()=='unknown' else self.text('Incomplete') if s.currentText()=='unreviewed' else s.currentText()) for n,(s,l) in o.maps.items()))+'\n'+self.text('Confirm'))
+        o=self.owner;kind=o.kind.token();ready=self.identity is not None and o.task is None
+        complete=ready and bool(o.reviewer.text().strip()) and (kind!='glyph' or all(s.token() in ('unknown','absent') or (s.token()=='mapped' and l.currentData() is not None) for s,l in o.maps.values()))
+        self.decisions.setText(self.text('Disposition')+': '+(self.text({'deferred':'Later','false_positive':'NotSign','compound':'Compound'}[kind]) if kind!='glyph' else ' · '.join(n+': '+(str(l.currentData()) if s.token()=='mapped' else self.text('Unknown') if s.token()=='unknown' else self.text('Incomplete') if s.token()=='unreviewed' else s.token()) for n,(s,l) in o.maps.items()))+'\n'+self.text('Confirm'))
         for b,k in ((self.later,'deferred'),(self.not_sign,'false_positive'),(self.compound,'compound')):b.setChecked(kind==k);b.setEnabled(ready)
         for label,b,valid in self.tiles:
             b.setEnabled(ready and valid)
-            b.setChecked(kind=='glyph' and self.scheme in o.maps and o.maps[self.scheme][0].currentText()=='mapped' and o.maps[self.scheme][1].currentData()==label)
+            b.setChecked(kind=='glyph' and self.scheme in o.maps and o.maps[self.scheme][0].token()=='mapped' and o.maps[self.scheme][1].currentData()==label)
         self.unknown.setEnabled(ready and self.scheme in o.maps);self.scheme_box.setEnabled(ready);self.reviewer.setEnabled(ready)
         self.all_button.setEnabled(ready);self.prev.setVisible(not self.show_all);self.next.setVisible(not self.show_all)
         self.prev.setEnabled(ready and not self.show_all and self.offset>0);self.next.setEnabled(ready and not self.show_all and self.offset+self.PAGE<getattr(self,'total',0))

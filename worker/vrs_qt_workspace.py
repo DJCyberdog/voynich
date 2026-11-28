@@ -148,7 +148,7 @@ class Workspace(ReviewWindow):
         for w,key in self.buttons:w.setText(self.tr_label(key))
         for table,headers in self.tables:table.setHorizontalHeaderLabels([self.tr_label(x) for x in headers])
         self.theme_choice.setItemText(0,self.tr_label('Dark'));self.theme_choice.setItemText(1,self.tr_label('Light'))
-        self.log_query.setPlaceholderText(self.tr_label('Filter'));self.render_metrics(self.status_value);self.guided.retranslate()
+        self.log_query.setPlaceholderText(self.tr_label('Filter'));self.render_metrics(self.status_value);self.guided.retranslate();self.retranslate_review()
     def apply_theme(self,theme):
         bg,panel,fg,edge,accent=('#101820','#1b2934','#e4edf3','#3d5261','#57d7c3') if theme=='dark' else ('#f4f6f8','#ffffff','#172b38','#c9d4dc','#147d75')
         app=W.QApplication.instance();palette=G.QPalette()

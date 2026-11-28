@@ -194,7 +194,12 @@ class HybridRuntimeQualification(unittest.TestCase):
                 self.assertEqual(counts,dict(total=expected_total,accepted=0,abstained=expected_total,failed=0))
                 # Actual persisted queue identity + source/crop replay + native sidecar.
                 # Use predetermined sampled page offsets, not cherry-picked successful views.
-                offset=0;checked=0;zone_checked=0
+                offset=0;checked=0;zone_checked=0;qt_checked=0
+                qt_view=None
+                if os.environ.get('VRS_RC2_QT_REPLAY')=='1':
+                    from PySide6 import QtWidgets as W,QtCore as C
+                    from vrs_qt_desktop import ManuscriptView
+                    qt_app=W.QApplication.instance() or W.QApplication([]);qt_view=ManuscriptView();qt_view.resize(900,650);qt_view.show();qt_app.processEvents()
                 for row in data['pages']:
                     if row['candidates']:
                         sample=ops.review(run,offset=offset,limit=1)['items'][0]
@@ -208,12 +213,27 @@ class HybridRuntimeQualification(unittest.TestCase):
                         self.assertTrue(all(z['status']=='UNRESOLVED' and 0<=z['box'][0]<z['box'][2]<=page.width and 0<=z['box'][1]<z['box'][3]<=page.height for z in context['zones']))
                         print(json.dumps(dict(context_page=row['page'],source_region_replay='PASS',zone_proposals=len(context['zones']),alignment='UNKNOWN')),flush=True)
                         zone_checked+=1
+                        if qt_view is not None:
+                            qt_view.display(page,absolute,context);qt_app.processEvents()
+                            self.assertEqual(sum(i.data(0)=='zone-proposal' for i in qt_view.scene_object.items()),len(context['zones']))
+                            self.assertEqual(sum(i.data(0)=='source-region' for i in qt_view.scene_object.items()),1)
+                            rect=qt_view.target.rect();self.assertEqual((rect.left(),rect.top(),rect.right(),rect.bottom()),tuple(absolute));qt_view.locate();self.assertEqual(qt_view.factor,4.)
                         del page,crop
                         for mask in hybrid.MASKS:
                             result=ops.vector_context(sample,mask)
                             self.assertEqual(result[4]['page_evidence']['page'],row['page'])
                             checked+=1
+                            if qt_view is not None:
+                                for layer in ('contours','skeleton','splits','pairs','compounds'):
+                                    qt_view.display(*result[:2],vectors=result,layer=layer);qt_app.processEvents()
+                                    box=result[1];rect=qt_view.target.rect();self.assertEqual((rect.left(),rect.top(),rect.right(),rect.bottom()),tuple(box))
+                                    expected=len(result[2]) if layer=='contours' else len(result[4]['skeleton']) if layer=='skeleton' else len(result[4]['hypotheses'][layer][0][1]) if result[4]['hypotheses'][layer] else 0
+                                    tag='vector-evidence' if layer in ('contours','skeleton') else 'vector-hypothesis'
+                                    if layer in ('contours','skeleton'):expected=sum(len(path)>=2 for path in (result[2] if layer=='contours' else result[4]['skeleton']))
+                                    self.assertEqual(sum(i.data(0)==tag for i in qt_view.scene_object.items()),expected);qt_checked+=1
                     offset+=row['candidates']
+                if qt_view is not None:
+                    self.assertEqual(qt_checked,checked*5);qt_view.close();qt_app.processEvents();print(json.dumps(dict(qt_real_source_vector_layers=qt_checked,qt_real_source_page_zones=zone_checked,scientific_status='UNADJUDICATED')),flush=True)
                 self.assertEqual(checked,3*sum(bool(row['candidates']) for row in data['pages']))
                 self.assertEqual(zone_checked,sum(bool(row['candidates']) for row in data['pages']))
                 item=q['items'][0]

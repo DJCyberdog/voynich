@@ -17,7 +17,7 @@
     "REGIONS.md": "70e2cdf1ff29e8729990aaa9f0469d46312b0815",
     "REVIEW_CLIENT.md": "6ecd3987bef563240edd07f452e8ecfad0292314",
     "Repair.bat": "a29051366513b110cd650598d0893e7750041eda",
-    "Roadmap.md": "d9d1aebb027da99e383efc9bb674794f85a44a7d",
+    "Roadmap.md": "e7643d0f8373ef97371e29cfac829a41e857ebf2",
     "Setup-Auto.ps1": "bfc4b3a6197d3167e88d3995f6e48c5dcae1651c",
     "Setup.bat": "ef4cde60b742b08288c3a091c6a4f8b77783f298",
     "Start.bat": "cf875983f7f2c777197c7a7c4952eafee2ec695f",
@@ -132,7 +132,7 @@
     "test_vrs_hybrid_alternatives.py": "c47b491dc26586eb092692f56840627f53180d97",
     "test_vrs_hybrid_grouping.py": "e8a6297d83d17ee80f7fd5c9a4d8f4023e699b44",
     "test_vrs_hybrid_page.py": "ad08709baa5ae36bfc0ee45b6b1b3cc1569acd0e",
-    "test_vrs_hybrid_runtime_private.py": "b53c4ee6fa2985132054b914d0da1eda06e910df",
+    "test_vrs_hybrid_runtime_private.py": "fe29608644d5685f7069a9bf5ae74425db1e3da3",
     "test_vrs_hybrid_storage.py": "7744b1876b69f18ada9c4c4d76ddc58996afcba3",
     "test_vrs_inference.py": "c5aa5dc13c260e508804be3020a0a2581c01cfab",
     "test_vrs_ink.py": "b9ba7d0c6ba9711d7cc39cc1c542b3a5464ba522",
@@ -234,9 +234,9 @@
     "vrs_worker_log.py": "fd16b56bcb3087896a379c31a57096752bd03bd8",
     "vrs_workstation.py": "555ea9079b0b532b9f9ec9bfadf72885856ffc8b",
     "worker.py": "0dee413c5031c7397bab7b2ac38cdba46d7a84f1",
-    "vrs_qt_desktop.py": "8f061b1e7b7187bb6375eab766c797237d46b655",
-    "vrs_qt_workspace.py": "5be7c55a8af94e7a57a0667fa274c8af0183e61a",
-    "vrs_qt_guided.py": "41fdafa397cda312c171e188ca9ffa3dede4dea2",
-    "VRS-RC2-04-12.md": "68ed2b5be1c62874083a5aab7fc45887ace348f7"
+    "vrs_qt_desktop.py": "a4b3431886c6930d926fbdba6f9da04660f55954",
+    "vrs_qt_workspace.py": "633e1bf304b50f264b4132e681c703e73e3e30b4",
+    "vrs_qt_guided.py": "d153006bbeb9a823d0a52552d1dad0105072f560",
+    "VRS-RC2-04-12.md": "bfc8034bfe50a9b95cd0641e90c811ca1cec8172"
   }
 }

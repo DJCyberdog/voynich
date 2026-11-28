@@ -9,6 +9,95 @@ from PySide6 import QtCore as C, QtGui as G, QtWidgets as W
 from vrs_desktop_api import Desktop
 
 
+REVIEW_DE={
+    "Reference panel": "Referenzbereich",
+    "Refresh runs": "Runs aktualisieren",
+    "Previous": "Zurück",
+    "Next": "Weiter",
+    "No queue": "Keine Warteschlange",
+    "No candidate": "Kein Zeichen",
+    "Context": "Kontext",
+    "Region": "Region",
+    "Glyph": "Glyphe",
+    "Page": "Seite",
+    "Zones": "Zonen",
+    "Vectors": "Vektoren",
+    "Locus": "Textstelle",
+    "Fit": "Einpassen",
+    "Locate": "Zeichen finden",
+    "Vector evidence": "Vektorevidenz",
+    "Reference inventory · explicit assignment": "Referenzinventar · explizite Zuordnung",
+    "Filter labels": "Zeichen filtern",
+    "No visual sample": "Kein Referenzbild",
+    "Assign label": "Zeichen zuordnen",
+    "Visual gallery": "Zeichensatz",
+    "Manual review": "Manuelle Prüfung",
+    "Reviewer identity": "Prüfer:in",
+    "Save draft": "Entwurf speichern",
+    "Submit / next": "Übernehmen / weiter",
+    "Restore draft": "Entwurf laden",
+    "Previous decision": "Vorherige Entscheidung",
+    "Local review · UNADJUDICATED": "Lokale Prüfung · UNADJUDICATED",
+    "Loading …": "Laden …",
+    "Unavailable: ": "Nicht verfügbar: ",
+    " · draft retained": " · Entwurf erhalten",
+    "Catalog unavailable: ": "Katalog nicht verfügbar: ",
+    "No runs": "Keine Runs",
+    "No visual catalog results": "Keine visuellen Referenzen",
+    "Reference gallery · ": "Zeichensatz · ",
+    "Close": "Schließen",
+    " · unavailable": " · nicht verfügbar",
+    "No matching current-revision draft": "Kein Entwurf für diese Revision",
+    "Restore local draft": "Lokalen Entwurf laden",
+    "Exact candidate and revision": "Exaktes Zeichen und Revision",
+    "Draft restored locally · not submitted": "Entwurf lokal geladen · nicht übernommen",
+    "No previous decision": "Keine vorherige Entscheidung",
+    "Explicit compute Python and parked run required": "Compute-Python und angehaltener Run erforderlich",
+    "Local draft saved · ": "Lokaler Entwurf gespeichert · ",
+    "Wait for the active local read before closing": "Aktiven lokalen Vorgang vor dem Schließen abwarten",
+    "Original region / candidate geometry; no inferred reading.": "Originalregion / Zeichengeometrie; keine abgeleitete Lesung.",
+    "Verified page/crop geometry": "Verifizierte Seiten-/Ausschnittgeometrie",
+    "Line / word alignment: UNKNOWN": "Zeilen-/Wortzuordnung: UNKNOWN",
+    "Zone status: ": "Zonenstatus: ",
+    "Declared locus only; no verified line / word geometry.": "Nur deklarierte Textstelle; keine verifizierte Zeilen-/Wortgeometrie.",
+    "Pending": "Offen",
+    "Resolved": "Geklärt",
+    "Deferred": "Zurückgestellt",
+    "Candidate": "Zeichen",
+    "Revision": "Revision",
+    "glyph": "Glyphe",
+    "false_positive": "Kein Zeichen",
+    "compound": "Zusammengesetztes Zeichen",
+    "deferred": "Später entscheiden",
+    "unreviewed": "Nicht bewertet",
+    "mapped": "Zugeordnet",
+    "absent": "Nicht im Inventar",
+    "unknown": "Unbekannt",
+    "majority": "Mehrheit",
+    "union": "Vereinigung",
+    "intersection": "Schnittmenge",
+    "contours": "Konturen",
+    "skeleton": "Skelett",
+    "splits": "Teilungen",
+    "pairs": "Paare",
+    "compounds": "Verbindungen"
+}
+
+class TokenCombo(W.QComboBox):
+    """Stable scientific tokens in item data; translated captions never enter decisions."""
+    def __init__(self,tokens,translate):
+        super().__init__()
+        for key in tokens:self.addItem(translate(key),key)
+    def token(self):return self.currentData()
+    def set_token(self,key):
+        i=self.findData(key)
+        if i>=0:self.setCurrentIndex(i)
+    def translate(self,fn):
+        self.blockSignals(True)
+        for i in range(self.count()):self.setItemText(i,fn(self.itemData(i)))
+        self.blockSignals(False)
+
+
 class Signals(C.QObject):
     completed = C.Signal(object, object)
 
@@ -108,7 +197,7 @@ class ReviewWindow(W.QMainWindow):
     """All queue/page reads go through the same Desktop contract as Tk."""
     def __init__(self,api):
         super().__init__()
-        self.api=api;self.config=api.settings()
+        self.api=api;self.config=api.settings();self.review_texts=[];self.review_tokens=[]
         self.pool=C.QThreadPool(self);self.pool.setMaxThreadCount(1)
         self.task=None;self.callback=None
         self.run=None;self.queue=None;self.offset=0;self.index=0;self.item=None
@@ -118,25 +207,25 @@ class ReviewWindow(W.QMainWindow):
         self.setMinimumSize(800,520)
         self.resize(1280,800)
         self.runs=W.QComboBox();self.runs.currentIndexChanged.connect(self.select_run)
-        self.refresh=W.QPushButton('Refresh runs');self.refresh.clicked.connect(self.load_runs)
-        self.previous=W.QPushButton('Previous');self.previous.clicked.connect(lambda:self.move(-1))
-        self.next=W.QPushButton('Next');self.next.clicked.connect(lambda:self.move(1))
-        self.summary=W.QLabel('No queue');self.meta=W.QLabel('No candidate')
+        self.refresh=self.review_button('Refresh runs');self.refresh.clicked.connect(self.load_runs)
+        self.previous=self.review_button('Previous');self.previous.clicked.connect(lambda:self.move(-1))
+        self.next=self.review_button('Next');self.next.clicked.connect(lambda:self.move(1))
+        self.summary=W.QLabel(self.rt('No queue'));self.meta=W.QLabel(self.rt('No candidate'))
         self.meta.setWordWrap(True)
         self.canvas=ManuscriptView()
-        self.toolbar=W.QToolBar('Context');self.addToolBar(self.toolbar)
+        self.toolbar=W.QToolBar(self.rt('Context'));self.addToolBar(self.toolbar)
         self.controls=[self.runs,self.refresh,self.previous,self.next]
         for name,fn in [('Region',lambda:self.context(False)),('Glyph',lambda:self.context(True)),
                         ('Page',lambda:self.open_page(False)),('Zones',lambda:self.open_page(True)),
                         ('Vectors',self.open_vectors),('Locus',self.open_locus),
                         ('Fit',self.canvas.fit),('+',lambda:self.canvas.zoom(1.25)),
                         ('−',lambda:self.canvas.zoom(.8)),('Locate',self.canvas.locate)]:
-            action=self.toolbar.addAction(name)
+            action=self.toolbar.addAction(self.rt(name));self.review_texts.append((action,name))
             action.triggered.connect(lambda checked=False,fn=fn:fn())
             self.controls.append(action)
-        self.addToolBarBreak();self.vector_toolbar=W.QToolBar('Vector evidence');self.addToolBar(self.vector_toolbar)
-        self.mask=W.QComboBox();self.mask.addItems(['majority','union','intersection'])
-        self.layer=W.QComboBox();self.layer.addItems(['contours','skeleton','splits','pairs','compounds'])
+        self.addToolBarBreak();self.vector_toolbar=W.QToolBar(self.rt('Vector evidence'));self.addToolBar(self.vector_toolbar)
+        self.mask=self.token_combo(['majority','union','intersection'])
+        self.layer=self.token_combo(['contours','skeleton','splits','pairs','compounds'])
         self.layer.currentTextChanged.connect(self.change_layer)
         self.vector_toolbar.addWidget(self.mask);self.vector_toolbar.addWidget(self.layer)
         self.controls.extend([self.mask,self.layer])
@@ -148,47 +237,69 @@ class ReviewWindow(W.QMainWindow):
         layout.addLayout(top);layout.addWidget(self.summary)
         split=W.QSplitter();self.review_split=split;left=W.QWidget();ll=W.QVBoxLayout(left)
         ll.addWidget(self.meta);ll.addWidget(self.canvas,1)
-        right=W.QWidget();self.review_panel=right;rl=W.QVBoxLayout(right)
-        rl.addWidget(W.QLabel('Reference inventory · explicit assignment'))
+        right=W.QWidget();self.review_panel=right;outer_right=W.QVBoxLayout(right);outer_right.setContentsMargins(4,4,4,4);outer_right.setSpacing(4)
+        self.reference_toggle=self.review_button('Reference panel');self.reference_toggle.setCheckable(True);self.reference_toggle.setChecked(True);outer_right.addWidget(self.reference_toggle)
+        self.reference_panel=W.QWidget();rl=W.QVBoxLayout(self.reference_panel);rl.setContentsMargins(0,0,0,0);rl.setSpacing(3);outer_right.addWidget(self.reference_panel,1)
+        self.reference_toggle.toggled.connect(self.reference_panel.setVisible)
+        self.reference_title=W.QLabel(self.rt('Reference inventory · explicit assignment'));self.review_texts.append((self.reference_title,'Reference inventory · explicit assignment'));rl.addWidget(self.reference_title)
         self.scheme=W.QComboBox();self.scheme.currentIndexChanged.connect(self.update_refs)
-        self.filter=W.QLineEdit();self.filter.setPlaceholderText('Filter labels');self.filter.textChanged.connect(self.update_refs)
+        self.filter=W.QLineEdit();self.filter.setPlaceholderText(self.rt('Filter labels'));self.filter.textChanged.connect(self.update_refs)
         self.refs=W.QListView();self.refmodel=C.QStringListModel([],self.refs);self.refs.setModel(self.refmodel)
-        self.refs.setUniformItemSizes(True)
+        self.refs.setUniformItemSizes(True);self.refs.setMinimumHeight(36);self.refs.setSizePolicy(W.QSizePolicy.Policy.Expanding,W.QSizePolicy.Policy.Ignored)
         rl.addWidget(self.scheme);rl.addWidget(self.filter);rl.addWidget(self.refs,1)
         self.refs.selectionModel().currentChanged.connect(self.reference_selected)
-        self.sample=W.QLabel('No visual sample');self.sample.setAlignment(C.Qt.AlignmentFlag.AlignCenter);self.sample.setMinimumHeight(60)
+        self.sample=W.QLabel(self.rt('No visual sample'));self.sample.setAlignment(C.Qt.AlignmentFlag.AlignCenter);self.sample.setMinimumHeight(44);self.sample.setMaximumHeight(100);self.sample.setSizePolicy(W.QSizePolicy.Policy.Ignored,W.QSizePolicy.Policy.Preferred)
         self.sample_meta=W.QLabel('');self.sample_meta.setWordWrap(True)
-        samples=W.QHBoxLayout();self.sample_prev=W.QPushButton('‹');self.sample_next=W.QPushButton('›');self.assign=W.QPushButton('Assign label')
+        samples=W.QHBoxLayout();self.sample_prev=W.QPushButton('‹');self.sample_next=W.QPushButton('›');self.assign=self.review_button('Assign label')
         self.sample_prev.clicked.connect(lambda:self.step_sample(-1));self.sample_next.clicked.connect(lambda:self.step_sample(1));self.assign.clicked.connect(self.assign_reference)
         for w in (self.sample_prev,self.sample_next,self.assign):samples.addWidget(w)
         rl.addWidget(self.sample);rl.addWidget(self.sample_meta);rl.addLayout(samples)
-        self.gallery_button=W.QPushButton('Visual gallery');self.gallery_button.clicked.connect(self.open_gallery);rl.addWidget(self.gallery_button)
+        self.gallery_button=self.review_button('Visual gallery');self.gallery_button.clicked.connect(self.open_gallery);rl.addWidget(self.gallery_button)
         self.controls.extend([self.scheme,self.filter,self.refs,self.sample_prev,self.sample_next,self.assign,self.gallery_button])
         self.provenance=W.QPlainTextEdit();self.provenance.setReadOnly(True);self.provenance.setMaximumBlockCount(1000)
-        self.provenance.setMaximumHeight(100);ll.addWidget(self.provenance)
-        decision=W.QGroupBox('Manual review');dl=W.QVBoxLayout(decision)
-        self.kind=W.QComboBox();self.kind.addItems(['glyph','false_positive','compound','deferred']);self.kind.currentTextChanged.connect(self.kind_changed)
-        self.reviewer=W.QLineEdit(self.config['reviewer']);self.reviewer.setPlaceholderText('Reviewer identity')
+        self.provenance.setMaximumHeight(76);ll.addWidget(self.provenance)
+        decision=W.QGroupBox(self.rt('Manual review'));self.decision_box=decision;dl=W.QVBoxLayout(decision)
+        self.kind=self.token_combo(['glyph','false_positive','compound','deferred']);self.kind.currentTextChanged.connect(self.kind_changed)
+        self.reviewer=W.QLineEdit(self.config['reviewer']);self.reviewer.setPlaceholderText(self.rt('Reviewer identity'))
         dl.addWidget(self.kind);dl.addWidget(self.reviewer)
         self.mapping_widget=W.QWidget();self.mapping_layout=W.QFormLayout(self.mapping_widget)
-        scroll=W.QScrollArea();scroll.setWidgetResizable(True);scroll.setWidget(self.mapping_widget);scroll.setMinimumHeight(80);scroll.setMaximumHeight(160);dl.addWidget(scroll)
-        actions=W.QHBoxLayout();self.save_button=W.QPushButton('Save draft');self.submit_button=W.QPushButton('Submit / next');self.save_button.clicked.connect(lambda:self.save_decision(False));self.submit_button.clicked.connect(lambda:self.save_decision(True));actions.addWidget(self.save_button);actions.addWidget(self.submit_button);dl.addLayout(actions)
-        recovery=W.QHBoxLayout();self.restore_button=W.QPushButton('Restore draft');self.revision_button=W.QPushButton('Previous decision');self.restore_button.clicked.connect(self.restore_draft);self.revision_button.clicked.connect(self.show_revision);recovery.addWidget(self.restore_button);recovery.addWidget(self.revision_button);dl.addLayout(recovery)
-        rl.addWidget(decision);self.controls.extend([self.kind,self.reviewer,self.save_button,self.submit_button,self.mapping_widget,self.restore_button,self.revision_button])
+        scroll=W.QScrollArea();scroll.setWidgetResizable(True);scroll.setWidget(self.mapping_widget);scroll.setMinimumHeight(64);scroll.setMaximumHeight(104);dl.addWidget(scroll)
+        actions=W.QHBoxLayout();self.save_button=self.review_button('Save draft');self.submit_button=self.review_button('Submit / next');self.save_button.clicked.connect(lambda:self.save_decision(False));self.submit_button.clicked.connect(lambda:self.save_decision(True));actions.addWidget(self.save_button);actions.addWidget(self.submit_button);dl.addLayout(actions)
+        recovery=W.QHBoxLayout();self.restore_button=self.review_button('Restore draft');self.revision_button=self.review_button('Previous decision');self.restore_button.clicked.connect(self.restore_draft);self.revision_button.clicked.connect(self.show_revision);recovery.addWidget(self.restore_button);recovery.addWidget(self.revision_button);dl.addLayout(recovery)
+        outer_right.addWidget(decision);self.controls.extend([self.kind,self.reviewer,self.save_button,self.submit_button,self.mapping_widget,self.restore_button,self.revision_button])
         split.addWidget(left);split.addWidget(right);split.setStretchFactor(0,3);split.setStretchFactor(1,1);split.setCollapsible(1,False);split.setSizes([800,360])
         layout.addWidget(split,1);self.setCentralWidget(central)
-        self.statusBar().showMessage('Local review · UNADJUDICATED')
+        self.statusBar().showMessage(self.rt('Local review · UNADJUDICATED'))
         def read_catalog():
             try:return self.api.catalog(self.config['catalog']),None
             except Exception as exc:return {},str(exc)
         self.work(read_catalog,self.catalog_loaded)
+
+    def rt(self,key):return REVIEW_DE.get(key,key) if self.config['language']=='de' else key
+    def review_button(self,key):
+        b=W.QPushButton(self.rt(key));self.review_texts.append((b,key));return b
+    def token_combo(self,keys):
+        c=TokenCombo(keys,self.rt);self.review_tokens.append(c);return c
+    def retranslate_review(self):
+        for w,key in self.review_texts:w.setText(self.rt(key))
+        for w in self.review_tokens:w.translate(self.rt)
+        for state,_ in self.maps.values():state.translate(self.rt)
+        self.toolbar.setWindowTitle(self.rt('Context'));self.vector_toolbar.setWindowTitle(self.rt('Vector evidence'))
+        self.filter.setPlaceholderText(self.rt('Filter labels'));self.reviewer.setPlaceholderText(self.rt('Reviewer identity'))
+        self.decision_box.setTitle(self.rt('Manual review'));self.update_review_caption()
+        if not self.samples:self.sample.setText(self.rt('No visual sample'))
+    def update_review_caption(self):
+        snap=(self.queue or {}).get('snapshot')
+        self.summary.setText(self.rt('No queue') if snap is None else ' · '.join(self.rt(k.title())+' '+str(snap[k]) for k in ('pending','resolved','deferred')))
+        item=self.item
+        self.meta.setText(self.rt('No candidate') if item is None else f"{self.rt('Page')} {item['page']} · {self.rt('Candidate')} {self.offset+self.index+1} · {self.rt('Revision')} {item['revision']}\n{item['reason']}")
 
     def work(self,fn,callback):
         if self.task is not None:return False
         self.callback=callback;self.task=Task(fn)
         self.task.signals.completed.connect(self.finished,C.Qt.ConnectionType.QueuedConnection)
         for w in self.controls:w.setEnabled(False)
-        self.statusBar().showMessage('Loading …')
+        self.statusBar().showMessage(self.rt('Loading …'))
         self.pool.start(self.task)
         return True
 
@@ -197,15 +308,15 @@ class ReviewWindow(W.QMainWindow):
         callback=self.callback;self.callback=None;self.task=None
         for w in self.controls:w.setEnabled(True)
         if error is not None:
-            self.statusBar().showMessage('Unavailable: '+str(error)+(' · draft retained' if self.draft else ''));self.kind_changed();return
-        self.statusBar().showMessage('Local review · UNADJUDICATED')
+            self.statusBar().showMessage(self.rt('Unavailable: ')+str(error)+(self.rt(' · draft retained') if self.draft else ''));self.kind_changed();return
+        self.statusBar().showMessage(self.rt('Local review · UNADJUDICATED'))
         try:callback(result)
-        except Exception as exc:self.statusBar().showMessage('Unavailable: '+str(exc))
+        except Exception as exc:self.statusBar().showMessage(self.rt('Unavailable: ')+str(exc))
         if self.task is None:self.kind_changed()
 
     def catalog_loaded(self,value):
         self.catalog,error=value
-        if error:self.sample_meta.setText('Catalog unavailable: '+error)
+        if error:self.sample_meta.setText(self.rt('Catalog unavailable: ')+error)
         self.load_runs()
 
     def load_runs(self):
@@ -224,11 +335,11 @@ class ReviewWindow(W.QMainWindow):
         if self.task is not None:return
         self.run=self.runs.currentData();self.queue=None;self.clear_candidate()
         if self.run:self.load_queue(0)
-        else:self.summary.setText('No runs')
+        else:self.summary.setText(self.rt('No runs'))
 
     def clear_candidate(self):
         self.item=None;self.crop=None;self.page=None;self.zone_page=None;self.vectors=None;self.mode='context'
-        self.canvas.reset_image();self.meta.setText('No candidate');self.provenance.clear();self.draft=None;self.reset_mappings()
+        self.canvas.reset_image();self.meta.setText(self.rt('No candidate'));self.provenance.clear();self.draft=None;self.reset_mappings()
 
     def load_queue(self,offset,last=False):
         run=self.run
@@ -237,8 +348,7 @@ class ReviewWindow(W.QMainWindow):
     def queue_loaded(self,q,offset,last=False):
         self.queue=q;self.offset=offset;self.index=max(0,len(q['items'])-1) if last else 0
         snap=q['snapshot']
-        self.summary.setText('No queue' if snap is None else
-                             f"Pending {snap['pending']} · Resolved {snap['resolved']} · Deferred {snap['deferred']}")
+        self.update_review_caption()
         self.scheme.blockSignals(True);self.scheme.clear();self.scheme.addItems(list(q['inventory']));self.scheme.blockSignals(False)
         self.update_refs();self.load_candidate()
 
@@ -249,7 +359,7 @@ class ReviewWindow(W.QMainWindow):
         if hasattr(self,'gallery_button'):self.gallery_button.setEnabled(self.task is None and bool(self.catalog.get(self.scheme.currentText(),{}).get('entries')))
 
     def clear_sample(self):
-        self.samples=[];self.sample_index=0;self.sample.clear();self.sample.setText('No visual sample');self.sample_meta.clear()
+        self.samples=[];self.sample_index=0;self.sample.clear();self.sample.setText(self.rt('No visual sample'));self.sample_meta.clear()
 
     def reference_selected(self,*_):
         if self.task is not None:return
@@ -273,37 +383,37 @@ class ReviewWindow(W.QMainWindow):
 
     def reset_mappings(self):
         while self.mapping_layout.rowCount():self.mapping_layout.removeRow(0)
-        self.maps={};self.kind.setCurrentText('glyph')
+        self.maps={};self.kind.set_token('glyph')
         for scheme,labels in (self.queue or {}).get('inventory',{}).items():
-            state=W.QComboBox();state.addItems(['unreviewed','mapped','absent','unknown']);label=W.QComboBox();label.addItem('—',None)
+            state=TokenCombo(['unreviewed','mapped','absent','unknown'],self.rt);label=W.QComboBox();label.addItem('—',None)
             for value in labels:label.addItem(value,value)
             row=W.QWidget();layout=W.QHBoxLayout(row);layout.setContentsMargins(0,0,0,0);layout.addWidget(state);layout.addWidget(label)
-            label.currentIndexChanged.connect(lambda i,s=state:s.setCurrentText('mapped') if i>0 else None)
+            label.currentIndexChanged.connect(lambda i,s=state:s.set_token('mapped') if i>0 else None)
             self.maps[scheme]=(state,label);self.mapping_layout.addRow(scheme,row)
         self.kind_changed()
 
     def kind_changed(self,*_):
         enabled=self.task is None and self.item is not None and self.crop is not None
-        self.mapping_widget.setEnabled(enabled and self.kind.currentText()=='glyph');self.assign.setEnabled(enabled and self.kind.currentText()=='glyph')
+        self.mapping_widget.setEnabled(enabled and self.kind.token()=='glyph');self.assign.setEnabled(enabled and self.kind.token()=='glyph')
         self.save_button.setEnabled(enabled);self.submit_button.setEnabled(enabled and bool(self.config['interpreter']) and self.queue['control'] in ('BLOCKED','PAUSED'))
         self.restore_button.setEnabled(enabled);self.revision_button.setEnabled(enabled and bool(self.item.get('deferred')));self.gallery_button.setEnabled(self.task is None and bool(self.catalog.get(self.scheme.currentText(),{}).get('entries')))
 
     def assign_reference(self):
-        if self.task is not None or self.item is None or self.kind.currentText()!='glyph':return
+        if self.task is not None or self.item is None or self.kind.token()!='glyph':return
         scheme=self.scheme.currentText();label=self.refs.currentIndex().data()
         if scheme in self.maps and label in self.queue['inventory'][scheme]:
-            state,combo=self.maps[scheme];combo.setCurrentIndex(combo.findData(label));state.setCurrentText('mapped')
+            state,combo=self.maps[scheme];combo.setCurrentIndex(combo.findData(label));state.set_token('mapped')
 
     def open_gallery(self):
         if self.task is not None:return
         scheme=self.scheme.currentText();entry=self.catalog.get(scheme,{})
         query=self.filter.text().casefold()
         labels=[n for n in entry.get('entries',{}) if query in n.casefold()]
-        if not labels:self.statusBar().showMessage('No visual catalog results');return
-        dialog=W.QDialog(self);dialog.setWindowTitle('Reference gallery · '+scheme);dialog.resize(760,540);dialog.setWindowModality(C.Qt.WindowModality.WindowModal)
+        if not labels:self.statusBar().showMessage(self.rt('No visual catalog results'));return
+        dialog=W.QDialog(self);dialog.setWindowTitle(self.rt('Reference gallery · ')+scheme);dialog.resize(760,540);dialog.setWindowModality(C.Qt.WindowModality.WindowModal)
         layout=W.QVBoxLayout(dialog);caption=W.QLabel();layout.addWidget(caption)
         grid=W.QGridLayout();layout.addLayout(grid,1)
-        controls=W.QHBoxLayout();prev=W.QPushButton('Previous');nxt=W.QPushButton('Next');close=W.QPushButton('Close')
+        controls=W.QHBoxLayout();prev=W.QPushButton(self.rt('Previous'));nxt=W.QPushButton(self.rt('Next'));close=W.QPushButton(self.rt('Close'))
         for b in (prev,nxt,close):controls.addWidget(b)
         layout.addLayout(controls)
         offset=[0];self.gallery=dialog
@@ -329,7 +439,7 @@ class ReviewWindow(W.QMainWindow):
                     if im is not None:
                         q=G.QImage(im.tobytes(),im.width,im.height,im.width*3,G.QImage.Format.Format_RGB888).copy()
                         b.setIcon(G.QIcon(G.QPixmap.fromImage(q)));b.setIconSize(C.QSize(100,64))
-                    else:b.setEnabled(False);b.setText(label+' · unavailable')
+                    else:b.setEnabled(False);b.setText(label+self.rt(' · unavailable'))
                     b.clicked.connect(lambda checked=False,n=label:choose(n))
                     grid.addWidget(b,i//3,i%3)
                 prev.setEnabled(offset[0]>0);nxt.setEnabled(offset[0]+12<len(labels))
@@ -352,9 +462,9 @@ class ReviewWindow(W.QMainWindow):
         self.work(lambda:self.api.candidate_drafts(item,snap),self.choose_draft)
 
     def choose_draft(self,rows):
-        if not rows:self.statusBar().showMessage('No matching current-revision draft');return
+        if not rows:self.statusBar().showMessage(self.rt('No matching current-revision draft'));return
         labels=[f"{i+1} · {r['decision']['kind']} · {r['decision']['reviewer']} · {Path(r['path']).stem[:12]}" for i,r in enumerate(rows)]
-        choice,ok=W.QInputDialog.getItem(self,'Restore local draft','Exact candidate and revision',labels,0,False)
+        choice,ok=W.QInputDialog.getItem(self,self.rt('Restore local draft'),self.rt('Exact candidate and revision'),labels,0,False)
         if ok:self.apply_draft(rows[labels.index(choice)])
 
     def apply_draft(self,row):
@@ -367,10 +477,10 @@ class ReviewWindow(W.QMainWindow):
                 if m['state'] not in ('mapped','absent','unknown') or (m['label'] not in self.queue['inventory'][name] if m['state']=='mapped' else m['label'] is not None):raise ValueError('Invalid draft mapping')
         elif value['kind'] not in ('false_positive','compound','deferred') or value['mappings']:raise ValueError('Invalid draft disposition')
         if not isinstance(value['reviewer'],str) or not 0<len(value['reviewer'].strip())<=128:raise ValueError('Invalid draft reviewer')
-        self.reset_mappings();self.kind.setCurrentText(value['kind']);self.reviewer.setText(value['reviewer'])
+        self.reset_mappings();self.kind.set_token(value['kind']);self.reviewer.setText(value['reviewer'])
         for name,m in value['mappings'].items():
-            state,label=self.maps[name];label.setCurrentIndex(max(0,label.findData(m['label'])));state.setCurrentText(m['state'])
-        self.draft=row['path'];self.statusBar().showMessage('Draft restored locally · not submitted')
+            state,label=self.maps[name];label.setCurrentIndex(max(0,label.findData(m['label'])));state.set_token(m['state'])
+        self.draft=row['path'];self.statusBar().showMessage(self.rt('Draft restored locally · not submitted'))
 
     def show_revision(self):
         if self.task is not None or self.item is None:return
@@ -378,20 +488,20 @@ class ReviewWindow(W.QMainWindow):
         self.work(lambda:self.api.prior_decision(item,snap),self.revision_loaded)
 
     def revision_loaded(self,value):
-        if value is None:self.statusBar().showMessage('No previous decision');return
+        if value is None:self.statusBar().showMessage(self.rt('No previous decision'));return
         self.provenance.setPlainText(f"Previous committed revision {value['expected_revision']+1} · {value['kind']} · {value['reviewer']}\nNew revision requires explicit review. No prior decision overwritten.")
 
     def save_decision(self,send):
         if self.task is not None or self.item is None or self.crop is None:return
         if send and (not self.config['interpreter'] or self.queue['control'] not in ('BLOCKED','PAUSED')):
-            self.statusBar().showMessage('Explicit compute Python and parked run required');return
-        item=self.item;snap=self.queue['snapshot'];inventory=self.queue['inventory'];kind=self.kind.currentText();reviewer=self.reviewer.text();interpreter=self.config['interpreter']
-        mappings={n:dict(state=s.currentText(),label=l.currentData() if s.currentText()=='mapped' else None) for n,(s,l) in self.maps.items()} if kind=='glyph' else {}
+            self.statusBar().showMessage(self.rt('Explicit compute Python and parked run required'));return
+        item=self.item;snap=self.queue['snapshot'];inventory=self.queue['inventory'];kind=self.kind.token();reviewer=self.reviewer.text();interpreter=self.config['interpreter']
+        mappings={n:dict(state=s.token(),label=l.currentData() if s.token()=='mapped' else None) for n,(s,l) in self.maps.items()} if kind=='glyph' else {}
         def stage():return self.api.stage_decision(item,snap,inventory,reviewer,kind,mappings)
         self.work(stage,lambda path:self.draft_saved(path,send,interpreter))
 
     def draft_saved(self,path,send,interpreter):
-        self.draft=path;self.statusBar().showMessage('Local draft saved · '+path)
+        self.draft=path;self.statusBar().showMessage(self.rt('Local draft saved · ')+path)
         if send:self.work(lambda:self.api.submit_draft(interpreter,path),self.submitted)
 
     def submitted(self,result):
@@ -401,7 +511,7 @@ class ReviewWindow(W.QMainWindow):
         self.clear_candidate()
         if not self.queue or not self.queue['items']:return
         self.item=self.queue['items'][self.index];item=self.item
-        self.meta.setText(f"Page {item['page']} · Candidate {self.offset+self.index+1} · Revision {item['revision']}\n{item['reason']}")
+        self.update_review_caption()
         self.work(lambda:self.api.crop(item),self.crop_loaded)
 
     def crop_loaded(self,result):
@@ -419,7 +529,7 @@ class ReviewWindow(W.QMainWindow):
         im,b=self.crop
         self.mode='glyph' if only else 'context'
         self.canvas.display(im.crop(b) if only else im,None if only else b)
-        self.provenance.setPlainText('Original region / candidate geometry; no inferred reading.')
+        self.provenance.setPlainText(self.rt('Original region / candidate geometry; no inferred reading.'))
 
     def open_page(self,zones):
         if self.item is None or self.crop is None:return
@@ -434,11 +544,11 @@ class ReviewWindow(W.QMainWindow):
         if zones:self.zone_page=result
         else:self.page=result
         self.mode='zones' if zones else 'page';self.canvas.display(im,b,details)
-        self.provenance.setPlainText('Verified page/crop geometry\nLine / word alignment: UNKNOWN\nZone status: '+details['zone_status'])
+        self.provenance.setPlainText('\n'.join(self.rt(k) for k in ('Verified page/crop geometry','Line / word alignment: UNKNOWN'))+'\n'+self.rt('Zone status: ')+details['zone_status'])
 
     def open_vectors(self):
         if self.item is None or self.crop is None:return
-        item=self.item;mask=self.mask.currentText()
+        item=self.item;mask=self.mask.token()
         self.work(lambda:self.api.vector_context(item,mask),lambda v:self.vectors_loaded(v,mask))
 
     def vectors_loaded(self,v,mask):
@@ -446,7 +556,7 @@ class ReviewWindow(W.QMainWindow):
 
     def draw_vectors(self):
         if self.mode!='vectors' or self.vectors is None:return
-        self.canvas.display(*self.vectors[:2],vectors=self.vectors,layer=self.layer.currentText(),hypothesis=self.hypothesis)
+        self.canvas.display(*self.vectors[:2],vectors=self.vectors,layer=self.layer.token(),hypothesis=self.hypothesis)
         self.provenance.setPlainText('Native '+self.vector_mask+' · UNADJUDICATED\n'+str(self.vectors[4].get('clipping',{})))
 
     def change_layer(self,*_):
@@ -454,7 +564,7 @@ class ReviewWindow(W.QMainWindow):
 
     def step_hypothesis(self,delta):
         if self.mode!='vectors' or self.vectors is None:return
-        rows=self.vectors[4]['hypotheses'].get(self.layer.currentText(),[])
+        rows=self.vectors[4]['hypotheses'].get(self.layer.token(),[])
         if rows:self.hypothesis=(self.hypothesis+delta)%len(rows);self.draw_vectors()
 
     def open_locus(self):
@@ -466,7 +576,7 @@ class ReviewWindow(W.QMainWindow):
 
     def closeEvent(self,event):
         if self.task is not None:
-            self.statusBar().showMessage('Wait for the active local read before closing');event.ignore();return
+            self.statusBar().showMessage(self.rt('Wait for the active local read before closing'));event.ignore();return
         super().closeEvent(event)
 
 
