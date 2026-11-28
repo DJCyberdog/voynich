@@ -461,6 +461,28 @@ class Desktop:
             result.append(dict(path=rel,run_id=value['run_id'],candidate_id=value['candidate_id'],kind=value['kind'],revision=value['expected_revision']))
         return result
 
+    def candidate_drafts(self,item,snapshot):
+        """Read only: exact current candidate, queue and expected revision; no automatic replay."""
+        rows=[]
+        for entry in self.drafts():
+            if entry['run_id']!=item['run_id'] or entry['candidate_id']!=item['id'] or entry['revision']!=item['revision']:continue
+            value=c.load(safe(self.root,entry['path']))
+            require(Path(entry['path']).stem==c.digest(value),'Draft integrity mismatch')
+            if value['queue_sha256']==snapshot['queue_sha256']:
+                rows.append(dict(path=entry['path'],decision=value))
+        return rows
+
+    def prior_decision(self,item,snapshot):
+        """Return the last validated append-only decision, only for a deferred candidate."""
+        if not item['deferred'] or item['revision']==0:return None
+        ledger=ReadLedger(self.root);decisions=ReadDecisions(ledger)
+        with ledger._tx() as conn:
+            snap,latest=decisions.snapshot(conn,item['run_id'])
+            require(snap['queue_sha256']==snapshot['queue_sha256'],'Stale queue')
+            value=latest.get(item['id'])
+            require(value is not None and value['expected_revision']+1==item['revision'] and value['kind'] in ('compound','deferred'),'Stale candidate revision')
+            return value
+
     def submit_draft(self,interpreter,rel):
         require(rel in {x['path'] for x in self.drafts()},'Unknown local draft')
         return self.command(interpreter,'decide',rel)

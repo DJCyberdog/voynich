@@ -57,7 +57,15 @@ class QtReviewTests(unittest.TestCase):
             window.save_decision(False);settle();self.assertFalse(api.drafts());self.assertIn('Unavailable',window.statusBar().currentMessage())
             window.maps['STA1'][0].setCurrentText('unknown');window.save_decision(False);settle();self.assertEqual(len(api.drafts()),1)
             self.assertEqual(sha(db),before)
-            window.save_decision(True);settle();self.assertEqual(f.app.review_items(run)['snapshot']['resolved'],1);self.assertEqual(f.app.ledger.outbox(),[])
+            rows=api.candidate_drafts(window.item,window.queue['snapshot']);self.assertEqual(len(rows),1)
+            window.reset_mappings();window.apply_draft(rows[0]);self.assertEqual(window.maps['Eva-'][1].currentData(),'a');self.assertEqual(window.maps['STA1'][0].currentText(),'unknown')
+            stale=dict(rows[0],decision=dict(rows[0]['decision'],expected_revision=99));self.assertRaises(ValueError,window.apply_draft,stale)
+            window.open_gallery();settle();self.assertIsNotNone(window.gallery);window.gallery.reject();app.processEvents();self.assertIsNone(window.gallery)
+            self.assertEqual(sha(db),before)
+            window.kind.setCurrentText('deferred');window.save_decision(True);settle();self.assertEqual(f.app.review_items(run)['snapshot']['deferred'],1)
+            self.assertEqual(window.item['revision'],1);self.assertEqual(api.candidate_drafts(window.item,window.queue['snapshot']),[])
+            window.show_revision();settle();self.assertIn('Previous committed revision 1',window.provenance.toPlainText())
+            window.kind.setCurrentText('false_positive');window.save_decision(True);settle();self.assertEqual(f.app.review_items(run)['snapshot']['resolved'],1);self.assertEqual(f.app.ledger.outbox(),[])
         finally:
             settle();window.close();app.processEvents()
 
