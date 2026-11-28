@@ -4,18 +4,20 @@ Explicit development entry point; no publication, worker start or dependency ins
 """
 import argparse
 import json
+import os
 import time
 from pathlib import Path
 from PySide6 import QtCore as C, QtGui as G, QtWidgets as W
 from vrs_qt_desktop import ReviewWindow,Task
 from vrs_qt_guided import Guided
 from vrs_operations import Operations
-from vrs_ui_format import human,gpu_telemetry,log_line,status_fields
+from vrs_ui_format import human,gpu_telemetry,log_line,status_fields,brand_icon
 from vrs_portable_logs import records,export,LEVELS,MODULES
-from vrs_contract import ROLES
+from vrs_contract import ROLES,digest
+import vrs_tray_controls as tray_controls
 
 NAV=('Overview','Review','Sources','Evidence','Jobs','Logs','Settings')
-DE={"File must be inside workspace":"Datei muss im Arbeitsverzeichnis liegen","Compute Python required":"Compute-Python erforderlich","No local drafts":"Keine lokalen Entwürfe","Local export · ":"Lokaler Export · ","Local diagnostic ZIP · ":"Lokale Diagnose-ZIP · ","Resource limits saved · apply on worker restart":"Ressourcenlimits gespeichert · gelten nach Worker-Neustart","0 · automatic":"0 · automatisch","PDF":"PDF","Reviewed plan JSON":"Geprüfter JSON-Plan","transcription 1":"Transkription 1","transcription 2":"Transkription 2","manuscript":"Manuskript","groups":"Seitengruppen","references":"Referenzen","model":"Modell","recognition_policy":"Erkennungsrichtlinie",'Overview':'Übersicht','Review':'Review','Sources':'Quellen','Evidence':'Evidenz','Jobs':'Jobs','Logs':'Protokolle','Settings':'Einstellungen',
+DE={'Enable tray':'Tray aktivieren','Hide to tray':'In Tray minimieren','Open':'Öffnen','Exit desktop':'Oberfläche beenden','Pause single run':'Einzelnen Run pausieren','Resume single run':'Einzelnen Run fortsetzen','Mute notifications':'Benachrichtigungen stummschalten','Review required':'Review erforderlich','Tray unavailable':'Infobereich nicht verfügbar','Request failed':'Anfrage fehlgeschlagen','Tray enabled':'Tray aktiviert',"File must be inside workspace":"Datei muss im Arbeitsverzeichnis liegen","Compute Python required":"Compute-Python erforderlich","No local drafts":"Keine lokalen Entwürfe","Local export · ":"Lokaler Export · ","Local diagnostic ZIP · ":"Lokale Diagnose-ZIP · ","Resource limits saved · apply on worker restart":"Ressourcenlimits gespeichert · gelten nach Worker-Neustart","0 · automatic":"0 · automatisch","PDF":"PDF","Reviewed plan JSON":"Geprüfter JSON-Plan","transcription 1":"Transkription 1","transcription 2":"Transkription 2","manuscript":"Manuskript","groups":"Seitengruppen","references":"Referenzen","model":"Modell","recognition_policy":"Erkennungsrichtlinie",'Overview':'Übersicht','Review':'Review','Sources':'Quellen','Evidence':'Evidenz','Jobs':'Jobs','Logs':'Protokolle','Settings':'Einstellungen',
     'Research runs':'Forschungsdurchläufe','Local only · no automatic publication':'Nur lokal · keine automatische Veröffentlichung',
     'Refresh':'Aktualisieren','Open review':'Review öffnen','Details':'Details','Verified imported sources':'Verifizierte importierte Quellen',
     'Evidence and provenance':'Evidenz und Provenienz','Read-only local operations':'Lokale Betriebsübersicht (lesend)',
@@ -42,6 +44,7 @@ class Workspace(ReviewWindow):
         self.labels=[];self.buttons=[];self.tables=[];self.pages={};self.active='Review'
         self.status_task=None;self.status_started=0.;self.status_value=None;self.worker_session=None;self.job_rows=[];self.status_generation=0;self.probe_generation=0
         self.status_pool=C.QThreadPool(self);self.status_pool.setMaxThreadCount(1)
+        self.tray=None;self.tray_view=tray_controls.Snapshot();self.tray_muted=False;self.notices=tray_controls.Notifications()
         review=self.takeCentralWidget()
         root=W.QWidget();outer=W.QVBoxLayout(root);outer.setContentsMargins(12,8,12,8);outer.setSpacing(6)
         header=W.QHBoxLayout();brand=W.QLabel('VRS');font=brand.font();font.setPointSize(20);font.setBold(True);brand.setFont(font)
@@ -64,6 +67,7 @@ class Workspace(ReviewWindow):
             b=W.QPushButton();b.setFlat(True);b.setSizePolicy(W.QSizePolicy.Policy.Ignored,W.QSizePolicy.Policy.Preferred);b.setMinimumWidth(55)
             b.clicked.connect((lambda checked=False,n=target:self.navigate(n)) if target else self.outbox_dialog)
             metric_layout.addWidget(b);self.metric_buttons[key]=(name,b)
+        self.tray_button=self.button('Enable tray',self.enable_tray);metric_layout.addWidget(self.tray_button)
         outer.addWidget(self.metrics)
         self.render_metrics(None);self.apply_theme(self.config['theme']);self.retranslate();self.update_job_actions()
         self.navigate('Review',refresh=False)
@@ -151,6 +155,7 @@ class Workspace(ReviewWindow):
         self.log_query.setPlaceholderText(self.tr_label('Filter'))
         for widget in self.limit_widgets.values():widget.setSpecialValueText(self.tr_label('0 · automatic'))
         self.render_metrics(self.status_value);self.guided.retranslate();self.retranslate_review()
+        if self.tray is not None:self.build_tray_menu();self.tray_button.setText(self.tr_label('Hide to tray'))
     def apply_theme(self,theme):
         bg,panel,fg,edge,accent=('#101820','#1b2934','#e4edf3','#3d5261','#57d7c3') if theme=='dark' else ('#f4f6f8','#ffffff','#172b38','#c9d4dc','#147d75')
         app=W.QApplication.instance();palette=G.QPalette()
@@ -169,12 +174,14 @@ class Workspace(ReviewWindow):
         started=super().work(fn,callback)
         if started and hasattr(self,'guided'):self.guided.update_decisions()
         if started and hasattr(self,'jobs_table'):self.update_job_actions()
+        if started and getattr(self,'tray',None) is not None:self.update_tray()
         return started
     @C.Slot(object,object)
     def finished(self,result,error):
         super().finished(result,error)
         if hasattr(self,'guided'):self.guided.update_decisions()
         if hasattr(self,'jobs_table'):self.update_job_actions()
+        if getattr(self,'tray',None) is not None:self.update_tray()
     def crop_loaded(self,result):
         super().crop_loaded(result)
         if hasattr(self,'guided') and self.active=='Identify':self.guided.sync();self.guided.load_tiles()
@@ -242,12 +249,12 @@ class Workspace(ReviewWindow):
     def start_worker(self):
         if self.task is not None or not self.start_button.isEnabled():return
         interpreter=self.config['interpreter']
-        self.status_generation+=1;self.work(lambda:self.api.start(interpreter),self.worker_requested)
+        self.status_generation+=1;self.tray_view=tray_controls.Snapshot();self.update_tray();self.work(lambda:self.api.start(interpreter),self.worker_requested)
 
     def stop_worker(self):
         if self.task is not None or not self.stop_button.isEnabled():return
         expected=self.worker_session['id']
-        self.status_generation+=1;self.work(lambda:self.api.stop(expected_session=expected),self.worker_requested)
+        self.status_generation+=1;self.tray_view=tray_controls.Snapshot();self.update_tray();self.work(lambda:self.api.stop(expected_session=expected),self.worker_requested)
 
     def worker_requested(self,result):
         self.worker_session=result;self.worker_feedback.setText(self.tr_label('Request acknowledged')+' · '+result['state'])
@@ -259,7 +266,7 @@ class Workspace(ReviewWindow):
         if not buttons[action].isEnabled():return
         run=self.selected_id(self.jobs_table);interpreter=self.config['interpreter']
         if action=='cancel' and W.QMessageBox.question(self,self.tr_label('Confirm cancellation'),self.tr_label('Cancel run')+'?\n'+run)!=W.QMessageBox.StandardButton.Yes:return
-        self.status_generation+=1;self.work(lambda:self.api.control(interpreter,action,run),self.run_requested)
+        self.status_generation+=1;self.tray_view=tray_controls.Snapshot();self.update_tray();self.work(lambda:self.api.control(interpreter,action,run),self.run_requested)
 
     def run_requested(self,result):
         self.worker_feedback.setText(self.tr_label('Request acknowledged')+' · '+result['control'])
@@ -361,9 +368,10 @@ class Workspace(ReviewWindow):
             return self.api.save_settings(value),catalog
         self.work(save,self.preferences_saved)
     def preferences_saved(self,result):
-        value,catalog=result;changed=value['reviewer']!=self.config['reviewer'];self.config=value
+        value,catalog=result;changed=value['reviewer']!=self.config['reviewer'];interpreter_changed=value['interpreter']!=self.config['interpreter'];self.config=value
+        if interpreter_changed:self.status_generation+=1;self.tray_view=tray_controls.Snapshot();self.update_tray();self.status_started=0.
         if changed:self.reviewer.setText(value['reviewer'])
-        if catalog is not None:self.catalog=catalog;self.clear_sample();self.update_refs()
+        if catalog is not None:self.catalog=catalog;self.catalog_error=None;self.clear_sample();self.update_refs()
         self.apply_theme(value['theme']);self.retranslate();self.statusBar().showMessage(self.tr_label('Settings saved'))
     def render_metrics(self,fields):
         self.status_value=fields
@@ -375,21 +383,65 @@ class Workspace(ReviewWindow):
     def poll_metrics(self):
         now=time.monotonic()
         if self.status_task is not None:
-            if now-self.status_started>12:self.worker_session=None;self.render_metrics(None);self.update_job_actions()
+            if now-self.status_started>12:self.worker_session=None;self.render_metrics(None);self.update_job_actions();self.tray_view=tray_controls.Snapshot();self.update_tray()
             return
-        if now-self.status_started<5 or not self.isVisible():return
+        if now-self.status_started<5 or (not self.isVisible() and self.tray is None):return
         self.status_started=now;self.probe_generation=self.status_generation;self.status_task=Task(lambda:read_status(self.api))
         self.status_task.signals.completed.connect(self.metrics_loaded,C.Qt.ConnectionType.QueuedConnection);self.status_pool.start(self.status_task)
     @C.Slot(object,object)
     def metrics_loaded(self,result,error):
         self.status_task=None
         if self.probe_generation!=self.status_generation:self.status_started=0.;return
-        if error is not None:self.worker_session=None;self.render_metrics(None);self.update_job_actions();return
+        if error is not None:self.worker_session=None;self.render_metrics(None);self.update_job_actions();self.tray_view=tray_controls.Snapshot();self.update_tray();return
         try:
             self.worker_session=result[1]['worker'];self.render_metrics(status_fields(*result))
             if self.active=='Jobs' and self.task is None:self.fill_runs(self.jobs_table,result[0],True)
             self.update_job_actions()
-        except Exception:self.worker_session=None;self.render_metrics(None);self.update_job_actions()
+            waiting=sorted(r['id'] for r in result[0] if r['stage']=='exception_review' and r['reason']=='REVIEW_PENDING' and r['control']=='BLOCKED')
+            self.tray_view=tray_controls.snapshot(self.worker_session,result[0],bool(self.config['interpreter']),digest(waiting));self.update_tray()
+            if self.tray is not None and not self.tray_muted and self.notices.next(self.tray_view.review,self.tray_view.review_key,time.monotonic()) and self.tray.supportsMessages():
+                self.tray.showMessage('Voynich Research Studio',str(self.tray_view.review)+' · '+self.tr_label('Review required'))
+        except Exception:self.worker_session=None;self.render_metrics(None);self.update_job_actions();self.tray_view=tray_controls.Snapshot();self.update_tray()
+    def enable_tray(self):
+        if self.tray is not None:self.hide();return
+        if os.name!='nt' or not W.QSystemTrayIcon.isSystemTrayAvailable():
+            self.statusBar().showMessage(self.tr_label('Tray unavailable'));return
+        im=brand_icon(64);image=G.QImage(im.tobytes(),im.width,im.height,im.width*4,G.QImage.Format.Format_RGBA8888).copy()
+        self.tray=W.QSystemTrayIcon(G.QIcon(G.QPixmap.fromImage(image)),self)
+        self.tray.activated.connect(self.tray_activated);self.build_tray_menu();self.tray.show()
+        self.tray_button.setText(self.tr_label('Hide to tray'));self.status_started=0.
+        self.statusBar().showMessage(self.tr_label('Tray enabled'))
+    def tray_activated(self,reason):
+        if reason in (W.QSystemTrayIcon.ActivationReason.Trigger,W.QSystemTrayIcon.ActivationReason.DoubleClick):self.open_from_tray()
+    def open_from_tray(self,review=False):
+        self.showNormal();self.raise_();self.activateWindow()
+        if review:self.navigate('Review')
+    def build_tray_menu(self):
+        old=getattr(self,'tray_menu',None);menu=W.QMenu(self);self.tray_menu=menu;self.tray_actions={}
+        menu.addAction(self.tr_label('Open'),lambda:self.open_from_tray())
+        menu.addAction(self.tr_label('Review'),lambda:self.open_from_tray(True));menu.addSeparator()
+        for action,key in [('start','Start worker'),('stop','Stop worker'),('pause','Pause single run'),('resume','Resume single run')]:
+            a=menu.addAction(self.tr_label(key));a.triggered.connect(lambda checked=False,k=action:self.tray_request(k));self.tray_actions[action]=a
+        menu.addSeparator();mute=menu.addAction(self.tr_label('Mute notifications'));mute.setCheckable(True);mute.setChecked(self.tray_muted);mute.toggled.connect(lambda v:setattr(self,'tray_muted',v))
+        menu.addAction(self.tr_label('Exit desktop'),self.close)
+        self.tray.setContextMenu(menu)
+        if old is not None:old.deleteLater()
+        self.update_tray()
+    def update_tray(self):
+        if self.tray is None:return
+        view=self.tray_view
+        self.tray.setToolTip(('VRS · '+view.state+' · '+('—' if view.review is None else str(view.review))+' '+self.tr_label('Review runs'))[:120])
+        for action,a in self.tray_actions.items():a.setEnabled(self.task is None and tray_controls.target(view,action) is not None)
+    def tray_request(self,action):
+        if self.task is not None:return
+        expected=tray_controls.target(self.tray_view,action)
+        if expected is None:return
+        interpreter=self.config['interpreter'];self.status_generation+=1
+        self.tray_view=tray_controls.Snapshot();self.update_tray()
+        self.work(lambda:tray_controls.execute(self.api,interpreter,action,expected,self.api.tray_snapshot(bool(interpreter))),self.tray_ack)
+    def tray_ack(self,result):
+        self.status_started=0.;self.statusBar().showMessage(self.tr_label('Request acknowledged')+' · '+str(result.get('state',result.get('control','—'))))
+
     def outbox_dialog(self):
         value=self.status_value['outbox'] if self.status_value else '—'
         W.QMessageBox.information(self,self.tr_label('Local outbox'),self.tr_label('Local outbox only; no remote connectivity test')+'\n'+self.tr_label('Pending / sending / sent')+': '+value)
@@ -407,7 +459,9 @@ class Workspace(ReviewWindow):
         if self.status_task is not None:
             self.status_timer.stop();event.ignore();C.QTimer.singleShot(200,self.close);return
         super().closeEvent(event)
-        if event.isAccepted():self.status_timer.stop()
+        if event.isAccepted():
+            self.status_timer.stop()
+            if self.tray is not None:self.tray.hide();self.tray.deleteLater();self.tray=None
 
 
 def main():

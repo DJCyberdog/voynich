@@ -1,0 +1,47 @@
+# RC2-04/12 — acceptance disposition, 2026-11-28
+
+**Disposition: BLOCKED for unconditional acceptance and default-launcher activation.**
+No generic PARTIAL/IN_PROGRESS status for this work package. This is not a PASS claim.
+Engineering scope frozen. The newly committed closure changes need exact CI; a regression is a bug, not an excuse to extend scope. No requirement is waived, and the RC2-02h scientific gate remains binding.
+
+## Exact verified baseline
+Commit ad9f05af9840debfbda52aaa0c32c9254a6336b0: six workflows SUCCESS:
+- PR 46182351640; CPU 46182349039; Qt 46182349046; hybrid 46182349037; Windows portable 46182349051; security 46182349097.
+- Qt layouts: 70 geometry records, primary controls contained at actual geometry; 64 requested sizes matched. Six requested Windows sizes differed from actual; simulated factors 1/1.25/1.5/2 do not prove native mixed-monitor DPI or physical screen fit.
+- Windows hosted synthetic p95: theme repaint 43.05 ms; navigation pair 8.88 ms; zoom pair 0.94 ms; managed parked worker separately measured.
+- Actual pinned manuscript: 19/19 tests; 60 vector layers and 4 page zone views; 17,516 abstentions, zero accepted. Concurrent actual CPU classification: 60 canvas zoom-pair samples, 0.81 ms p95, measured process CPU delta 0.64 s. Not owner CUDA or full workspace latency.
+- Portable CPU/review locked Qt startup, offline repair, rollback/replay and root deletion verified in disposable hosted native candidates; candidate not approved for distribution.
+- Qt/review/compute and installed CPU Python advisory scans reported no known vulnerabilities; native library audit is separate.
+
+## Last engineering closure increment
+Qt opt-in Windows tray: local VRS icon, open/review, start/stop/single eligible pause/resume, stale snapshot refusal, coalesced aggregate review notifications and session mute; same pure tray policy as Tk, no startup registration. Hidden desktop continues status polling. Existing fallback unchanged. Added residual locale corrections and persistent catalog-error display. Added bounded in-memory crop cache (8 entries/16 MiB, cleared per queue reload), exact actual source cached navigation measurement, actual theme/language/simple settings save timings and native API tray smoke when shell available. These changes are submitted for exact CI, not declared passed before evidence.
+
+## Blocking acceptance items
+| Gate | Disposition | Required evidence |
+| --- | --- | --- |
+| Hosted baseline UI, scene and portable | PASS | Exact evidence above; no native owner approval inferred |
+| New closure increment | VERIFY_NEW_COMMIT | Exact hosted Qt/CPU/portable and real-source test reports; fix failures as defects |
+| Native Qt Windows geometry, keyboard, mixed monitor | BLOCKED_OWNER_HARDWARE | On owner target at 100/125/150/200% OS scaling, capture effective work area, actual viewport, primary button bounds, keyboard-only identification, dialogs and mixed-monitor transition. Do not substitute Qt environment scaling for physical monitor evidence. |
+| Performance full acceptance | BLOCKED_OWNER_HARDWARE | Run exact locked UI with representative active CPU/CUDA worker; record p50/p95/max and stalls, cache state, hardware and actual worker phase. Original 100/200/300/150/100/200 ms budgets remain unchanged. Include cold start/RSS and next cached glyph. |
+| Native lifecycle/tray and dialog behavior | BLOCKED_OWNER_HARDWARE | RC2-06/07/08/09 retain native acceptance: no visible console, redirected dialogs, actual hide/show, notification display/no focus theft and quiet-hours behavior; start/stop/restart/recovery. |
+| Native Qt redistribution/license approval and standard activation | BLOCKED_LICENSE_REVIEW | See exact wheel review below. Keep explicit developer/qualified candidate Qt entrypoint and Tk default/fallback; do not switch before parity and clearance. |
+
+## Exact Qt wheel license evidence
+Source: GitHub Actions run 46182349051, CPU artifact 15278620955, report vrs-native-cpu.json, component_license_inventory, plan SHA256 6f5dd5a824d743bc784084f4487a49ada3ffec102c8d9bf00737cb07aef8881c. No raw research data in this evidence. The wheel hashes match the published PyPI Windows x64 release files.
+
+| Wheel | SHA256 | Inventoried native components | Declared license files |
+| --- | --- | --- | --- |
+| pyside6_essentials-6.11.3-cp310-abi3-win_amd64.whl | ea61687d2c27f8cc7a851c259481be1001dbffa3bebacea4491d9905e7a5d0cf | 239 | LicenseRef-Qt-Commercial.txt |
+| shiboken6-6.11.3-cp310-abi3-win_amd64.whl | 1d38919492d08417b7579ad077bc81110d05183d21eb21d66316bc556140a8a3 | 13 | LicenseRef-Qt-Commercial.txt |
+
+Both reports show empty declared_license_expression and hashed legacy License metadata, one inventoried license file each. This does **not** establish that these public wheels are commercial-only; official package descriptions offer open-source alternatives. It does establish that this inventory is insufficient to approve redistribution. Exact corresponding source, applicable module/third-party notice texts, replacement/relinking rights and obligations, native component security and owner disposition remain mandatory. Similar notice questions have been raised upstream (PYSIDE-3485, different release); not an authoritative answer for these two hashes. Do not invent a commercial entitlement or change license by editing metadata.
+
+Primary references (checked 2026-11-28):
+- https://pypi.org/project/PySide6-Essentials/6.11.3/
+- https://pypi.org/project/shiboken6/6.11.3/
+- https://doc.qt.io/qtforpython-6/
+- https://doc.qt.io/qtforpython-6/licenses.html
+- https://www.qt.io/development/open-source-lgpl-obligations
+- https://www.mail-archive.com/pyside%40qt-project.org/msg03212.html
+
+Keep Qt dynamically imported, separate wheels, no Qt binaries embedded in source-only patch. No bundled binary redistribution approval. Existing explicit approved portable lock and rollback remain intact. Do not produce or distribute any RC2 patch before RC2-02h PASS. The disposition records blockers, not a new architecture, scope change, waiver, legal opinion, or claim of complete RC2 acceptance.

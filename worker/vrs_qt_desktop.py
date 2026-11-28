@@ -10,6 +10,8 @@ from vrs_desktop_api import Desktop
 
 
 REVIEW_DE={
+    "Previous committed revision": "Vorherige übernommene Revision",
+    "New revision requires explicit review. No prior decision overwritten.": "Neue Revision erfordert explizite Prüfung. Keine vorherige Entscheidung überschrieben.",
     "Reference panel": "Referenzbereich",
     "Refresh runs": "Runs aktualisieren",
     "Previous": "Zurück",
@@ -202,7 +204,8 @@ class ReviewWindow(W.QMainWindow):
         self.task=None;self.callback=None
         self.run=None;self.queue=None;self.offset=0;self.index=0;self.item=None
         self.crop=None;self.page=None;self.zone_page=None;self.vectors=None;self.hypothesis=0
-        self.mode='context';self.catalog={};self.maps={};self.samples=[];self.sample_index=0;self.draft=None;self.gallery=None
+        self.crop_cache={};self.crop_cache_bytes=0
+        self.mode='context';self.catalog={};self.catalog_error=None;self.maps={};self.samples=[];self.sample_index=0;self.draft=None;self.gallery=None
         self.setWindowTitle('VRS · Qt migration / review')
         self.setMinimumSize(800,520)
         self.resize(1280,800)
@@ -315,8 +318,8 @@ class ReviewWindow(W.QMainWindow):
         if self.task is None:self.kind_changed()
 
     def catalog_loaded(self,value):
-        self.catalog,error=value
-        if error:self.sample_meta.setText(self.rt('Catalog unavailable: ')+error)
+        self.catalog,self.catalog_error=value
+        if self.catalog_error:self.sample_meta.setText(self.rt('Catalog unavailable: ')+self.catalog_error)
         self.load_runs()
 
     def load_runs(self):
@@ -346,6 +349,7 @@ class ReviewWindow(W.QMainWindow):
         self.work(lambda:self.api.review(run,offset),lambda q:self.queue_loaded(q,offset,last))
 
     def queue_loaded(self,q,offset,last=False):
+        self.crop_cache.clear();self.crop_cache_bytes=0
         self.queue=q;self.offset=offset;self.index=max(0,len(q['items'])-1) if last else 0
         snap=q['snapshot']
         self.update_review_caption()
@@ -359,7 +363,7 @@ class ReviewWindow(W.QMainWindow):
         if hasattr(self,'gallery_button'):self.gallery_button.setEnabled(self.task is None and bool(self.catalog.get(self.scheme.currentText(),{}).get('entries')))
 
     def clear_sample(self):
-        self.samples=[];self.sample_index=0;self.sample.clear();self.sample.setText(self.rt('No visual sample'));self.sample_meta.clear()
+        self.samples=[];self.sample_index=0;self.sample.clear();self.sample.setText(self.rt('No visual sample'));self.sample_meta.setText(self.rt('Catalog unavailable: ')+self.catalog_error if self.catalog_error else '')
 
     def reference_selected(self,*_):
         if self.task is not None:return
@@ -489,7 +493,7 @@ class ReviewWindow(W.QMainWindow):
 
     def revision_loaded(self,value):
         if value is None:self.statusBar().showMessage(self.rt('No previous decision'));return
-        self.provenance.setPlainText(f"Previous committed revision {value['expected_revision']+1} · {value['kind']} · {value['reviewer']}\nNew revision requires explicit review. No prior decision overwritten.")
+        self.provenance.setPlainText(f"{self.rt('Previous committed revision')} {value['expected_revision']+1} · {self.rt(value['kind'])} · {value['reviewer']}\n"+self.rt('New revision requires explicit review. No prior decision overwritten.'))
 
     def save_decision(self,send):
         if self.task is not None or self.item is None or self.crop is None:return
@@ -512,7 +516,20 @@ class ReviewWindow(W.QMainWindow):
         if not self.queue or not self.queue['items']:return
         self.item=self.queue['items'][self.index];item=self.item
         self.update_review_caption()
-        self.work(lambda:self.api.crop(item),self.crop_loaded)
+        key=(item['id'],item['revision'])
+        if key in self.crop_cache:
+            result,size=self.crop_cache.pop(key);self.crop_cache[key]=(result,size);self.crop_loaded(result);return
+        self.work(lambda:self.api.crop(item),self.cache_crop)
+
+    def cache_crop(self,result):
+        # In-memory snapshots only, bound to this verified queue page. Explicit refresh
+        # or new queue/revision discards every cached crop. No scientific validation skipped on submit.
+        key=(self.item['id'],self.item['revision']);im,_=result;size=im.width*im.height*len(im.getbands())
+        if size<=16*1024**2:
+            while self.crop_cache and (len(self.crop_cache)>=8 or self.crop_cache_bytes+size>16*1024**2):
+                _,old=self.crop_cache.pop(next(iter(self.crop_cache)));self.crop_cache_bytes-=old
+            self.crop_cache[key]=(result,size);self.crop_cache_bytes+=size
+        self.crop_loaded(result)
 
     def crop_loaded(self,result):
         self.crop=result;self.context(False);self.kind_changed()

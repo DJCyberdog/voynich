@@ -6,6 +6,8 @@ A missing visual exemplar is not evidence that a glyph is absent.
 from PySide6 import QtCore as C,QtGui as G,QtWidgets as W
 
 TEXT={
+    'Page':('Page','Seite'),
+    'Absent':('Absent from inventory','Nicht im Inventar'),
     'Title':('Identify a sign','Zeichen erkennen'),
     'Prompt':('Which reference looks like this sign?','Welches Zeichen sieht so aus?'),
     'Original':('Original sign','Originalzeichen'),
@@ -95,7 +97,7 @@ class Guided(W.QWidget):
         self.scheme_box.blockSignals(True);self.scheme_box.clear();self.scheme_box.addItems(list(o.maps) if identity else [])
         if self.scheme in o.maps:self.scheme_box.setCurrentText(self.scheme)
         self.scheme_box.blockSignals(False);self.scheme=self.scheme_box.currentText()
-        self.progress.setText(f"Page {item['page']} · {o.offset+o.index+1} · Rev. {item['revision']}" if identity else self.text('NoCandidate'))
+        self.progress.setText(f"{self.text('Page')} {item['page']} · {o.offset+o.index+1} · Rev. {item['revision']}" if identity else self.text('NoCandidate'))
         self.context_button.setText(self.text('Crop' if self.context else 'Context'));self.draw_original();self.update_decisions()
     def draw_original(self):
         if self.identity is None or self.owner.crop is None:self.original.clear();return
@@ -175,7 +177,7 @@ class Guided(W.QWidget):
     def update_decisions(self):
         o=self.owner;kind=o.kind.token();ready=self.identity is not None and o.task is None
         complete=ready and bool(o.reviewer.text().strip()) and (kind!='glyph' or all(s.token() in ('unknown','absent') or (s.token()=='mapped' and l.currentData() is not None) for s,l in o.maps.values()))
-        self.decisions.setText(self.text('Disposition')+': '+(self.text({'deferred':'Later','false_positive':'NotSign','compound':'Compound'}[kind]) if kind!='glyph' else ' · '.join(n+': '+(str(l.currentData()) if s.token()=='mapped' else self.text('Unknown') if s.token()=='unknown' else self.text('Incomplete') if s.token()=='unreviewed' else s.token()) for n,(s,l) in o.maps.items()))+'\n'+self.text('Confirm'))
+        self.decisions.setText(self.text('Disposition')+': '+(self.text({'deferred':'Later','false_positive':'NotSign','compound':'Compound'}[kind]) if kind!='glyph' else ' · '.join(n+': '+(str(l.currentData()) if s.token()=='mapped' else self.text('Unknown') if s.token()=='unknown' else self.text('Incomplete') if s.token()=='unreviewed' else self.text('Absent')) for n,(s,l) in o.maps.items()))+'\n'+self.text('Confirm'))
         for b,k in ((self.later,'deferred'),(self.not_sign,'false_positive'),(self.compound,'compound')):b.setChecked(kind==k);b.setEnabled(ready)
         for label,b,valid in self.tiles:
             b.setEnabled(ready and valid)

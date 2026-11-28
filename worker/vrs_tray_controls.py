@@ -45,3 +45,14 @@ def execute(api, interpreter, action, expected, fresh):
     if action == 'stop':
         return api.stop(expected_session=expected[0])
     return api.control(interpreter, action, expected[1])
+
+
+class Notifications:
+    """Coalesce by parked-run set; no candidate details or repeated idle alerts."""
+    def __init__(self): self.last=None; self.last_time=-1e9
+    def next(self,count,key,now):
+        if count is None: return False  # Unknown is not an empty review queue.
+        if not count: self.last=None; return False
+        if key==self.last or now-self.last_time<30: return False
+        self.last=key; self.last_time=now; return True
+

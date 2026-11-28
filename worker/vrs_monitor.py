@@ -23,15 +23,7 @@ DE.update({'Request pending':'Anfrage läuft','Request acknowledged':'Anfrage be
 
 DE.update({'Pause single run':'Einzelnen Run pausieren','Resume single run':'Einzelnen Run fortsetzen','Mute notifications':'Benachrichtigungen stummschalten','Review runs':'Review-Runs','NOT_MANAGED':'Nicht verwaltet','NOT_RUNNING':'Nicht aktiv','FAILED':'Fehlgeschlagen'})
 
-class Notifications:
-    """Coalesce by parked-run set; no candidate details or repeated idle alerts."""
-    def __init__(self): self.last=None; self.last_time=-1e9
-    def next(self,count,key,now):
-        if count is None: return False  # Unknown is not an empty review queue.
-        if not count: self.last=None; return False
-        if key==self.last or now-self.last_time<30: return False
-        self.last=key; self.last_time=now; return True
-
+Notifications=tray_controls.Notifications
 
 DE.update({'Outbox':'Postausgang','Stages':'Phasen','Review runs':'Review-Runs','Status unavailable':'Status nicht verfügbar','Local outbox only; no remote connection check':'Nur lokaler Postausgang; keine Remote-Verbindungsprüfung','Pending / Sending / Sent':'Offen / Versand / Gesendet','Device-wide GPU':'GPU geräteweit'})
 

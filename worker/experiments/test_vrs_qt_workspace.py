@@ -37,7 +37,15 @@ class WorkspaceTests(unittest.TestCase):
                 time.sleep(.01)
             self.fail('Workspace timeout: '+window.statusBar().currentMessage())
         try:
-            settle(True);self.assertEqual(window.status_value['review'],'1')
+            settle(True);self.assertEqual(window.status_value['review'],'1');self.assertIsNone(window.tray)
+            from vrs_tray_controls import Snapshot
+            self.assertEqual(window.tray_view.review,1)
+            if sys.platform=='win32' and W.QSystemTrayIcon.isSystemTrayAvailable():
+                window.enable_tray();self.assertIsNotNone(window.tray);self.assertTrue(window.tray.isVisible())
+                window.tray_view=Snapshot();window.update_tray();self.assertTrue(all(not a.isEnabled() for a in window.tray_actions.values()))
+                window.enable_tray();self.assertFalse(window.isVisible());window.open_from_tray();self.assertTrue(window.isVisible())
+                window.tray.hide();window.tray.deleteLater();window.tray=None
+            print('QT_TRAY_SCOPE '+('HOSTED_NATIVE_API' if sys.platform=='win32' and W.QSystemTrayIcon.isSystemTrayAvailable() else 'UNAVAILABLE'),flush=True)
             item=window.item['id'];canvas=window.canvas
             window.navigate('Overview');settle()
             self.assertEqual(window.overview_table.item(0,0).text(),run)
@@ -98,6 +106,15 @@ class WorkspaceTests(unittest.TestCase):
                     measurements[name]=dict(n=len(samples),p50_ms=statistics.median(samples),p95_ms=sorted(samples)[math.ceil(.95*len(samples))-1],max_ms=max(samples))
                 print('QT_WORKSPACE_PROFILE '+json.dumps(dict(scope='hosted synthetic',worker=label,actual_size=[window.width(),window.height()],measurements=measurements)),flush=True)
             profile('stopped')
+            window.navigate('Settings');settle();samples={k:[] for k in ('theme_save','language_save','simple_save')}
+            for name in samples:
+                for _ in range(10):
+                    if name=='theme_save':window.theme_choice.setCurrentIndex(1-window.theme_choice.currentIndex())
+                    elif name=='language_save':window.language_choice.setCurrentIndex(1-window.language_choice.currentIndex())
+                    start=time.perf_counter();window.save_preferences();deadline=time.monotonic()+10
+                    while window.task is not None and time.monotonic()<deadline:app.processEvents();time.sleep(.001)
+                    self.assertIsNone(window.task);app.processEvents();self.assertEqual(api.settings()['language'],window.language_choice.currentData());self.assertEqual(api.settings()['theme'],window.theme_choice.currentData());samples[name].append((time.perf_counter()-start)*1000)
+            print('QT_PREFERENCE_PROFILE '+json.dumps({k:dict(n=len(v),p50_ms=statistics.median(v),p95_ms=sorted(v)[math.ceil(.95*len(v))-1],max_ms=max(v)) for k,v in samples.items()}),flush=True)
             window.navigate('Jobs');settle(True);window.jobs_table.selectRow(0);window.update_job_actions()
             self.assertTrue(window.start_button.isEnabled());self.assertFalse(window.stop_button.isEnabled())
             window.start_worker();settle();self.assertEqual(api.session()['state'],'RUNNING');self.assertTrue(window.stop_button.isEnabled())

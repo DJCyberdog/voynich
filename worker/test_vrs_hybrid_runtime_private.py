@@ -250,6 +250,24 @@ class HybridRuntimeQualification(unittest.TestCase):
                     self.assertEqual(qt_checked,checked*5);qt_view.close();qt_app.processEvents();print(json.dumps(dict(qt_real_source_vector_layers=qt_checked,qt_real_source_page_zones=zone_checked,scientific_status='UNADJUDICATED')),flush=True)
                 self.assertEqual(checked,3*sum(bool(row['candidates']) for row in data['pages']))
                 self.assertEqual(zone_checked,sum(bool(row['candidates']) for row in data['pages']))
+                if qt_view is not None:
+                    from vrs_qt_desktop import ReviewWindow
+                    review=ReviewWindow(ops);review.resize(1024,650);review.show()
+                    def settle_review():
+                        deadline=time.monotonic()+30
+                        while review.task is not None and time.monotonic()<deadline:qt_app.processEvents();time.sleep(.005)
+                        self.assertIsNone(review.task);qt_app.processEvents()
+                    try:
+                        settle_review();self.assertEqual(review.run,run);self.assertGreaterEqual(len(review.queue['items']),2)
+                        first=review.item['id'];review.move(1);settle_review();second=review.item['id'];self.assertNotEqual(first,second)
+                        if len(review.crop_cache)>=2:
+                            samples=[]
+                            with patch.object(ops,'crop',side_effect=AssertionError('Cached preview unexpectedly reread')):
+                                for _ in range(20):
+                                    start=time.perf_counter();review.move(-1);self.assertEqual(review.item['id'],first);review.move(1);qt_app.processEvents();self.assertEqual(review.item['id'],second);samples.append((time.perf_counter()-start)*1000)
+                            print('QT_CACHED_GLYPH_PROFILE '+json.dumps(dict(status='MEASURED',n=len(samples),operation='previous+next cached pair',p50_ms=statistics.median(samples),p95_ms=sorted(samples)[math.ceil(.95*len(samples))-1],max_ms=max(samples))),flush=True)
+                        else:print('QT_CACHED_GLYPH_PROFILE '+json.dumps(dict(status='NOT_OBSERVED',reason='cache byte budget')),flush=True)
+                    finally:review.close();qt_app.processEvents()
                 item=q['items'][0]
                 # A synthetic deferred disposition is a transport test, not scientific annotation.
                 draft=ops.stage_decision(item,q['snapshot'],q['inventory'],'qualification-fixture','deferred',{})
