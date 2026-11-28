@@ -179,6 +179,17 @@ def plan(root, profile, rel, approved):
     return v
 
 
+def select_ui(root,state,requested='auto'):
+    """Select from the approved local lock, never probe arbitrary global packages."""
+    need(requested in ('auto','qt','tk'),'Unknown presentation')
+    if requested=='tk':return 'tk'
+    locked=plan(root,state['profile'],state['plan'],state['sha256'])
+    pair=('pyside6-essentials','shiboken6')
+    available=all(any(line.startswith(name+'==6.11.3 --hash=sha256:') for line in locked['requirements']) for name in pair)
+    if requested=='qt':need(available,'Qt not in approved portable lock')
+    return 'qt' if available else 'tk'
+
+
 def exe(root,profile): return local(root,f'.venv/{profile}/Scripts/python.exe')
 
 
@@ -278,8 +289,8 @@ def worker_stopped(root):
 
 
 def main():
-    p=argparse.ArgumentParser(description=__doc__); p.add_argument('action',choices=('probe','setup','repair','update','start','stop','diagnostics','logs','repository','collaboration','learning','modules','secret-set','secret-delete')); p.add_argument('--root',type=Path,default=Path(__file__).resolve().parent); p.add_argument('--profile',choices=('auto',*PROFILES),default='auto'); p.add_argument('--ui',choices=('tk','qt'),default='tk'); p.add_argument('--plan'); p.add_argument('--approve'); p.add_argument('--online',action='store_true'); p.add_argument('--source',type=Path); p.add_argument('--recover-source',action='store_true'); p.add_argument('--slot',action='append',default=[]); a,extra=p.parse_known_args(); need(not extra or a.action in ('repository','collaboration','learning','modules') and extra[0]=='--','Unexpected arguments'); extra=extra[1:]; root=a.root.resolve(strict=True)
-    need(a.ui=='tk' or a.action=='start','Qt UI option requires start')
+    p=argparse.ArgumentParser(description=__doc__); p.add_argument('action',choices=('probe','setup','repair','update','start','stop','diagnostics','logs','repository','collaboration','learning','modules','secret-set','secret-delete')); p.add_argument('--root',type=Path,default=Path(__file__).resolve().parent); p.add_argument('--profile',choices=('auto',*PROFILES),default='auto'); p.add_argument('--ui',choices=('auto','tk','qt'),default='auto'); p.add_argument('--plan'); p.add_argument('--approve'); p.add_argument('--online',action='store_true'); p.add_argument('--source',type=Path); p.add_argument('--recover-source',action='store_true'); p.add_argument('--slot',action='append',default=[]); a,extra=p.parse_known_args(); need(not extra or a.action in ('repository','collaboration','learning','modules') and extra[0]=='--','Unexpected arguments'); extra=extra[1:]; root=a.root.resolve(strict=True)
+    need(a.ui=='auto' or a.action=='start','UI option requires start')
     environment(root)
     from vrs_portable_logs import event, export
     event(root,'setup' if a.action in ('setup','repair','update') else 'application','INFO','COMMAND_START',action=a.action)

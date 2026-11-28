@@ -363,16 +363,19 @@ class Workspace(ReviewWindow):
         if self.task is not None:return
         value=dict(self.config,theme=self.theme_choice.currentData(),language=self.language_choice.currentData(),reviewer=self.identity.text(),
                    project=self.project.text(),interpreter=self.interpreter.text(),catalog=self.catalog_path.text(),evidence_mode=self.evidence_mode.currentText())
+        if value==self.config:self.statusBar().showMessage(self.tr_label('Settings saved'));return
         def save():
             catalog=self.api.catalog(value['catalog']) if value['catalog']!=self.config['catalog'] else None
             return self.api.save_settings(value),catalog
         self.work(save,self.preferences_saved)
     def preferences_saved(self,result):
-        value,catalog=result;changed=value['reviewer']!=self.config['reviewer'];interpreter_changed=value['interpreter']!=self.config['interpreter'];self.config=value
+        value,catalog=result;previous=self.config;changed=value['reviewer']!=previous['reviewer'];interpreter_changed=value['interpreter']!=previous['interpreter'];self.config=value
         if interpreter_changed:self.status_generation+=1;self.tray_view=tray_controls.Snapshot();self.update_tray();self.status_started=0.
         if changed:self.reviewer.setText(value['reviewer'])
         if catalog is not None:self.catalog=catalog;self.catalog_error=None;self.clear_sample();self.update_refs()
-        self.apply_theme(value['theme']);self.retranslate();self.statusBar().showMessage(self.tr_label('Settings saved'))
+        if value['theme']!=previous['theme']:self.apply_theme(value['theme'])
+        if value['language']!=previous['language']:self.retranslate()
+        self.statusBar().showMessage(self.tr_label('Settings saved'))
     def render_metrics(self,fields):
         self.status_value=fields
         for key,(name,b) in self.metric_buttons.items():

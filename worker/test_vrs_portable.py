@@ -50,6 +50,18 @@ class TestPortable(unittest.TestCase):
         with self.assertRaises(ValueError):p.extract(z,out)
         with zipfile.ZipFile(z,'w') as f:f.writestr('bin/x',b'abc')
         p.extract(z,out);self.assertEqual((out/'bin/x').read_bytes(),b'abc')
+    def test_default_ui_lock_and_explicit_fallback(self):
+        v,h=self.make_plan();state=dict(profile='review',plan='config/plan.json',sha256=h)
+        self.assertEqual(p.select_ui(self.root,state),'tk')
+        self.assertEqual(p.select_ui(self.root,state,'tk'),'tk')
+        with self.assertRaisesRegex(ValueError,'Qt not in approved'):p.select_ui(self.root,state,'qt')
+        for name in ('pyside6-essentials','shiboken6'):
+            item=self.asset(name+'.whl',name.encode());v['wheels'].append(item)
+            v['requirements'].append(f"{name}==6.11.3 --hash=sha256:{item['sha256']}")
+        p.save(self.root/'config/plan.json',v);state['sha256']=p.digest(self.root/'config/plan.json')
+        self.assertEqual(p.select_ui(self.root,state),'qt');self.assertEqual(p.select_ui(self.root,state,'qt'),'qt')
+        self.assertEqual(p.select_ui(self.root,state,'tk'),'tk')
+        with self.assertRaisesRegex(ValueError,'Plan approval mismatch'):p.select_ui(self.root,dict(state,sha256='0'*64))
     def test_plan_offline_tamper(self):
         v,h=self.make_plan();self.assertEqual(p.plan(self.root,'review','config/plan.json',h),v)
         with self.assertRaises(ValueError):p.plan(self.root,'review','config/plan.json','0'*64)

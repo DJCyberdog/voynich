@@ -145,7 +145,7 @@ def exercise(w):
         while app.future is not None and time.monotonic()<deadline:w.update();time.sleep(.02)
         assert app.future is None
     settle(); app.show('Logs'); settle(); assert 'COMMAND_OK' in app.log_text.get('1.0','end'); app.show('Jobs'); settle(); app.close()
-with patch.object(Monitor,'__init__',init),patch.object(tk.Tk,'mainloop',exercise):launch(Path.cwd(),'start')
+with patch.object(Monitor,'__init__',init),patch.object(tk.Tk,'mainloop',exercise):launch(Path.cwd(),'start','tk')
 assert not any(x['event']=='CRASH' for x in records(Path.cwd()))
 """)
         step('actual_desktop_log_view',desktop)
@@ -173,7 +173,7 @@ def exercise(app):
     window.status_timer.stop();end=time.monotonic()+20
     while window.status_task is not None and time.monotonic()<end:app.processEvents();time.sleep(.02)
     assert window.status_task is None;window.close();app.processEvents();return 0
-with patch.object(W.QApplication,'exec',lambda self:exercise(self)):launch(root,'start','qt')
+with patch.object(W.QApplication,'exec',lambda self:exercise(self)):launch(root,'start')
 """)
         step('locked_root_local_qt_desktop',qt_desktop)
         def ui_profile():
@@ -232,7 +232,7 @@ def exercise(w):
     else:app.close()
     save(Path.cwd()/'workspace/ui-qualification.json',result)
 with patch.object(Monitor,'__init__',init),patch.object(tk.Tk,'mainloop',exercise):
-    launch(Path.cwd(),'start')
+    launch(Path.cwd(),'start','tk')
 """
             env=environment(root)
             if owner_interactive:env['VRS_OWNER_TRAY_TEST']='1'
@@ -264,7 +264,7 @@ with patch.object(Monitor,'__init__',init),patch.object(tk.Tk,'mainloop',exercis
             try:active(root)
             except ValueError:return
             raise AssertionError('Stale environment accepted')
-        step('moved_environment_refused',moved_check);step('offline_repair',lambda:batch(root,'Repair'));step('relocated_gui',lambda:run(smoke));need((root/'workspace/preserve.txt').read_text()=='synthetic-state','State lost')
+        step('moved_environment_refused',moved_check);step('offline_repair',lambda:batch(root,'Repair'));step('relocated_gui',lambda:run(smoke));step('relocated_default_qt_desktop',qt_desktop);need((root/'workspace/preserve.txt').read_text()=='synthetic-state','State lost')
         if profile=='review':
             def restored_package():
                 # Actual portable installation, not just the synthetic ledger fixture.

@@ -75,7 +75,7 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           $py = Join-Path $app ".venv\cpu\Scripts\python.exe"
           if (-not (Test-Path -LiteralPath $py)) { throw "Local interpreter absent" }
-          & $py -E -s -B -c "import sys, pathlib, torch, tkinter; r=pathlib.Path(sys.argv[1]).resolve(); assert pathlib.Path(sys.prefix).resolve()==r/'.venv'/'cpu'; assert pathlib.Path(sys.base_prefix).resolve()==r/'runtime'/'cpu'; assert torch.version.cuda is None; print(torch.ones(4).sum().item()); print(tkinter.Tcl().eval('info patchlevel'))" $app
+          & $py -E -s -B -c "import sys, pathlib, torch, tkinter, PySide6, shiboken6; r=pathlib.Path(sys.argv[1]).resolve(); sys.path.insert(0,str(r)); from vrs_portable import active, select_ui; assert pathlib.Path(sys.prefix).resolve()==r/'.venv'/'cpu'; assert pathlib.Path(sys.base_prefix).resolve()==r/'runtime'/'cpu'; assert torch.version.cuda is None; assert PySide6.__version__==shiboken6.__version__=='6.11.3'; assert select_ui(r,active(r))=='qt'; assert select_ui(r,active(r),'tk')=='tk'; print(torch.ones(4).sum().item()); print(tkinter.Tcl().eval('info patchlevel'))" $app
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           Copy-Item "$app\config\bootstrap-origin.json" "${{ runner.temp }}\vrs-auto-origin.json"
           Copy-Item "$app\config\portable.json" "${{ runner.temp }}\vrs-auto-installed.json"

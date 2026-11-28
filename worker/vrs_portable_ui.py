@@ -1,7 +1,7 @@
 """Portable desktop entry point and bounded local log viewer."""
 import sys
 from pathlib import Path
-from vrs_portable import active, exe, need, environment
+from vrs_portable import active, exe, need, environment, select_ui
 from vrs_portable_logs import event, crash, records, export, LEVELS, MODULES
 from vrs_ui_format import log_line
 
@@ -23,7 +23,7 @@ def qt_environment(root,state):
     return plugins
 
 
-def launch(root,action,ui='tk'):
+def launch(root,action,ui='auto'):
     from vrs_operations import Operations
     s=active(root)
     if action=='stop':
@@ -37,6 +37,7 @@ def launch(root,action,ui='tk'):
                 time.sleep(.25)
             raise ValueError('Worker stop not confirmed')
         need(state in ('STOPPED','NOT_MANAGED'),'Worker recovery required before maintenance'); return
+    ui=select_ui(root,s,ui)
     if ui=='qt':
         from vrs_operations import Operations
         plugins=qt_environment(root,s)
@@ -86,5 +87,5 @@ def launch(root,action,ui='tk'):
 
 if __name__=='__main__':
     root=Path(sys.argv[1]).resolve(strict=True)
-    try:launch(root,sys.argv[2],sys.argv[3] if len(sys.argv)>3 else 'tk')
+    try:launch(root,sys.argv[2],sys.argv[3] if len(sys.argv)>3 else 'auto')
     except Exception as e:crash(root,'application',e); sys.exit(1)
