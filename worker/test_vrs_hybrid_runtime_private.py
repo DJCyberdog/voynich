@@ -176,6 +176,14 @@ class HybridRuntimeQualification(unittest.TestCase):
             # No manual ground truth and no approved recognition model are involved.
             expected_total=sum(r['candidates'] for r in data['pages'])
             self.assertGreater(expected_total,0)
+            qt_view=None;qt_samples=[];qt_cpu=[]
+            if os.environ.get('VRS_RC2_QT_REPLAY')=='1':
+                from PySide6 import QtWidgets as W
+                from vrs_qt_desktop import ManuscriptView
+                import fitz, vrs_ink as ink, psutil, statistics, math
+                qt_app=W.QApplication.instance() or W.QApplication([]);qt_view=ManuscriptView();qt_view.resize(900,650);qt_view.show()
+                with fitz.open(root/'source.pdf') as doc:qt_page,_=ink.native_page(doc[3])
+                qt_view.display(qt_page,None);qt_app.processEvents()
             try:
                 session=ops.start(sys.executable)
                 self.assertEqual(session['evidence_mode'],'hybrid')
@@ -184,7 +192,14 @@ class HybridRuntimeQualification(unittest.TestCase):
                     job=next(x for x in ops.jobs() if x['id']==run)
                     if job['control'] in ('BLOCKED','PAUSED','CANCELLED'):break
                     self.assertEqual(ops.session()['state'],'RUNNING')
-                    time.sleep(.5)
+                    if qt_view is not None and job['locked'] and job['stage']=='glyph_classification' and len(qt_samples)<60:
+                        process=psutil.Process(session['pid']);before=process.cpu_times();batch=[]
+                        for _ in range(10):
+                            t=time.perf_counter();qt_view.zoom(1.25);qt_view.zoom(.8);qt_app.processEvents();batch.append((time.perf_counter()-t)*1000)
+                        time.sleep(.1);after=process.cpu_times();current=next(x for x in ops.jobs() if x['id']==run)
+                        cpu_delta=after.user+after.system-before.user-before.system
+                        if current['locked'] and current['stage']=='glyph_classification' and cpu_delta>0:qt_samples.extend(batch);qt_cpu.append(cpu_delta)
+                    time.sleep(.1 if qt_view is not None else .5)
                 self.assertEqual((job['control'],job['stage'],job['reason']),('BLOCKED','exception_review','REVIEW_PENDING'),job)
                 q=ops.review(run,limit=1)
                 self.assertEqual(q['snapshot']['pending'],expected_total)
@@ -195,11 +210,10 @@ class HybridRuntimeQualification(unittest.TestCase):
                 # Actual persisted queue identity + source/crop replay + native sidecar.
                 # Use predetermined sampled page offsets, not cherry-picked successful views.
                 offset=0;checked=0;zone_checked=0;qt_checked=0
-                qt_view=None
-                if os.environ.get('VRS_RC2_QT_REPLAY')=='1':
-                    from PySide6 import QtWidgets as W,QtCore as C
-                    from vrs_qt_desktop import ManuscriptView
-                    qt_app=W.QApplication.instance() or W.QApplication([]);qt_view=ManuscriptView();qt_view.resize(900,650);qt_view.show();qt_app.processEvents()
+                if qt_view is not None:
+                    report=dict(scope='actual pinned source; concurrent managed CPU glyph classification; canvas zoom pair only',samples=len(qt_samples),worker_cpu_seconds=sum(qt_cpu),status='MEASURED' if qt_samples else 'NOT_OBSERVED')
+                    if qt_samples:report.update(p50_ms=statistics.median(qt_samples),p95_ms=sorted(qt_samples)[math.ceil(.95*len(qt_samples))-1],max_ms=max(qt_samples))
+                    print('QT_REAL_WORKER_PROFILE '+json.dumps(report),flush=True)
                 for row in data['pages']:
                     if row['candidates']:
                         sample=ops.review(run,offset=offset,limit=1)['items'][0]
@@ -246,6 +260,7 @@ class HybridRuntimeQualification(unittest.TestCase):
                 self.assertEqual(app.ledger.outbox(),[])
                 print(json.dumps(dict(managed_review_candidates=expected_total,accepted=0,desktop_api_previews=checked,deferred_transport_test=1,scientific_status='UNADJUDICATED')),flush=True)
             finally:
+                if qt_view is not None:qt_view.close();qt_app.processEvents()
                 if ops.session()['state'] in ('RUNNING','STOP_REQUESTED'):ops.stop()
                 deadline=time.monotonic()+30
                 while ops.session()['state']=='STOP_REQUESTED' and time.monotonic()<deadline:time.sleep(.2)

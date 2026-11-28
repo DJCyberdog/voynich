@@ -150,7 +150,7 @@ class Guided(W.QWidget):
             if self.identity!=identity or self.scheme!=scheme:return
             for i,(label,source,im) in enumerate(rows):
                 b=W.QToolButton();b.setToolButtonStyle(C.Qt.ToolButtonStyle.ToolButtonTextUnderIcon);b.setText(label);b.setCheckable(True)
-                b.setSizePolicy(W.QSizePolicy.Policy.Expanding,W.QSizePolicy.Policy.Expanding);b.setMinimumSize(85,90 if self.show_all else 65);b.setToolTip(source or self.text('Missing'))
+                b.setSizePolicy(W.QSizePolicy.Policy.Expanding,W.QSizePolicy.Policy.Expanding);b.setMinimumSize(85,90 if self.show_all else 65);b.setToolTip(source or self.text('Missing'));b.setAccessibleName(label+' · '+(source or self.text('Missing')))
                 if im is not None:
                     q=G.QImage(im.tobytes(),im.width,im.height,im.width*3,G.QImage.Format.Format_RGB888).copy()
                     b.setIcon(G.QIcon(G.QPixmap.fromImage(q)));b.setIconSize(C.QSize(112,70));b.clicked.connect(lambda checked=False,n=label:self.choose(n))

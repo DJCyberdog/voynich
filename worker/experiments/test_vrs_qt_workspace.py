@@ -1,5 +1,6 @@
 """Actual Qt workspace smoke; no private source, remote calls or worker startup."""
 import sys
+import os
 import tempfile
 import time
 import json
@@ -8,7 +9,7 @@ import statistics
 import unittest
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-from PySide6 import QtWidgets as W
+from PySide6 import QtWidgets as W,QtCore as C,QtTest
 from vrs_qt_workspace import Workspace
 from vrs_operations import Operations
 from vrs_desktop_api import ReadLedger
@@ -64,9 +65,29 @@ class WorkspaceTests(unittest.TestCase):
             self.assertEqual(window.save_button.text(),'Entwurf speichern');self.assertEqual(window.maps['Eva-'][0].token(),'mapped');self.assertEqual(window.maps['Eva-'][0].currentText(),'Zugeordnet');self.assertEqual(window.maps['STA1'][0].token(),'unknown')
             window.navigate('Review');settle();self.assertEqual(window.item['id'],item)
             self.assertEqual(sha(db),before);self.assertEqual(f.app.ledger.outbox(),[])
+            def inside(widget):
+                self.assertTrue(widget.isVisible(),widget.objectName() or widget.text())
+                self.assertGreater(widget.width(),0);self.assertGreater(widget.height(),0)
+                parent=widget.parentWidget()
+                while parent is not None:
+                    rect=C.QRect(widget.mapTo(parent,C.QPoint(0,0)),widget.size())
+                    self.assertTrue(parent.rect().contains(rect),f"{widget.text()} clipped: {rect} / {parent.rect()}")
+                    if parent is window:break
+                    parent=parent.parentWidget()
+            for language in ('en','de'):
+                window.config['language']=language;window.retranslate()
+                for width,height in ((800,600),(1024,650),(1440,900),(1920,1080),(2560,1440),(3440,1440),(3840,2160)):
+                    window.resize(width,height);app.processEvents()
+                    for button in (window.save_button,window.submit_button,*window.nav_buttons.values()):inside(button)
+                    window.reference_toggle.setFocus();QtTest.QTest.keyClick(window.reference_toggle,C.Qt.Key.Key_Space);app.processEvents()
+                    self.assertFalse(window.reference_panel.isVisible())
+                    for button in (window.save_button,window.submit_button):inside(button)
+                    QtTest.QTest.keyClick(window.reference_toggle,C.Qt.Key.Key_Space);app.processEvents();self.assertTrue(window.reference_panel.isVisible())
+                    screen=window.screen().availableGeometry()
+                    print('QT_WORKSPACE_GEOMETRY '+json.dumps(dict(language=language,requested=[width,height],actual=[window.width(),window.height()],available=[screen.width(),screen.height()],dpr=window.devicePixelRatio(),scale=os.environ.get('QT_SCALE_FACTOR','default'),primary_inside=True,requested_match=(window.width(),window.height())==(width,height),native_owner=False)),flush=True)
+            window.config['language']=api.settings()['language'];window.retranslate()
             window.resize(1024,650);app.processEvents()
-            print('QT_WORKSPACE_GEOMETRY',window.width(),window.height(),window.review_panel.width(),window.review_panel.height(),flush=True)
-            for button in (window.save_button,window.submit_button):self.assertTrue(button.isVisible())
+            if os.environ.get('VRS_QT_LAYOUT_ONLY')=='1':return
             def profile(label):
                 window.navigate('Review');settle()
                 measurements={}

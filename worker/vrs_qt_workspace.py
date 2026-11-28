@@ -15,7 +15,7 @@ from vrs_portable_logs import records,export,LEVELS,MODULES
 from vrs_contract import ROLES
 
 NAV=('Overview','Review','Sources','Evidence','Jobs','Logs','Settings')
-DE={'Overview':'Übersicht','Review':'Review','Sources':'Quellen','Evidence':'Evidenz','Jobs':'Jobs','Logs':'Protokolle','Settings':'Einstellungen',
+DE={"File must be inside workspace":"Datei muss im Arbeitsverzeichnis liegen","Compute Python required":"Compute-Python erforderlich","No local drafts":"Keine lokalen Entwürfe","Local export · ":"Lokaler Export · ","Local diagnostic ZIP · ":"Lokale Diagnose-ZIP · ","Resource limits saved · apply on worker restart":"Ressourcenlimits gespeichert · gelten nach Worker-Neustart","0 · automatic":"0 · automatisch","PDF":"PDF","Reviewed plan JSON":"Geprüfter JSON-Plan","transcription 1":"Transkription 1","transcription 2":"Transkription 2","manuscript":"Manuskript","groups":"Seitengruppen","references":"Referenzen","model":"Modell","recognition_policy":"Erkennungsrichtlinie",'Overview':'Übersicht','Review':'Review','Sources':'Quellen','Evidence':'Evidenz','Jobs':'Jobs','Logs':'Protokolle','Settings':'Einstellungen',
     'Research runs':'Forschungsdurchläufe','Local only · no automatic publication':'Nur lokal · keine automatische Veröffentlichung',
     'Refresh':'Aktualisieren','Open review':'Review öffnen','Details':'Details','Verified imported sources':'Verifizierte importierte Quellen',
     'Evidence and provenance':'Evidenz und Provenienz','Read-only local operations':'Lokale Betriebsübersicht (lesend)',
@@ -45,11 +45,11 @@ class Workspace(ReviewWindow):
         review=self.takeCentralWidget()
         root=W.QWidget();outer=W.QVBoxLayout(root);outer.setContentsMargins(12,8,12,8);outer.setSpacing(6)
         header=W.QHBoxLayout();brand=W.QLabel('VRS');font=brand.font();font.setPointSize(20);font.setBold(True);brand.setFont(font)
-        header.addWidget(brand);header.addWidget(self.label('Compact scientific workspace'));header.addStretch(1);header.addWidget(self.label('Local only · no automatic publication'));outer.addLayout(header)
-        nav=W.QHBoxLayout();self.nav_group=W.QButtonGroup(self);self.nav_group.setExclusive(True);self.nav_buttons={}
+        self.header_subtitle=self.label('Compact scientific workspace');header.addWidget(brand);header.addWidget(self.header_subtitle);header.addStretch(1);header.addWidget(self.label('Local only · no automatic publication'));outer.addLayout(header)
+        nav=W.QGridLayout();self.nav_layout=nav;self.nav_columns=8;self.nav_group=W.QButtonGroup(self);self.nav_group.setExclusive(True);self.nav_buttons={}
         for i,name in enumerate(NAV,1):
-            b=self.button(name,lambda n=name:self.navigate(n));b.setCheckable(True);b.setShortcut(G.QKeySequence(f'Ctrl+{i}'));self.nav_group.addButton(b);nav.addWidget(b);self.nav_buttons[name]=b
-        self.identify_button=self.button('Identify',lambda:self.navigate('Identify'));self.identify_button.setCheckable(True);self.identify_button.setShortcut(G.QKeySequence('Ctrl+8'));self.nav_group.addButton(self.identify_button);nav.addWidget(self.identify_button);self.nav_buttons['Identify']=self.identify_button
+            b=self.button(name,lambda n=name:self.navigate(n));b.setCheckable(True);b.setShortcut(G.QKeySequence(f'Ctrl+{i}'));self.nav_group.addButton(b);nav.addWidget(b,0,i-1);self.nav_buttons[name]=b
+        self.identify_button=self.button('Identify',lambda:self.navigate('Identify'));self.identify_button.setCheckable(True);self.identify_button.setShortcut(G.QKeySequence('Ctrl+8'));self.nav_group.addButton(self.identify_button);nav.addWidget(self.identify_button,0,7);self.nav_buttons['Identify']=self.identify_button
         outer.addLayout(nav)
         self.stack=W.QStackedWidget();outer.addWidget(self.stack,1)
         self.pages['Review']=review;self.stack.addWidget(review)
@@ -61,7 +61,7 @@ class Workspace(ReviewWindow):
         self.metrics=W.QWidget();metric_layout=W.QHBoxLayout(self.metrics);metric_layout.setContentsMargins(0,0,0,0);metric_layout.setSpacing(4)
         self.metric_buttons={}
         for key,name,target in [('worker','Worker','Jobs'),('phase','Phase','Jobs'),('cpu','CPU','Jobs'),('ram','RAM','Jobs'),('gpu','GPU/VRAM','Jobs'),('review','Review runs','Review'),('outbox','Local outbox',None)]:
-            b=W.QPushButton();b.setFlat(True);b.setSizePolicy(W.QSizePolicy.Policy.Expanding,W.QSizePolicy.Policy.Preferred)
+            b=W.QPushButton();b.setFlat(True);b.setSizePolicy(W.QSizePolicy.Policy.Ignored,W.QSizePolicy.Policy.Preferred);b.setMinimumWidth(55)
             b.clicked.connect((lambda checked=False,n=target:self.navigate(n)) if target else self.outbox_dialog)
             metric_layout.addWidget(b);self.metric_buttons[key]=(name,b)
         outer.addWidget(self.metrics)
@@ -141,14 +141,16 @@ class Workspace(ReviewWindow):
         layout.addLayout(form);layout.addWidget(self.button('Apply',self.save_preferences))
         self.limit_form=W.QFormLayout();self.limit_widgets={}
         for key,label,maximum in [('cpu_threads','CPU threads',256),('ram_mib','RAM ceiling MiB',2**31-1),('disk_mib','Disk reserve MiB',2**31-1)]:
-            widget=W.QSpinBox();widget.setRange(0,maximum);widget.setSpecialValueText('0 · automatic');self.limit_widgets[key]=widget;self.limit_form.addRow(self.label(label),widget)
+            widget=W.QSpinBox();widget.setRange(0,maximum);widget.setSpecialValueText(self.tr_label('0 · automatic'));self.limit_widgets[key]=widget;self.limit_form.addRow(self.label(label),widget)
         layout.addLayout(self.limit_form);self.limit_button=self.button('Save limits',self.save_limits);self.limit_button.setEnabled(False);layout.addWidget(self.limit_button);layout.addStretch(1)
     def retranslate(self):
         for w,key in self.labels:w.setText(self.tr_label(key))
         for w,key in self.buttons:w.setText(self.tr_label(key))
         for table,headers in self.tables:table.setHorizontalHeaderLabels([self.tr_label(x) for x in headers])
         self.theme_choice.setItemText(0,self.tr_label('Dark'));self.theme_choice.setItemText(1,self.tr_label('Light'))
-        self.log_query.setPlaceholderText(self.tr_label('Filter'));self.render_metrics(self.status_value);self.guided.retranslate();self.retranslate_review()
+        self.log_query.setPlaceholderText(self.tr_label('Filter'))
+        for widget in self.limit_widgets.values():widget.setSpecialValueText(self.tr_label('0 · automatic'))
+        self.render_metrics(self.status_value);self.guided.retranslate();self.retranslate_review()
     def apply_theme(self,theme):
         bg,panel,fg,edge,accent=('#101820','#1b2934','#e4edf3','#3d5261','#57d7c3') if theme=='dark' else ('#f4f6f8','#ffffff','#172b38','#c9d4dc','#147d75')
         app=W.QApplication.instance();palette=G.QPalette()
@@ -282,12 +284,12 @@ class Workspace(ReviewWindow):
         path,_=W.QFileDialog.getOpenFileName(self,self.tr_label('Browse'),str(self.api.root))
         if path:
             try:field.setText(Path(path).resolve(strict=True).relative_to(self.api.root).as_posix())
-            except ValueError:self.statusBar().showMessage('File must be inside workspace')
+            except ValueError:self.statusBar().showMessage(self.tr_label('File must be inside workspace'))
 
     def manifest_action(self,register):
         if self.task is not None:return
         rel=self.manifest_path.text().strip();interpreter=self.config['interpreter']
-        if register and not interpreter:self.statusBar().showMessage('Compute Python required');return
+        if register and not interpreter:self.statusBar().showMessage(self.tr_label('Compute Python required'));return
         def perform():
             verified=self.api.manifest_info(rel)
             if register:return self.api.command(interpreter,'register',rel)
@@ -298,7 +300,7 @@ class Workspace(ReviewWindow):
         dialog=W.QDialog(self);dialog.setWindowTitle(self.tr_label(title));layout=W.QVBoxLayout(dialog);form=W.QFormLayout();fields={}
         for key in keys:
             line=W.QLineEdit();row=W.QWidget();box=W.QHBoxLayout(row);box.setContentsMargins(0,0,0,0);box.addWidget(line,1)
-            b=W.QPushButton(self.tr_label('Browse'));b.clicked.connect(lambda checked=False,field=line:self.choose_relative(field));box.addWidget(b);form.addRow(key,row);fields[key]=line
+            b=W.QPushButton(self.tr_label('Browse'));b.clicked.connect(lambda checked=False,field=line:self.choose_relative(field));box.addWidget(b);form.addRow(self.tr_label(key),row);fields[key]=line
         layout.addLayout(form);check=W.QCheckBox(self.tr_label('Preview only'));check.setChecked(True)
         if preview:layout.addWidget(check)
         buttons=W.QDialogButtonBox(W.QDialogButtonBox.StandardButton.Ok|W.QDialogButtonBox.StandardButton.Cancel);buttons.accepted.connect(dialog.accept);buttons.rejected.connect(dialog.reject);layout.addWidget(buttons)
@@ -324,7 +326,7 @@ class Workspace(ReviewWindow):
     def show_drafts(self):
         if self.task is None:self.work(self.api.drafts,self.drafts_loaded)
     def drafts_loaded(self,rows):
-        if not rows:self.source_detail.setPlainText('No local drafts');return
+        if not rows:self.source_detail.setPlainText(self.tr_label('No local drafts'));return
         # Keep workspace-level replay explicit, use the existing revision-bound worker contract.
         labels=[f"{i+1} · {r['run_id'][:12]} · {r['candidate_id'][:12]} · {r['kind']} · r{r['revision']}" for i,r in enumerate(rows)]
         choice,ok=W.QInputDialog.getItem(self,self.tr_label('Offline drafts'),self.tr_label('Submit draft'),labels,0,False)
@@ -338,9 +340,9 @@ class Workspace(ReviewWindow):
 
     def export_evidence(self):
         run=self.evidence_run.currentData()
-        if run and self.task is None:self.work(lambda:self.api.export_preview(run),lambda rel:self.statusBar().showMessage('Local export · '+rel))
+        if run and self.task is None:self.work(lambda:self.api.export_preview(run),lambda rel:self.statusBar().showMessage(self.tr_label('Local export · ')+rel))
     def export_logs(self):
-        if self.task is None:self.work(lambda:export(self.api.root),lambda path:self.statusBar().showMessage('Local diagnostic ZIP · '+path.name))
+        if self.task is None:self.work(lambda:export(self.api.root),lambda path:self.statusBar().showMessage(self.tr_label('Local diagnostic ZIP · ')+path.name))
 
     def limits_loaded(self,value):
         for key,widget in self.limit_widgets.items():widget.setValue(value[key])
@@ -348,7 +350,7 @@ class Workspace(ReviewWindow):
     def save_limits(self):
         if self.task is not None:return
         value={key:widget.value() for key,widget in self.limit_widgets.items()}
-        self.work(lambda:self.api.save_ops(value),lambda result:self.statusBar().showMessage('Resource limits saved · apply on worker restart'))
+        self.work(lambda:self.api.save_ops(value),lambda result:self.statusBar().showMessage(self.tr_label('Resource limits saved · apply on worker restart')))
 
     def save_preferences(self):
         if self.task is not None:return
@@ -367,7 +369,8 @@ class Workspace(ReviewWindow):
         self.status_value=fields
         for key,(name,b) in self.metric_buttons.items():
             value=fields[key] if fields else '—';text=self.tr_label(name)+': '+value
-            b.setText(text);b.setToolTip(text)
+            b.setToolTip(text);b.setAccessibleName(text)
+            b.setText(b.fontMetrics().elidedText(text,C.Qt.TextElideMode.ElideRight,max(55,b.width()-18)))
         self.metric_buttons['phase'][1].setVisible(self.width()>=1280)
     def poll_metrics(self):
         now=time.monotonic()
@@ -392,7 +395,14 @@ class Workspace(ReviewWindow):
         W.QMessageBox.information(self,self.tr_label('Local outbox'),self.tr_label('Local outbox only; no remote connectivity test')+'\n'+self.tr_label('Pending / sending / sent')+': '+value)
     def resizeEvent(self,event):
         super().resizeEvent(event)
-        if hasattr(self,'metric_buttons'):self.metric_buttons['phase'][1].setVisible(self.width()>=1280)
+        if hasattr(self,'metric_buttons'):
+            self.metric_buttons['phase'][1].setVisible(self.width()>=1280)
+            self.header_subtitle.setVisible(self.width()>=1000)
+            columns=4 if self.width()<950 else 8
+            if columns!=self.nav_columns:
+                self.nav_columns=columns
+                for i,b in enumerate(self.nav_buttons.values()):self.nav_layout.removeWidget(b);self.nav_layout.addWidget(b,i//columns,i%columns)
+            C.QTimer.singleShot(0,lambda:self.render_metrics(self.status_value))
     def closeEvent(self,event):
         if self.status_task is not None:
             self.status_timer.stop();event.ignore();C.QTimer.singleShot(200,self.close);return

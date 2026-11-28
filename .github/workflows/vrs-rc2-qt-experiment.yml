@@ -59,6 +59,16 @@ jobs:
         run: |
           python -B worker/experiments/test_vrs_qt_desktop.py -v
           python -B worker/experiments/test_vrs_qt_workspace.py -v
+      - name: Simulated Qt scale layout Windows
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $env:VRS_QT_LAYOUT_ONLY = "1"
+          foreach ($scale in @("1.25", "1.5", "2")) {
+            $env:QT_SCALE_FACTOR = $scale
+            python -B worker/experiments/test_vrs_qt_workspace.py -v
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
       - uses: actions/upload-artifact@v4
         if: always()
         with:

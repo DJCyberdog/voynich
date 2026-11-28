@@ -213,7 +213,7 @@ class ReviewWindow(W.QMainWindow):
         self.summary=W.QLabel(self.rt('No queue'));self.meta=W.QLabel(self.rt('No candidate'))
         self.meta.setWordWrap(True)
         self.canvas=ManuscriptView()
-        self.toolbar=W.QToolBar(self.rt('Context'));self.addToolBar(self.toolbar)
+        self.toolbar=W.QToolBar(self.rt('Context'));self.addToolBar(self.toolbar);self.toolbar.setMovable(False)
         self.controls=[self.runs,self.refresh,self.previous,self.next]
         for name,fn in [('Region',lambda:self.context(False)),('Glyph',lambda:self.context(True)),
                         ('Page',lambda:self.open_page(False)),('Zones',lambda:self.open_page(True)),
@@ -223,7 +223,7 @@ class ReviewWindow(W.QMainWindow):
             action=self.toolbar.addAction(self.rt(name));self.review_texts.append((action,name))
             action.triggered.connect(lambda checked=False,fn=fn:fn())
             self.controls.append(action)
-        self.addToolBarBreak();self.vector_toolbar=W.QToolBar(self.rt('Vector evidence'));self.addToolBar(self.vector_toolbar)
+        self.addToolBarBreak();self.vector_toolbar=W.QToolBar(self.rt('Vector evidence'));self.addToolBar(self.vector_toolbar);self.vector_toolbar.setMovable(False)
         self.mask=self.token_combo(['majority','union','intersection'])
         self.layer=self.token_combo(['contours','skeleton','splits','pairs','compounds'])
         self.layer.currentTextChanged.connect(self.change_layer)
@@ -571,7 +571,7 @@ class ReviewWindow(W.QMainWindow):
         if self.item is None:return
         item=self.item
         self.work(lambda:self.api.locus_context(item),lambda rows:self.provenance.setPlainText(
-            'Declared locus only; no verified line / word geometry.\n'+
+            self.rt('Declared locus only; no verified line / word geometry.')+'\n'+
             '\n'.join(' · '.join(str(row.get(k,'—')) for k in ('status','scheme','locus','subtype','mapper')) for row in rows)))
 
     def closeEvent(self,event):
