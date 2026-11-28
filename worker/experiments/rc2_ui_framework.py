@@ -88,7 +88,8 @@ class TkWindow:
     def toggle(self):self.zones=not self.zones;self.draw()
     def next(self):
         self.index=(self.index+1)%len(LABELS);self.list.selection_clear(0,'end');self.list.selection_set(self.index);self.list.see(self.index)
-    def resize(self,w,h):self.w.geometry(f'{w}x{h}');self.flush();self.fit()
+    def resize(self,w,h):
+        self.w.geometry(f'{w}x{h}');self.flush();self.pane.sashpos(0,round(self.pane.winfo_width()*.75));self.flush();self.fit()
     def dimensions(self):return [self.w.winfo_width(),self.w.winfo_height(),self.canvas.winfo_width(),self.canvas.winfo_height()]
     def check(self):
         self.flush();x,y,iw,ih=self.geom
@@ -132,7 +133,7 @@ class QtWindow:
         self.view.setTransformationAnchor(W.QGraphicsView.ViewportAnchor.AnchorUnderMouse)
         self.list=W.QListView();self.model=C.QStringListModel(LABELS,self.list);self.list.setModel(self.model)
         self.list.setUniformItemSizes(True);self.list.setCurrentIndex(self.model.index(0,0))
-        splitter=W.QSplitter();splitter.addWidget(self.view);splitter.addWidget(self.list);splitter.setStretchFactor(0,3);splitter.setStretchFactor(1,1)
+        splitter=W.QSplitter();self.splitter=splitter;splitter.addWidget(self.view);splitter.addWidget(self.list);splitter.setStretchFactor(0,3);splitter.setStretchFactor(1,1)
         self.w.setCentralWidget(splitter);self.w.resize(1024,650);self.palette();self.w.show();self.flush();self.fit()
     def flush(self):self.app.processEvents();self.view.viewport().repaint();self.app.processEvents()
     def palette(self):
@@ -150,7 +151,9 @@ class QtWindow:
         for item in self.zone_items:item.setVisible(self.zones)
     def next(self):
         self.index=(self.index+1)%len(LABELS);i=self.model.index(self.index,0);self.list.setCurrentIndex(i);self.list.scrollTo(i)
-    def resize(self,w,h):self.w.resize(w,h);self.flush();self.fit()
+    def resize(self,w,h):
+        self.w.resize(w,h);self.flush()
+        width=self.splitter.width()-self.splitter.handleWidth();self.splitter.setSizes([round(width*.75),round(width*.25)]);self.flush();self.fit()
     def dimensions(self):return [self.w.width(),self.w.height(),self.view.viewport().width(),self.view.viewport().height()]
     def check(self):
         self.flush();r=self.candidate.rect()
@@ -207,7 +210,7 @@ def main():
                 try:window.capture(args.output/f'{args.framework}-synthetic.png');report['capture']='PASS'
                 except (OSError,AssertionError) as exc:report['capture']='UNAVAILABLE: '+type(exc).__name__
         report['sampled_peak_rss_bytes']=max(observed)
-        report['limitations']='Synchronous callback plus event processing; not input-to-compositor latency. Matched synthetic widgets, not production VRS. Requested viewport sizes may be constrained by hosted desktop. No DPI/worker-load/native-owner claim.'
+        report['limitations']='Synchronous callback plus event processing; not input-to-compositor latency. Matched synthetic widgets, not production VRS. Requested viewport sizes may be constrained by hosted desktop; compare actual window and canvas sizes, not requested labels. Splitters targeted to 75/25. No DPI/worker-load/native-owner claim.'
         (args.output/f'{args.framework}.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
         print(json.dumps(report),flush=True)
     finally:window.close()

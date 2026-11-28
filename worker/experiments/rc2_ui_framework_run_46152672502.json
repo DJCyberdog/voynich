@@ -1,0 +1,429 @@
+{
+  "commit": "654418281c04b3cb58576d926b91828dc29240d0",
+  "run": 46152672502,
+  "reports": [
+    {
+      "job": "compare (ubuntu-24.04)",
+      "job_id": 141002469114,
+      "report": {
+        "framework": "tk",
+        "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+        "python": "3.13.18",
+        "fixture_sha256": "8802d1e7f17da77c72ee37d7918d059ed85c50d4964c71d16543b5a2dbcca846",
+        "image_size": [
+          1800,
+          2400
+        ],
+        "labels": 2000,
+        "initial_ms": 667.659,
+        "initial_rss_bytes": 66351104,
+        "measurements": {
+          "1024x650": {
+            "actual_window_and_canvas_px": [
+              1024,
+              650,
+              724,
+              617
+            ],
+            "theme": {
+              "n": 30,
+              "p50_ms": 3.237,
+              "p95_ms": 4.518,
+              "max_ms": 4.633
+            },
+            "zoom_pair": {
+              "n": 30,
+              "p50_ms": 22.24,
+              "p95_ms": 25.411,
+              "max_ms": 25.856
+            },
+            "next_reference": {
+              "n": 30,
+              "p50_ms": 0.621,
+              "p95_ms": 0.634,
+              "max_ms": 0.644
+            },
+            "zone_toggle": {
+              "n": 30,
+              "p50_ms": 11.777,
+              "p95_ms": 12.275,
+              "max_ms": 12.276
+            },
+            "locate": {
+              "n": 30,
+              "p50_ms": 24.977,
+              "p95_ms": 28.121,
+              "max_ms": 28.151
+            }
+          },
+          "1440x900": {
+            "actual_window_and_canvas_px": [
+              1440,
+              900,
+              1036,
+              867
+            ],
+            "theme": {
+              "n": 30,
+              "p50_ms": 3.443,
+              "p95_ms": 3.59,
+              "max_ms": 3.705
+            },
+            "zoom_pair": {
+              "n": 30,
+              "p50_ms": 30.442,
+              "p95_ms": 31.886,
+              "max_ms": 32.348
+            },
+            "next_reference": {
+              "n": 30,
+              "p50_ms": 0.865,
+              "p95_ms": 1.016,
+              "max_ms": 1.02
+            },
+            "zone_toggle": {
+              "n": 30,
+              "p50_ms": 13.038,
+              "p95_ms": 15.101,
+              "max_ms": 15.338
+            },
+            "locate": {
+              "n": 30,
+              "p50_ms": 52.41,
+              "p95_ms": 60.769,
+              "max_ms": 61.041
+            }
+          },
+          "1920x1080": {
+            "actual_window_and_canvas_px": [
+              1920,
+              1080,
+              1396,
+              1047
+            ],
+            "theme": {
+              "n": 30,
+              "p50_ms": 4.717,
+              "p95_ms": 5.114,
+              "max_ms": 5.235
+            },
+            "zoom_pair": {
+              "n": 30,
+              "p50_ms": 35.012,
+              "p95_ms": 38.979,
+              "max_ms": 39.012
+            },
+            "next_reference": {
+              "n": 30,
+              "p50_ms": 1.052,
+              "p95_ms": 1.094,
+              "max_ms": 1.099
+            },
+            "zone_toggle": {
+              "n": 30,
+              "p50_ms": 16.499,
+              "p95_ms": 17.888,
+              "max_ms": 17.956
+            },
+            "locate": {
+              "n": 30,
+              "p50_ms": 77.93,
+              "p95_ms": 86.425,
+              "max_ms": 96.569
+            }
+          }
+        },
+        "geometry": "PASS",
+        "installed_qt": {},
+        "capture": "PASS",
+        "sampled_peak_rss_bytes": 204750848,
+        "limitations": "Synchronous callback plus event processing; not input-to-compositor latency. Matched synthetic widgets, not production VRS. Requested viewport sizes may be constrained by hosted desktop. No DPI/worker-load/native-owner claim."
+      }
+    },
+    {
+      "job": "compare (windows-2025)",
+      "job_id": 141002469370,
+      "report": {
+        "framework": "tk",
+        "platform": "Windows-2025Server-10.0.26100-SP0",
+        "python": "3.13.17",
+        "fixture_sha256": "8802d1e7f17da77c72ee37d7918d059ed85c50d4964c71d16543b5a2dbcca846",
+        "image_size": [
+          1800,
+          2400
+        ],
+        "labels": 2000,
+        "initial_ms": 1264.091,
+        "initial_rss_bytes": 67547136,
+        "measurements": {
+          "1024x650": {
+            "actual_window_and_canvas_px": [
+              1024,
+              650,
+              765,
+              619
+            ],
+            "theme": {
+              "n": 30,
+              "p50_ms": 35.46,
+              "p95_ms": 38.892,
+              "max_ms": 39.414
+            },
+            "zoom_pair": {
+              "n": 30,
+              "p50_ms": 20.856,
+              "p95_ms": 21.736,
+              "max_ms": 22.708
+            },
+            "next_reference": {
+              "n": 30,
+              "p50_ms": 2.139,
+              "p95_ms": 2.715,
+              "max_ms": 2.778
+            },
+            "zone_toggle": {
+              "n": 30,
+              "p50_ms": 8.585,
+              "p95_ms": 10.138,
+              "max_ms": 10.338
+            },
+            "locate": {
+              "n": 30,
+              "p50_ms": 42.241,
+              "p95_ms": 46.234,
+              "max_ms": 46.701
+            }
+          },
+          "1440x900": {
+            "actual_window_and_canvas_px": [
+              1028,
+              749,
+              768,
+              718
+            ],
+            "theme": {
+              "n": 30,
+              "p50_ms": 35.517,
+              "p95_ms": 49.955,
+              "max_ms": 64.82
+            },
+            "zoom_pair": {
+              "n": 30,
+              "p50_ms": 24.723,
+              "p95_ms": 33.802,
+              "max_ms": 36.652
+            },
+            "next_reference": {
+              "n": 30,
+              "p50_ms": 2.412,
+              "p95_ms": 3.527,
+              "max_ms": 3.874
+            },
+            "zone_toggle": {
+              "n": 30,
+              "p50_ms": 10.268,
+              "p95_ms": 12.846,
+              "max_ms": 16.488
+            },
+            "locate": {
+              "n": 30,
+              "p50_ms": 64.591,
+              "p95_ms": 79.891,
+              "max_ms": 82.567
+            }
+          },
+          "1920x1080": {
+            "actual_window_and_canvas_px": [
+              1028,
+              749,
+              768,
+              718
+            ],
+            "theme": {
+              "n": 30,
+              "p50_ms": 35.521,
+              "p95_ms": 37.495,
+              "max_ms": 38.052
+            },
+            "zoom_pair": {
+              "n": 30,
+              "p50_ms": 24.947,
+              "p95_ms": 26.975,
+              "max_ms": 27.13
+            },
+            "next_reference": {
+              "n": 30,
+              "p50_ms": 2.333,
+              "p95_ms": 2.774,
+              "max_ms": 2.885
+            },
+            "zone_toggle": {
+              "n": 30,
+              "p50_ms": 9.606,
+              "p95_ms": 11.188,
+              "max_ms": 11.209
+            },
+            "locate": {
+              "n": 30,
+              "p50_ms": 54.845,
+              "p95_ms": 56.028,
+              "max_ms": 56.693
+            }
+          }
+        },
+        "geometry": "PASS",
+        "installed_qt": {},
+        "capture": "PASS",
+        "sampled_peak_rss_bytes": 96964608,
+        "limitations": "Synchronous callback plus event processing; not input-to-compositor latency. Matched synthetic widgets, not production VRS. Requested viewport sizes may be constrained by hosted desktop. No DPI/worker-load/native-owner claim."
+      }
+    },
+    {
+      "job": "compare (windows-2025)",
+      "job_id": 141002469370,
+      "report": {
+        "framework": "qt",
+        "platform": "Windows-2025Server-10.0.26100-SP0",
+        "python": "3.13.17",
+        "fixture_sha256": "8802d1e7f17da77c72ee37d7918d059ed85c50d4964c71d16543b5a2dbcca846",
+        "image_size": [
+          1800,
+          2400
+        ],
+        "labels": 2000,
+        "initial_ms": 630.004,
+        "initial_rss_bytes": 111812608,
+        "measurements": {
+          "1024x650": {
+            "actual_window_and_canvas_px": [
+              1024,
+              650,
+              913,
+              622
+            ],
+            "theme": {
+              "n": 30,
+              "p50_ms": 9.458,
+              "p95_ms": 10.13,
+              "max_ms": 10.193
+            },
+            "zoom_pair": {
+              "n": 30,
+              "p50_ms": 7.782,
+              "p95_ms": 8.157,
+              "max_ms": 8.176
+            },
+            "next_reference": {
+              "n": 30,
+              "p50_ms": 2.536,
+              "p95_ms": 4.357,
+              "max_ms": 4.919
+            },
+            "zone_toggle": {
+              "n": 30,
+              "p50_ms": 2.248,
+              "p95_ms": 2.537,
+              "max_ms": 2.877
+            },
+            "locate": {
+              "n": 30,
+              "p50_ms": 3.497,
+              "p95_ms": 3.871,
+              "max_ms": 3.952
+            }
+          },
+          "1440x900": {
+            "actual_window_and_canvas_px": [
+              1028,
+              749,
+              917,
+              721
+            ],
+            "theme": {
+              "n": 30,
+              "p50_ms": 10.194,
+              "p95_ms": 11.177,
+              "max_ms": 11.194
+            },
+            "zoom_pair": {
+              "n": 30,
+              "p50_ms": 6.92,
+              "p95_ms": 7.505,
+              "max_ms": 7.544
+            },
+            "next_reference": {
+              "n": 30,
+              "p50_ms": 4.17,
+              "p95_ms": 5.318,
+              "max_ms": 5.651
+            },
+            "zone_toggle": {
+              "n": 30,
+              "p50_ms": 2.409,
+              "p95_ms": 3.281,
+              "max_ms": 3.396
+            },
+            "locate": {
+              "n": 30,
+              "p50_ms": 6.105,
+              "p95_ms": 6.668,
+              "max_ms": 6.725
+            }
+          },
+          "1920x1080": {
+            "actual_window_and_canvas_px": [
+              1920,
+              1080,
+              1720,
+              1052
+            ],
+            "theme": {
+              "n": 30,
+              "p50_ms": 15.681,
+              "p95_ms": 22.372,
+              "max_ms": 23.002
+            },
+            "zoom_pair": {
+              "n": 30,
+              "p50_ms": 15.305,
+              "p95_ms": 16.334,
+              "max_ms": 17.278
+            },
+            "next_reference": {
+              "n": 30,
+              "p50_ms": 6.897,
+              "p95_ms": 8.469,
+              "max_ms": 9.049
+            },
+            "zone_toggle": {
+              "n": 30,
+              "p50_ms": 4.434,
+              "p95_ms": 5.85,
+              "max_ms": 6.395
+            },
+            "locate": {
+              "n": 30,
+              "p50_ms": 6.888,
+              "p95_ms": 7.731,
+              "max_ms": 7.93
+            }
+          }
+        },
+        "geometry": "PASS",
+        "installed_qt": {
+          "PySide6-Essentials": {
+            "version": "6.11.3",
+            "bytes": 214705652
+          },
+          "shiboken6": {
+            "version": "6.11.3",
+            "bytes": 3106171
+          }
+        },
+        "capture": "PASS",
+        "sampled_peak_rss_bytes": 125927424,
+        "limitations": "Synchronous callback plus event processing; not input-to-compositor latency. Matched synthetic widgets, not production VRS. Requested viewport sizes may be constrained by hosted desktop. No DPI/worker-load/native-owner claim."
+      }
+    }
+  ]
+}
