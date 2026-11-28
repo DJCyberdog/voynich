@@ -183,6 +183,7 @@ def select_ui(root,state,requested='auto'):
     """Select from the approved local lock, never probe arbitrary global packages."""
     need(requested in ('auto','qt','tk'),'Unknown presentation')
     if requested=='tk':return 'tk'
+    need(isinstance(state,dict) and all(isinstance(state.get(k),str) and state[k] for k in ('profile','plan','sha256')),'Approved portable plan required for automatic or Qt UI selection')
     locked=plan(root,state['profile'],state['plan'],state['sha256'])
     pair=('pyside6-essentials','shiboken6')
     available=all(any(line.startswith(name+'==6.11.3 --hash=sha256:') for line in locked['requirements']) for name in pair)

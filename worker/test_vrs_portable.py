@@ -54,6 +54,10 @@ class TestPortable(unittest.TestCase):
         v,h=self.make_plan();state=dict(profile='review',plan='config/plan.json',sha256=h)
         self.assertEqual(p.select_ui(self.root,state),'tk')
         self.assertEqual(p.select_ui(self.root,state,'tk'),'tk')
+        fixture={'profile':'cpu'}
+        self.assertEqual(p.select_ui(self.root,fixture,'tk'),'tk')
+        for requested in ('auto','qt'):
+            with self.subTest(requested=requested),self.assertRaisesRegex(ValueError,'Approved portable plan required'):p.select_ui(self.root,fixture,requested)
         with self.assertRaisesRegex(ValueError,'Qt not in approved'):p.select_ui(self.root,state,'qt')
         for name in ('pyside6-essentials','shiboken6'):
             item=self.asset(name+'.whl',name.encode());v['wheels'].append(item)
