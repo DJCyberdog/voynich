@@ -120,6 +120,22 @@ class HybridRuntimeQualification(unittest.TestCase):
                 legacy,lineage=segmentation.generate(m,lambda region:Image.open(mp.parent/region['file']))
                 self.assertEqual(legacy,value['regions'])
                 self.assertEqual(lineage,value['dedup'])
+                # Frozen, bounded real crop sample; experimental scoring only.
+                from vrs_rc2_compute_probe import compare as compare_prepared
+                from vrs_recognition import inputs as recognition_inputs
+                selected=[(r,p) for r,p in zip(m['regions'],legacy) if p['boxes'] and (r['pixel_box'][2]-r['pixel_box'][0])*(r['pixel_box'][3]-r['pixel_box'][1])<=4_000_000]
+                if selected:
+                    picks=sorted({0,len(selected)//3,2*len(selected)//3,len(selected)-1})
+                    batches=[]
+                    for i in picks:
+                        region,proposal=selected[i]
+                        with Image.open(c.artifact(root,dict(path=(mp.parent/region['file']).relative_to(root).as_posix(),sha256=region['sha256']))) as im:
+                            if im.width*im.height<=4_000_000:batches.append((im.copy(),proposal['boxes'][:64]))
+                    if batches:
+                        inv,models,_,_=recognition_inputs(root,manifest)
+                        profile=compare_prepared(batches,inv,models,device=os.environ.get('VRS_RC2_COMPUTE_PROBE_DEVICE','cpu'),repeats=3)
+                        profile.update(page=row['page'],source_sha256=source['sha256'],sample='deterministic bounded region positions; no corpus estimate')
+                        print('RC2_05_PREPARED_COMPARATOR '+json.dumps(profile,sort_keys=True),flush=True)
                 evidence=hybrid.validate_ref(root,value,m,expected_source=source,required=True)
                 self.assertEqual(evidence['comparison']['legacy'],row['candidates'])
                 self.assertEqual(evidence['scientific_status'],'UNADJUDICATED')

@@ -14,3 +14,7 @@ Use the existing pinned-manuscript test in `test_vrs_hybrid_runtime_private.py` 
 - Outcome: PASS only for measured and qualified scope; missing evidence BLOCKED_OWNER_HARDWARE; actual defect FAIL with a reproducible report. Raw manuscript crops and credentials stay local. Record aggregated timings and digest-bound provenance.
 
 Hosted profiling is submitted via existing real-source workflow. Owner license review is external; scientific RC2-02h/RC2-10 remain unchanged.
+
+## Prepared-tensor experiment
+
+A bounded isolated comparator tests reusing the exact model tensors across real region batches and reusing one frozen feature extraction for CPU/GPU comparison. It calls the unchanged scoring function, requires exact output equality against the current backend, retains CPU/GPU parity and fails closed on absent CUDA. Alternating three repeated timings, fixed batch order and separate preparation/model setup/transfer/scoring/parity timings. Hosted CPU can prove only CPU output parity; `VRS_RC2_COMPUTE_PROBE_DEVICE=cuda` explicitly requests actual CUDA on a qualified local environment. Four deterministic region positions per sampled page, up to 64 glyph candidates each; no population estimate, no native speedup claimed. The production Runtime, scientific identity and recognition code remain unchanged. No activation until real measurements support the optimization and native CUDA parity is available.
