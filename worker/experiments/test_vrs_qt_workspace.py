@@ -52,16 +52,27 @@ class WorkspaceTests(unittest.TestCase):
             window.navigate('Identify');settle();g=window.guided
             g.scheme_box.setCurrentText('Eva-');settle();self.assertEqual(len(g.tiles),1);self.assertFalse(g.draft.isEnabled());self.assertFalse(g.tiles[0][1].isChecked())
             g.tiles[0][1].click();self.assertEqual(window.maps['Eva-'][1].currentData(),'a');self.assertFalse(g.draft.isEnabled());self.assertEqual(window.maps['STA1'][0].currentText(),'unreviewed')
-            g.scheme_box.setCurrentText('STA1');settle();self.assertEqual(len(g.tiles),0);g.unknown.click();self.assertTrue(g.draft.isEnabled());self.assertEqual(window.maps['STA1'][0].currentText(),'unknown')
+            g.all_button.click();settle();self.assertEqual([n for n,_,_ in g.tiles],window.queue['inventory']['Eva-']);self.assertTrue(g.tiles[0][1].isChecked());self.assertFalse(g.tiles[1][2]);self.assertFalse(g.tiles[1][1].isEnabled())
+            g.scheme_box.setCurrentText('STA1');settle();self.assertEqual(len(g.tiles),len(window.queue['inventory']['STA1']));self.assertTrue(all(not valid for _,_,valid in g.tiles));g.all_button.click();settle();self.assertEqual(len(g.tiles),0);g.unknown.click();self.assertTrue(g.draft.isEnabled());self.assertEqual(window.maps['STA1'][0].currentText(),'unknown')
             g.draft.click();settle();self.assertEqual(len(api.candidate_drafts(window.item,window.queue['snapshot'])),1)
             window.navigate('Review');settle();self.assertEqual(window.maps['Eva-'][1].currentData(),'a');self.assertEqual(window.maps['STA1'][0].currentText(),'unknown')
             self.assertEqual(sha(db),before);self.assertEqual(f.app.ledger.outbox(),[])
             window.resize(1024,650);app.processEvents()
             print('QT_WORKSPACE_GEOMETRY',window.width(),window.height(),window.review_panel.width(),window.review_panel.height(),flush=True)
             for button in (window.save_button,window.submit_button):self.assertTrue(button.isVisible())
+            window.navigate('Jobs');settle(True);window.jobs_table.selectRow(0);window.update_job_actions()
+            self.assertTrue(window.start_button.isEnabled());self.assertFalse(window.stop_button.isEnabled())
+            window.start_worker();settle();self.assertEqual(api.session()['state'],'RUNNING');self.assertTrue(window.stop_button.isEnabled())
+            window.stop_worker();settle();self.assertIn(api.session()['state'],('STOP_REQUESTED','STOPPED'))
+            deadline=time.monotonic()+30
+            while api.session()['state']!='STOPPED' and time.monotonic()<deadline:app.processEvents();time.sleep(.05)
+            self.assertEqual(api.session()['state'],'STOPPED');self.assertEqual(f.app.ledger.outbox(),[])
         finally:
             window.status_timer.stop();end=time.monotonic()+30
             while (window.task is not None or window.status_task is not None) and time.monotonic()<end:app.processEvents();time.sleep(.01)
+            if api.session()['state'] in ('RUNNING','STOP_REQUESTED'):
+                api.stop();deadline=time.monotonic()+30
+                while api.session()['state']!='STOPPED' and time.monotonic()<deadline:time.sleep(.05)
             window.close();app.processEvents()
 
 

@@ -30,6 +30,9 @@ TEXT={
     'ReadError':('Reference unavailable','Referenz nicht verfügbar'),
     'PickRun':('Choose run / refresh','Run wählen / aktualisieren'),
     'Disposition':('Decision','Entscheidung'),
+    'All':('Show entire inventory','Gesamten Zeichensatz anzeigen'),
+    'Six':('Show six at a time','Sechs Zeichen anzeigen'),
+    'Missing':('No verified image','Kein verifiziertes Bild'),
     'Confirm':('Check the decisions for each inventory before confirming.','Prüfe die Entscheidung für jedes Inventar vor dem Bestätigen.'),
 }
 
@@ -39,7 +42,7 @@ class Guided(W.QWidget):
     def __init__(self,owner):
         super().__init__(owner)
         self.owner=owner;self.offset=0;self.identity=None;self.scheme=None
-        self.context=False;self.tiles=[];self.static=[]
+        self.context=False;self.tiles=[];self.static=[];self.show_all=False
         layout=W.QVBoxLayout(self)
         header=W.QHBoxLayout();title=self.label('Title');f=title.font();f.setPointSize(18);f.setBold(True);title.setFont(f)
         header.addWidget(title);header.addStretch(1);header.addWidget(self.button('Expert',lambda:owner.navigate('Review')))
@@ -54,7 +57,9 @@ class Guided(W.QWidget):
         right=W.QWidget();rl=W.QVBoxLayout(right);rl.addWidget(self.label('Prompt'))
         self.scheme_box=W.QComboBox();self.scheme_box.currentTextChanged.connect(self.change_scheme);rl.addWidget(self.scheme_box)
         self.catalog_note=W.QLabel();self.catalog_note.setWordWrap(True);rl.addWidget(self.catalog_note)
-        self.grid=W.QGridLayout();rl.addLayout(self.grid,1)
+        self.all_button=self.button('All',self.toggle_all);rl.addWidget(self.all_button)
+        self.scroll=W.QScrollArea();self.scroll.setWidgetResizable(True);self.scroll.setHorizontalScrollBarPolicy(C.Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
+        self.grid_widget=W.QWidget();self.grid=W.QGridLayout(self.grid_widget);self.scroll.setWidget(self.grid_widget);rl.addWidget(self.scroll,1)
         paging=W.QHBoxLayout();self.prev=self.button('Prev',lambda:self.step(-1));self.next=self.button('Next',lambda:self.step(1));paging.addWidget(self.prev);paging.addWidget(self.next);rl.addLayout(paging)
         self.unknown=self.button('Unknown',self.mark_unknown);rl.addWidget(self.unknown)
         split.addWidget(left);split.addWidget(right);split.setStretchFactor(0,1);split.setStretchFactor(1,2);split.setSizes([350,650])
@@ -77,7 +82,7 @@ class Guided(W.QWidget):
     def retranslate(self):
         for w,key in self.static:w.setText(self.text(key))
         self.context_button.setText(self.text('Crop' if self.context else 'Context'))
-        self.note.setText(self.text('UnknownNote'));self.update_decisions()
+        self.note.setText(self.text('UnknownNote'));self.all_button.setText(self.text('Six' if self.show_all else 'All'));self.update_decisions()
     def reviewer_changed(self,text):
         self.owner.reviewer.setText(text);self.update_decisions()
     def sync(self):
@@ -116,21 +121,27 @@ class Guided(W.QWidget):
     def step(self,delta):
         if self.owner.task is not None:return
         self.offset=max(0,self.offset+delta*self.PAGE);self.load_tiles()
+    def toggle_all(self):
+        if self.owner.task is not None:return
+        self.show_all=not self.show_all;self.offset=0;self.all_button.setText(self.text('Six' if self.show_all else 'All'));self.load_tiles()
     def load_tiles(self):
         o=self.owner
         if o.task is not None:return
         self.clear_tiles()
         entry=o.catalog.get(self.scheme,{})
         available=entry.get('entries',{})
-        labels=[label for label in o.queue['inventory'].get(self.scheme,[]) if label in available] if self.identity else []
+        inventory=o.queue['inventory'].get(self.scheme,[]) if self.identity else []
+        labels=list(inventory) if self.show_all else [label for label in inventory if label in available]
         self.total=len(labels);self.offset=min(self.offset,max(0,((len(labels)-1)//self.PAGE)*self.PAGE))
-        self.catalog_note.setText((self.text('Preview') if entry.get('preview',True) else str(entry.get('coverage',''))) if labels else self.text('NoSamples'))
+        self.catalog_note.setText((self.text('Preview') if entry.get('preview',True) else str(entry.get('coverage',''))) if any(n in available for n in inventory) else self.text('NoSamples'))
         self.prev.setEnabled(False);self.next.setEnabled(False)
         if not labels:self.update_decisions();return
-        page=labels[self.offset:self.offset+self.PAGE];identity=self.identity;scheme=self.scheme
+        self.catalog_note.setText(self.catalog_note.text()+f' · {sum(n in available for n in inventory)}/{len(inventory)}')
+        page=labels if self.show_all else labels[self.offset:self.offset+self.PAGE];identity=self.identity;scheme=self.scheme
         def read():
             result=[]
             for label in page:
+                if label not in available:result.append((label,None,None));continue
                 ref,source=available[label][0]
                 try:result.append((label,source,o.api.reference_image(ref)))
                 except Exception:result.append((label,source,None))
@@ -139,11 +150,11 @@ class Guided(W.QWidget):
             if self.identity!=identity or self.scheme!=scheme:return
             for i,(label,source,im) in enumerate(rows):
                 b=W.QToolButton();b.setToolButtonStyle(C.Qt.ToolButtonStyle.ToolButtonTextUnderIcon);b.setText(label);b.setCheckable(True)
-                b.setSizePolicy(W.QSizePolicy.Policy.Expanding,W.QSizePolicy.Policy.Expanding);b.setMinimumSize(85,65);b.setToolTip(source)
+                b.setSizePolicy(W.QSizePolicy.Policy.Expanding,W.QSizePolicy.Policy.Expanding);b.setMinimumSize(85,90 if self.show_all else 65);b.setToolTip(source or self.text('Missing'))
                 if im is not None:
                     q=G.QImage(im.tobytes(),im.width,im.height,im.width*3,G.QImage.Format.Format_RGB888).copy()
                     b.setIcon(G.QIcon(G.QPixmap.fromImage(q)));b.setIconSize(C.QSize(112,70));b.clicked.connect(lambda checked=False,n=label:self.choose(n))
-                else:b.setText(label+' · '+self.text('ReadError'));b.setEnabled(False)
+                else:b.setText(label+'\n'+self.text('Missing' if source is None else 'ReadError'));b.setEnabled(False)
                 self.grid.addWidget(b,i//3,i%3);self.tiles.append((label,b,im is not None))
             self.update_decisions()
         o.work(read,loaded)
@@ -170,5 +181,6 @@ class Guided(W.QWidget):
             b.setEnabled(ready and valid)
             b.setChecked(kind=='glyph' and self.scheme in o.maps and o.maps[self.scheme][0].currentText()=='mapped' and o.maps[self.scheme][1].currentData()==label)
         self.unknown.setEnabled(ready and self.scheme in o.maps);self.scheme_box.setEnabled(ready);self.reviewer.setEnabled(ready)
-        self.prev.setEnabled(ready and self.offset>0);self.next.setEnabled(ready and self.offset+self.PAGE<getattr(self,'total',0))
+        self.all_button.setEnabled(ready);self.prev.setVisible(not self.show_all);self.next.setVisible(not self.show_all)
+        self.prev.setEnabled(ready and not self.show_all and self.offset>0);self.next.setEnabled(ready and not self.show_all and self.offset+self.PAGE<getattr(self,'total',0))
         self.draft.setEnabled(bool(complete));self.submit.setEnabled(bool(complete and o.config['interpreter'] and o.queue['control'] in ('BLOCKED','PAUSED')))

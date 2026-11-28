@@ -26,7 +26,7 @@ DE={'Overview':'Übersicht','Review':'Review','Sources':'Quellen','Evidence':'Ev
     'Compact scientific workspace':'Kompakter Forschungsarbeitsplatz','Settings saved':'Einstellungen gespeichert',
     'Select a run first':'Zuerst einen Run auswählen','Loading…':'Laden…','Local status unavailable':'Lokaler Status nicht verfügbar',
     'Dark':'Dunkel','Light':'Hell','Import local source':'Lokale Quelle importieren','Source role':'Quellenrolle',
-    'Identify':'Zeichen erkennen','Pending / sending / sent':'Offen / Versand / gesendet','Scientific status: UNADJUDICATED':'Wissenschaftlicher Status: UNADJUDICATED'}
+    'Start worker':'Worker starten','Stop worker':'Worker stoppen','Pause run':'Run pausieren','Resume run':'Run fortsetzen','Cancel run':'Run abbrechen','Confirm cancellation':'Abbruch bestätigen','Request acknowledged':'Anfrage bestätigt','Managed worker':'Verwalteter Worker','Operations':'Workersteuerung','Identify':'Zeichen erkennen','Pending / sending / sent':'Offen / Versand / gesendet','Scientific status: UNADJUDICATED':'Wissenschaftlicher Status: UNADJUDICATED'}
 
 
 def read_status(api):
@@ -39,7 +39,7 @@ class Workspace(ReviewWindow):
         super().__init__(api)
         self.setWindowTitle('Voynich Research Studio · Qt')
         self.labels=[];self.buttons=[];self.tables=[];self.pages={};self.active='Review'
-        self.status_task=None;self.status_started=0.;self.status_value=None
+        self.status_task=None;self.status_started=0.;self.status_value=None;self.worker_session=None;self.job_rows=[];self.status_generation=0;self.probe_generation=0
         self.status_pool=C.QThreadPool(self);self.status_pool.setMaxThreadCount(1)
         review=self.takeCentralWidget()
         root=W.QWidget();outer=W.QVBoxLayout(root);outer.setContentsMargins(12,8,12,8);outer.setSpacing(6)
@@ -54,7 +54,7 @@ class Workspace(ReviewWindow):
         self.pages['Review']=review;self.stack.addWidget(review)
         self.guided=Guided(self);self.pages['Identify']=self.guided;self.stack.addWidget(self.guided)
         self.overview_table=self.run_page('Overview','Research runs',False)
-        self.jobs_table=self.run_page('Jobs','Read-only local operations',True)
+        self.jobs_table=self.run_page('Jobs','Operations',True)
         self.source_page();self.evidence_page();self.logs_page();self.settings_page()
         self.setCentralWidget(root)
         self.metrics=W.QWidget();metric_layout=W.QHBoxLayout(self.metrics);metric_layout.setContentsMargins(0,0,0,0);metric_layout.setSpacing(4)
@@ -64,7 +64,7 @@ class Workspace(ReviewWindow):
             b.clicked.connect((lambda checked=False,n=target:self.navigate(n)) if target else self.outbox_dialog)
             metric_layout.addWidget(b);self.metric_buttons[key]=(name,b)
         outer.addWidget(self.metrics)
-        self.render_metrics(None);self.apply_theme(self.config['theme']);self.retranslate()
+        self.render_metrics(None);self.apply_theme(self.config['theme']);self.retranslate();self.update_job_actions()
         self.navigate('Review',refresh=False)
         self.status_timer=C.QTimer(self);self.status_timer.setInterval(1000);self.status_timer.timeout.connect(self.poll_metrics);self.status_timer.start()
         C.QTimer.singleShot(0,self.poll_metrics)
@@ -88,6 +88,16 @@ class Workspace(ReviewWindow):
         table=self.table(layout,('Run','Status','Stage','Backend','Stages') if with_jobs else ('Run','Status','Stage'))
         table.cellDoubleClicked.connect(lambda *_:self.open_selected(name))
         if with_jobs:
+            controls=W.QHBoxLayout()
+            self.start_button=self.button('Start worker',self.start_worker)
+            self.stop_button=self.button('Stop worker',self.stop_worker)
+            self.pause_button=self.button('Pause run',lambda:self.control_run('pause'))
+            self.resume_button=self.button('Resume run',lambda:self.control_run('resume'))
+            self.cancel_button=self.button('Cancel run',lambda:self.control_run('cancel'))
+            for b in (self.start_button,self.stop_button,self.pause_button,self.resume_button,self.cancel_button):controls.addWidget(b)
+            layout.addLayout(controls)
+            self.worker_feedback=W.QLabel('—');self.worker_feedback.setWordWrap(True);layout.addWidget(self.worker_feedback)
+            table.itemSelectionChanged.connect(self.update_job_actions)
             self.job_detail=W.QPlainTextEdit();self.job_detail.setReadOnly(True);self.job_detail.setMaximumHeight(180);layout.addWidget(self.job_detail)
             layout.addWidget(self.button('Details',self.load_job_detail))
         return table
@@ -141,11 +151,13 @@ class Workspace(ReviewWindow):
     def work(self,fn,callback):
         started=super().work(fn,callback)
         if started and hasattr(self,'guided'):self.guided.update_decisions()
+        if started and hasattr(self,'jobs_table'):self.update_job_actions()
         return started
     @C.Slot(object,object)
     def finished(self,result,error):
         super().finished(result,error)
         if hasattr(self,'guided'):self.guided.update_decisions()
+        if hasattr(self,'jobs_table'):self.update_job_actions()
     def crop_loaded(self,result):
         super().crop_loaded(result)
         if hasattr(self,'guided') and self.active=='Identify':self.guided.sync();self.guided.load_tiles()
@@ -170,6 +182,7 @@ class Workspace(ReviewWindow):
         selected=self.selected_id(table);self.fill_table(table,[(r['id'],r['control'],r['stage'] or 'DONE',r['backend'],f"{r['completed']}/{r['total']}") if jobs else (r['id'],r['control'],r['stage'] or 'DONE') for r in rows])
         for i,r in enumerate(rows):
             if r['id']==selected:table.selectRow(i);break
+        if jobs:self.job_rows=rows;self.update_job_actions()
     def selected_id(self,table):
         i=table.currentRow();return table.item(i,0).text() if i>=0 and table.item(i,0) else None
     def selected_run(self,name):return self.selected_id(self.jobs_table if name=='Jobs' else self.overview_table)
@@ -196,6 +209,44 @@ class Workspace(ReviewWindow):
         if self.task is not None:return
         run=self.evidence_run.currentData();self.evidence_text.clear()
         if run:self.work(lambda:self.api.evidence(run),lambda value:self.evidence_text.setPlainText(human(value)))
+    def update_job_actions(self):
+        if not hasattr(self,'jobs_table'):return
+        idle=self.task is None;configured=bool(self.config['interpreter'])
+        session=self.worker_session or {};state=session.get('state')
+        selected=self.selected_id(self.jobs_table);row=next((r for r in self.job_rows if r['id']==selected),{})
+        control=row.get('control')
+        self.start_button.setEnabled(idle and configured and state in ('NOT_MANAGED','STOPPED','FAILED','NOT_RUNNING'))
+        self.stop_button.setEnabled(idle and state in ('RUNNING','STOP_REQUESTED') and bool(session.get('id')))
+        self.pause_button.setEnabled(idle and configured and control in ('READY','BLOCKED'))
+        self.resume_button.setEnabled(idle and configured and control=='PAUSED')
+        self.cancel_button.setEnabled(idle and configured and control in ('READY','BLOCKED','PAUSED','PAUSE_REQUESTED'))
+
+    def start_worker(self):
+        if self.task is not None or not self.start_button.isEnabled():return
+        interpreter=self.config['interpreter']
+        self.status_generation+=1;self.work(lambda:self.api.start(interpreter),self.worker_requested)
+
+    def stop_worker(self):
+        if self.task is not None or not self.stop_button.isEnabled():return
+        expected=self.worker_session['id']
+        self.status_generation+=1;self.work(lambda:self.api.stop(expected_session=expected),self.worker_requested)
+
+    def worker_requested(self,result):
+        self.worker_session=result;self.worker_feedback.setText(self.tr_label('Request acknowledged')+' · '+result['state'])
+        self.status_started=0.;self.update_job_actions()
+
+    def control_run(self,action):
+        if self.task is not None:return
+        buttons={'pause':self.pause_button,'resume':self.resume_button,'cancel':self.cancel_button}
+        if not buttons[action].isEnabled():return
+        run=self.selected_id(self.jobs_table);interpreter=self.config['interpreter']
+        if action=='cancel' and W.QMessageBox.question(self,self.tr_label('Confirm cancellation'),self.tr_label('Cancel run')+'?\n'+run)!=W.QMessageBox.StandardButton.Yes:return
+        self.status_generation+=1;self.work(lambda:self.api.control(interpreter,action,run),self.run_requested)
+
+    def run_requested(self,result):
+        self.worker_feedback.setText(self.tr_label('Request acknowledged')+' · '+result['control'])
+        self.refresh_page('Jobs')
+
     def load_job_detail(self):
         if self.task is not None:return
         run=self.selected_id(self.jobs_table)
@@ -227,17 +278,21 @@ class Workspace(ReviewWindow):
     def poll_metrics(self):
         now=time.monotonic()
         if self.status_task is not None:
-            if now-self.status_started>12:self.render_metrics(None)
+            if now-self.status_started>12:self.worker_session=None;self.render_metrics(None);self.update_job_actions()
             return
         if now-self.status_started<5 or not self.isVisible():return
-        self.status_started=now;self.status_task=Task(lambda:read_status(self.api))
+        self.status_started=now;self.probe_generation=self.status_generation;self.status_task=Task(lambda:read_status(self.api))
         self.status_task.signals.completed.connect(self.metrics_loaded,C.Qt.ConnectionType.QueuedConnection);self.status_pool.start(self.status_task)
     @C.Slot(object,object)
     def metrics_loaded(self,result,error):
         self.status_task=None
-        if error is not None:self.render_metrics(None);return
-        try:self.render_metrics(status_fields(*result))
-        except Exception:self.render_metrics(None)
+        if self.probe_generation!=self.status_generation:self.status_started=0.;return
+        if error is not None:self.worker_session=None;self.render_metrics(None);self.update_job_actions();return
+        try:
+            self.worker_session=result[1]['worker'];self.render_metrics(status_fields(*result))
+            if self.active=='Jobs' and self.task is None:self.fill_runs(self.jobs_table,result[0],True)
+            self.update_job_actions()
+        except Exception:self.worker_session=None;self.render_metrics(None);self.update_job_actions()
     def outbox_dialog(self):
         value=self.status_value['outbox'] if self.status_value else '—'
         W.QMessageBox.information(self,self.tr_label('Local outbox'),self.tr_label('Local outbox only; no remote connectivity test')+'\n'+self.tr_label('Pending / sending / sent')+': '+value)
