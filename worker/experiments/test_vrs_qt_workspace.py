@@ -2,6 +2,9 @@
 import sys
 import tempfile
 import time
+import json
+import math
+import statistics
 import unittest
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
@@ -43,10 +46,11 @@ class WorkspaceTests(unittest.TestCase):
             self.assertIn('REVIEW_PENDING',window.job_detail.toPlainText())
             window.navigate('Sources');settle();self.assertEqual(window.source_table.rowCount(),0)
             window.navigate('Logs');settle()
-            window.navigate('Settings');window.language_choice.setCurrentIndex(window.language_choice.findData('en'));window.theme_choice.setCurrentIndex(window.theme_choice.findData('light'))
+            window.navigate('Settings');settle();window.language_choice.setCurrentIndex(window.language_choice.findData('en'));window.theme_choice.setCurrentIndex(window.theme_choice.findData('light'))
             with patch.object(api,'catalog',side_effect=AssertionError('No catalog revalidation for cosmetic preferences')):
                 window.save_preferences();settle()
             self.assertEqual(api.settings()['theme'],'light');self.assertEqual(window.nav_buttons['Overview'].text(),'Overview')
+            window.limit_widgets['cpu_threads'].setValue(2);window.save_limits();settle();self.assertEqual(api.settings_ops()['cpu_threads'],2)
             window.navigate('Review');settle();self.assertIs(window.canvas,canvas);self.assertEqual(window.item['id'],item)
             self.assertTrue(window.toolbar.isVisible())
             window.navigate('Identify');settle();g=window.guided
@@ -60,9 +64,20 @@ class WorkspaceTests(unittest.TestCase):
             window.resize(1024,650);app.processEvents()
             print('QT_WORKSPACE_GEOMETRY',window.width(),window.height(),window.review_panel.width(),window.review_panel.height(),flush=True)
             for button in (window.save_button,window.submit_button):self.assertTrue(button.isVisible())
+            def profile(label):
+                window.navigate('Review');settle()
+                measurements={}
+                for name,fn in [('theme',lambda:window.apply_theme('light')),('cached_region',lambda:window.context(False)),('zoom_pair',lambda:(window.canvas.zoom(1.25),window.canvas.zoom(.8))),('navigation',lambda:(window.navigate('Settings',False),window.navigate('Review',False)))]:
+                    samples=[]
+                    for _ in range(20):
+                        started=time.perf_counter();fn();app.processEvents();samples.append((time.perf_counter()-started)*1000)
+                    measurements[name]=dict(n=len(samples),p50_ms=statistics.median(samples),p95_ms=sorted(samples)[math.ceil(.95*len(samples))-1],max_ms=max(samples))
+                print('QT_WORKSPACE_PROFILE '+json.dumps(dict(scope='hosted synthetic',worker=label,actual_size=[window.width(),window.height()],measurements=measurements)),flush=True)
+            profile('stopped')
             window.navigate('Jobs');settle(True);window.jobs_table.selectRow(0);window.update_job_actions()
             self.assertTrue(window.start_button.isEnabled());self.assertFalse(window.stop_button.isEnabled())
             window.start_worker();settle();self.assertEqual(api.session()['state'],'RUNNING');self.assertTrue(window.stop_button.isEnabled())
+            profile('managed process running; parked fixture');window.navigate('Jobs');settle();window.update_job_actions()
             window.stop_worker();settle();self.assertIn(api.session()['state'],('STOP_REQUESTED','STOPPED'))
             deadline=time.monotonic()+30
             while api.session()['state']!='STOPPED' and time.monotonic()<deadline:app.processEvents();time.sleep(.05)

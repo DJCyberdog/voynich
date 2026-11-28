@@ -76,7 +76,7 @@ def save(path, value):
 def environment(root):
     env = os.environ.copy()
     for k in list(env):
-        if k.startswith(('PYTHON', 'PIP_', 'HF_', 'TORCH_', 'XDG_', 'VIRTUAL_ENV', 'CONDA_')) or k in ('TCL_LIBRARY','TK_LIBRARY','__PYVENV_LAUNCHER__') or SLOTS.fullmatch(k):
+        if k.startswith(('PYTHON', 'PIP_', 'HF_', 'TORCH_', 'XDG_', 'VIRTUAL_ENV', 'CONDA_', 'QT_', 'QML', 'PYSIDE', 'SHIBOKEN')) or k in ('TCL_LIBRARY','TK_LIBRARY','__PYVENV_LAUNCHER__') or SLOTS.fullmatch(k):
             env.pop(k)
     for k, rel in {'TEMP':'temp','TMP':'temp','TMPDIR':'temp','PIP_CACHE_DIR':'cache/pip','HF_HOME':'cache/hf','TORCH_HOME':'cache/torch','XDG_CACHE_HOME':'cache/xdg','XDG_CONFIG_HOME':'config/xdg','XDG_DATA_HOME':'data/xdg','XDG_STATE_HOME':'workspace/xdg','CUDA_CACHE_PATH':'cache/cuda','MPLCONFIGDIR':'cache/matplotlib','TRITON_CACHE_DIR':'cache/triton','TORCHINDUCTOR_CACHE_DIR':'cache/inductor','NUMBA_CACHE_DIR':'cache/numba','UV_CACHE_DIR':'cache/uv','PYTHONPYCACHEPREFIX':'cache/pyc','HOME':'data/home','USERPROFILE':'data/home','APPDATA':'config/appdata','LOCALAPPDATA':'data/localappdata'}.items():
         p=local(root,rel); p.mkdir(parents=True,exist_ok=True); env[k]=str(p)
@@ -173,6 +173,9 @@ def plan(root, profile, rel, approved):
     pins={'pillow':'13.0.0','psutil':'7.2.2','setuptools':'84.1.0'}
     if profile!='review':pins.update(numpy='2.3.5',pymupdf='1.26.7',torch='2.13.0+'+('cpu' if profile=='cpu' else 'cu130'))
     need(all(versions.get(k)==v for k,v in pins.items()),'Core package pin mismatch')
+    qt={'pyside6-essentials','shiboken6'}
+    if names&qt or names&{'pyside6','pyside6-addons'}:
+        need(qt<=names and not names&{'pyside6','pyside6-addons'} and all(versions[k]=='6.11.3' for k in qt),'Qt candidate requires exact Essentials/shiboken pair')
     return v
 
 
@@ -275,7 +278,8 @@ def worker_stopped(root):
 
 
 def main():
-    p=argparse.ArgumentParser(description=__doc__); p.add_argument('action',choices=('probe','setup','repair','update','start','stop','diagnostics','logs','repository','collaboration','learning','modules','secret-set','secret-delete')); p.add_argument('--root',type=Path,default=Path(__file__).resolve().parent); p.add_argument('--profile',choices=('auto',*PROFILES),default='auto'); p.add_argument('--plan'); p.add_argument('--approve'); p.add_argument('--online',action='store_true'); p.add_argument('--source',type=Path); p.add_argument('--recover-source',action='store_true'); p.add_argument('--slot',action='append',default=[]); a,extra=p.parse_known_args(); need(not extra or a.action in ('repository','collaboration','learning','modules') and extra[0]=='--','Unexpected arguments'); extra=extra[1:]; root=a.root.resolve(strict=True)
+    p=argparse.ArgumentParser(description=__doc__); p.add_argument('action',choices=('probe','setup','repair','update','start','stop','diagnostics','logs','repository','collaboration','learning','modules','secret-set','secret-delete')); p.add_argument('--root',type=Path,default=Path(__file__).resolve().parent); p.add_argument('--profile',choices=('auto',*PROFILES),default='auto'); p.add_argument('--ui',choices=('tk','qt'),default='tk'); p.add_argument('--plan'); p.add_argument('--approve'); p.add_argument('--online',action='store_true'); p.add_argument('--source',type=Path); p.add_argument('--recover-source',action='store_true'); p.add_argument('--slot',action='append',default=[]); a,extra=p.parse_known_args(); need(not extra or a.action in ('repository','collaboration','learning','modules') and extra[0]=='--','Unexpected arguments'); extra=extra[1:]; root=a.root.resolve(strict=True)
+    need(a.ui=='tk' or a.action=='start','Qt UI option requires start')
     environment(root)
     from vrs_portable_logs import event, export
     event(root,'setup' if a.action in ('setup','repair','update') else 'application','INFO','COMMAND_START',action=a.action)
@@ -317,7 +321,7 @@ def main():
         else:
             s=active(root); vp=exe(root,s['profile'])
             if a.action=='start':
-                with exclusive(root):invoke(root,[vp,'-s',local(root,'vrs_portable_ui.py'),root,a.action])
+                with exclusive(root):invoke(root,[vp,'-s',local(root,'vrs_portable_ui.py'),root,a.action,a.ui])
             else:invoke(root,[vp,'-s',local(root,'vrs_portable_ui.py'),root,a.action])
         event(root,'application','INFO','COMMAND_OK',action=a.action)
     except Exception as e:

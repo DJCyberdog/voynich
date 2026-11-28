@@ -11,7 +11,8 @@ from vrs_qt_desktop import ReviewWindow,Task
 from vrs_qt_guided import Guided
 from vrs_operations import Operations
 from vrs_ui_format import human,gpu_telemetry,log_line,status_fields
-from vrs_portable_logs import records,LEVELS,MODULES
+from vrs_portable_logs import records,export,LEVELS,MODULES
+from vrs_contract import ROLES
 
 NAV=('Overview','Review','Sources','Evidence','Jobs','Logs','Settings')
 DE={'Overview':'Übersicht','Review':'Review','Sources':'Quellen','Evidence':'Evidenz','Jobs':'Jobs','Logs':'Protokolle','Settings':'Einstellungen',
@@ -26,7 +27,7 @@ DE={'Overview':'Übersicht','Review':'Review','Sources':'Quellen','Evidence':'Ev
     'Compact scientific workspace':'Kompakter Forschungsarbeitsplatz','Settings saved':'Einstellungen gespeichert',
     'Select a run first':'Zuerst einen Run auswählen','Loading…':'Laden…','Local status unavailable':'Lokaler Status nicht verfügbar',
     'Dark':'Dunkel','Light':'Hell','Import local source':'Lokale Quelle importieren','Source role':'Quellenrolle',
-    'Start worker':'Worker starten','Stop worker':'Worker stoppen','Pause run':'Run pausieren','Resume run':'Run fortsetzen','Cancel run':'Run abbrechen','Confirm cancellation':'Abbruch bestätigen','Request acknowledged':'Anfrage bestätigt','Managed worker':'Verwalteter Worker','Operations':'Workersteuerung','Identify':'Zeichen erkennen','Pending / sending / sent':'Offen / Versand / gesendet','Scientific status: UNADJUDICATED':'Wissenschaftlicher Status: UNADJUDICATED'}
+    'Manifest':'Manifest','Verify manifest':'Manifest prüfen','Register run':'Run registrieren','Create manifest':'Manifest erstellen','Build catalog':'Katalog erstellen','Offline drafts':'Offline-Entwürfe','Export evidence':'Evidenz exportieren','Export diagnostics':'Diagnose exportieren','Evidence mode':'Evidenzmodus','Catalog file':'Katalogdatei','Compute Python':'Compute-Python','Project':'Projekt','CPU threads':'CPU-Threads','RAM ceiling MiB':'RAM-Grenze MiB','Disk reserve MiB':'Datenträgerreserve MiB','Save limits':'Limits speichern','Browse':'Durchsuchen','Preview only':'Nur Vorschau','Submit draft':'Entwurf übernehmen','Start worker':'Worker starten','Stop worker':'Worker stoppen','Pause run':'Run pausieren','Resume run':'Run fortsetzen','Cancel run':'Run abbrechen','Confirm cancellation':'Abbruch bestätigen','Request acknowledged':'Anfrage bestätigt','Managed worker':'Verwalteter Worker','Operations':'Workersteuerung','Identify':'Zeichen erkennen','Pending / sending / sent':'Offen / Versand / gesendet','Scientific status: UNADJUDICATED':'Wissenschaftlicher Status: UNADJUDICATED'}
 
 
 def read_status(api):
@@ -108,10 +109,15 @@ class Workspace(ReviewWindow):
         self.source_table=self.table(layout,('Role','Source','SHA-256'));self.source_table.setWordWrap(False)
         self.source_detail=W.QPlainTextEdit();self.source_detail.setReadOnly(True);self.source_detail.setMaximumHeight(180);layout.addWidget(self.source_detail)
         self.source_table.itemSelectionChanged.connect(self.source_selected)
+        actions=W.QHBoxLayout();self.manifest_path=W.QLineEdit();self.manifest_path.setPlaceholderText('config/runs/…json');actions.addWidget(self.manifest_path,1)
+        actions.addWidget(self.button('Browse',lambda:self.choose_relative(self.manifest_path)));actions.addWidget(self.button('Verify manifest',lambda:self.manifest_action(False)));actions.addWidget(self.button('Register run',lambda:self.manifest_action(True)));layout.addLayout(actions)
+        tools=W.QHBoxLayout()
+        for key,fn in [('Create manifest',self.create_manifest),('Build catalog',self.build_catalog),('Offline drafts',self.show_drafts)]:tools.addWidget(self.button(key,fn))
+        tools.addStretch(1);layout.addLayout(tools)
     def evidence_page(self):
         layout=self.make_page('Evidence','Evidence and provenance')
         bar=W.QHBoxLayout();self.evidence_run=W.QComboBox();bar.addWidget(self.evidence_run,1);bar.addWidget(self.button('Refresh',lambda:self.refresh_page('Evidence')));bar.addWidget(self.button('Details',self.load_evidence));layout.addLayout(bar)
-        layout.addWidget(self.label('Scientific status: UNADJUDICATED'))
+        layout.addWidget(self.label('Scientific status: UNADJUDICATED'));layout.addWidget(self.button('Export evidence',self.export_evidence))
         self.evidence_text=W.QPlainTextEdit();self.evidence_text.setReadOnly(True);layout.addWidget(self.evidence_text,1)
     def logs_page(self):
         layout=self.make_page('Logs','Technical logs, not scientific evidence');bar=W.QHBoxLayout()
@@ -119,7 +125,7 @@ class Workspace(ReviewWindow):
         for name in MODULES:self.log_module.addItem(name,name)
         self.log_query=W.QLineEdit();self.log_query.setPlaceholderText('Filter')
         for w in (self.log_level,self.log_module,self.log_query):bar.addWidget(w)
-        bar.addWidget(self.button('Refresh',lambda:self.refresh_page('Logs')));layout.addLayout(bar)
+        bar.addWidget(self.button('Refresh',lambda:self.refresh_page('Logs')));bar.addWidget(self.button('Export diagnostics',self.export_logs));layout.addLayout(bar)
         self.log_text=W.QPlainTextEdit();self.log_text.setReadOnly(True);layout.addWidget(self.log_text,1)
     def settings_page(self):
         layout=self.make_page('Settings','Appearance and identity');form=W.QFormLayout()
@@ -127,7 +133,16 @@ class Workspace(ReviewWindow):
         self.language_choice=W.QComboBox();self.language_choice.addItem('Deutsch','de');self.language_choice.addItem('English','en');self.language_choice.setCurrentIndex(self.language_choice.findData(self.config['language']))
         self.identity=W.QLineEdit(self.config['reviewer']);self.identity.setMaxLength(128)
         for key,widget in [('Theme',self.theme_choice),('Language',self.language_choice),('Reviewer',self.identity)]:form.addRow(self.label(key),widget)
-        layout.addLayout(form);layout.addWidget(self.button('Apply',self.save_preferences));layout.addStretch(1)
+        self.project=W.QLineEdit(self.config['project']);self.project.setMaxLength(512)
+        self.interpreter=W.QLineEdit(self.config['interpreter']);self.interpreter.setMaxLength(512)
+        self.catalog_path=W.QLineEdit(self.config['catalog']);self.catalog_path.setMaxLength(512)
+        self.evidence_mode=W.QComboBox();self.evidence_mode.addItems(['legacy','hybrid']);self.evidence_mode.setCurrentText(self.config['evidence_mode'])
+        for key,widget in [('Project',self.project),('Compute Python',self.interpreter),('Catalog file',self.catalog_path),('Evidence mode',self.evidence_mode)]:form.addRow(self.label(key),widget)
+        layout.addLayout(form);layout.addWidget(self.button('Apply',self.save_preferences))
+        self.limit_form=W.QFormLayout();self.limit_widgets={}
+        for key,label,maximum in [('cpu_threads','CPU threads',256),('ram_mib','RAM ceiling MiB',2**31-1),('disk_mib','Disk reserve MiB',2**31-1)]:
+            widget=W.QSpinBox();widget.setRange(0,maximum);widget.setSpecialValueText('0 · automatic');self.limit_widgets[key]=widget;self.limit_form.addRow(self.label(label),widget)
+        layout.addLayout(self.limit_form);self.limit_button=self.button('Save limits',self.save_limits);self.limit_button.setEnabled(False);layout.addWidget(self.limit_button);layout.addStretch(1)
     def retranslate(self):
         for w,key in self.labels:w.setText(self.tr_label(key))
         for w,key in self.buttons:w.setText(self.tr_label(key))
@@ -170,6 +185,7 @@ class Workspace(ReviewWindow):
         elif name=='Jobs':self.work(self.api.jobs,lambda rows:self.fill_runs(self.jobs_table,rows,True))
         elif name=='Sources':self.work(self.api.sources,self.fill_sources)
         elif name=='Evidence':self.work(self.api.runs,self.evidence_runs)
+        elif name=='Settings':self.work(self.api.settings_ops,self.limits_loaded)
         elif name=='Logs':
             level,module,query=self.log_level.currentText(),self.log_module.currentData(),self.log_query.text()
             self.work(lambda:records(self.api.root,level,module,query),lambda rows:self.log_text.setPlainText('\n'.join(log_line(r) for r in rows)))
@@ -261,13 +277,91 @@ class Workspace(ReviewWindow):
         path,_=W.QFileDialog.getOpenFileName(self,self.tr_label('Import local source'),str(self.api.root))
         if path:
             role=self.source_role.currentText();self.work(lambda:self.api.import_source(path,role),lambda _:self.refresh_page('Sources'))
+    def choose_relative(self,field):
+        if self.task is not None:return
+        path,_=W.QFileDialog.getOpenFileName(self,self.tr_label('Browse'),str(self.api.root))
+        if path:
+            try:field.setText(Path(path).resolve(strict=True).relative_to(self.api.root).as_posix())
+            except ValueError:self.statusBar().showMessage('File must be inside workspace')
+
+    def manifest_action(self,register):
+        if self.task is not None:return
+        rel=self.manifest_path.text().strip();interpreter=self.config['interpreter']
+        if register and not interpreter:self.statusBar().showMessage('Compute Python required');return
+        def perform():
+            verified=self.api.manifest_info(rel)
+            if register:return self.api.command(interpreter,'register',rel)
+            return verified
+        self.work(perform,lambda value:self.source_detail.setPlainText(human(value)))
+
+    def paths_dialog(self,title,keys,preview=False):
+        dialog=W.QDialog(self);dialog.setWindowTitle(self.tr_label(title));layout=W.QVBoxLayout(dialog);form=W.QFormLayout();fields={}
+        for key in keys:
+            line=W.QLineEdit();row=W.QWidget();box=W.QHBoxLayout(row);box.setContentsMargins(0,0,0,0);box.addWidget(line,1)
+            b=W.QPushButton(self.tr_label('Browse'));b.clicked.connect(lambda checked=False,field=line:self.choose_relative(field));box.addWidget(b);form.addRow(key,row);fields[key]=line
+        layout.addLayout(form);check=W.QCheckBox(self.tr_label('Preview only'));check.setChecked(True)
+        if preview:layout.addWidget(check)
+        buttons=W.QDialogButtonBox(W.QDialogButtonBox.StandardButton.Ok|W.QDialogButtonBox.StandardButton.Cancel);buttons.accepted.connect(dialog.accept);buttons.rejected.connect(dialog.reject);layout.addWidget(buttons)
+        if dialog.exec()!=W.QDialog.DialogCode.Accepted:return None
+        return {k:v.text().strip() for k,v in fields.items()},check.isChecked()
+
+    def create_manifest(self):
+        if self.task is not None:return
+        result=self.paths_dialog('Create manifest',(*ROLES,'transcription 1','transcription 2'))
+        if result is None:return
+        fields,_=result;roles={k:fields[k] for k in ROLES};trans=[fields[k] for k in ('transcription 1','transcription 2') if fields[k]]
+        self.work(lambda:self.api.make_manifest(roles,trans),self.manifest_created)
+    def manifest_created(self,value):
+        self.manifest_path.setText(value['path']);self.source_detail.setPlainText(human(value))
+
+    def build_catalog(self):
+        if self.task is not None:return
+        result=self.paths_dialog('Build catalog',('PDF','Reviewed plan JSON'),True)
+        if result is None:return
+        fields,preview=result
+        self.work(lambda:self.api.build_catalog(fields['PDF'],fields['Reviewed plan JSON'],preview),lambda value:self.source_detail.setPlainText(human(value)))
+
+    def show_drafts(self):
+        if self.task is None:self.work(self.api.drafts,self.drafts_loaded)
+    def drafts_loaded(self,rows):
+        if not rows:self.source_detail.setPlainText('No local drafts');return
+        # Keep workspace-level replay explicit, use the existing revision-bound worker contract.
+        labels=[f"{i+1} · {r['run_id'][:12]} · {r['candidate_id'][:12]} · {r['kind']} · r{r['revision']}" for i,r in enumerate(rows)]
+        choice,ok=W.QInputDialog.getItem(self,self.tr_label('Offline drafts'),self.tr_label('Submit draft'),labels,0,False)
+        if not ok or not self.config['interpreter']:return
+        row=rows[labels.index(choice)]
+        if W.QMessageBox.question(self,self.tr_label('Submit draft'),choice)!=W.QMessageBox.StandardButton.Yes:return
+        interpreter=self.config['interpreter'];self.work(lambda:self.api.submit_draft(interpreter,row['path']),self.workspace_draft_submitted)
+    def workspace_draft_submitted(self,value):
+        self.source_detail.setPlainText(human(value));self.queue=None;self.clear_candidate()
+        if self.run:self.load_queue(0)
+
+    def export_evidence(self):
+        run=self.evidence_run.currentData()
+        if run and self.task is None:self.work(lambda:self.api.export_preview(run),lambda rel:self.statusBar().showMessage('Local export · '+rel))
+    def export_logs(self):
+        if self.task is None:self.work(lambda:export(self.api.root),lambda path:self.statusBar().showMessage('Local diagnostic ZIP · '+path.name))
+
+    def limits_loaded(self,value):
+        for key,widget in self.limit_widgets.items():widget.setValue(value[key])
+        self.limit_button.setEnabled(True)
+    def save_limits(self):
+        if self.task is not None:return
+        value={key:widget.value() for key,widget in self.limit_widgets.items()}
+        self.work(lambda:self.api.save_ops(value),lambda result:self.statusBar().showMessage('Resource limits saved · apply on worker restart'))
+
     def save_preferences(self):
         if self.task is not None:return
-        value=dict(self.config,theme=self.theme_choice.currentData(),language=self.language_choice.currentData(),reviewer=self.identity.text())
-        self.work(lambda:self.api.save_settings(value),self.preferences_saved)
-    def preferences_saved(self,value):
-        changed=value['reviewer']!=self.config['reviewer'];self.config=value
+        value=dict(self.config,theme=self.theme_choice.currentData(),language=self.language_choice.currentData(),reviewer=self.identity.text(),
+                   project=self.project.text(),interpreter=self.interpreter.text(),catalog=self.catalog_path.text(),evidence_mode=self.evidence_mode.currentText())
+        def save():
+            catalog=self.api.catalog(value['catalog']) if value['catalog']!=self.config['catalog'] else None
+            return self.api.save_settings(value),catalog
+        self.work(save,self.preferences_saved)
+    def preferences_saved(self,result):
+        value,catalog=result;changed=value['reviewer']!=self.config['reviewer'];self.config=value
         if changed:self.reviewer.setText(value['reviewer'])
+        if catalog is not None:self.catalog=catalog;self.clear_sample();self.update_refs()
         self.apply_theme(value['theme']);self.retranslate();self.statusBar().showMessage(self.tr_label('Settings saved'))
     def render_metrics(self,fields):
         self.status_value=fields

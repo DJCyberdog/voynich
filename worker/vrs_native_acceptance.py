@@ -45,7 +45,7 @@ def fetch_wheels(profile, folder, root):
     env=environment(root); env.pop('PIP_NO_INDEX',None)
     base=[sys.executable,'-m','pip','--isolated','download','--only-binary=:all:','--dest',str(folder)]
     def get(args):subprocess.run(base+args,cwd=root,env=env,check=True,timeout=1800)
-    req=['Pillow==13.0.0','psutil==7.2.2','pystray==0.19.5','setuptools==84.1.0']
+    req=['Pillow==13.0.0','psutil==7.2.2','pystray==0.19.5','setuptools==84.1.0','PySide6-Essentials==6.11.3','shiboken6==6.11.3']
     if profile!='review':
         backend='cpu' if profile=='cpu' else 'cu130'
         get(['--no-deps','--index-url','https://download.pytorch.org/whl/'+backend,'torch==2.13.0+'+backend]); torch=list(folder.glob('torch-*.whl')); need(len(torch)==1,'Torch wheel cardinality')
@@ -149,6 +149,33 @@ with patch.object(Monitor,'__init__',init),patch.object(tk.Tk,'mainloop',exercis
 assert not any(x['event']=='CRASH' for x in records(Path.cwd()))
 """)
         step('actual_desktop_log_view',desktop)
+        def qt_desktop():
+            run("""import time
+from pathlib import Path
+from unittest.mock import patch
+from PySide6 import QtWidgets as W,QtCore as C
+from vrs_portable_ui import launch
+from vrs_qt_workspace import Workspace
+root=Path.cwd().resolve()
+def exercise(app):
+    window=next(w for w in app.topLevelWidgets() if isinstance(w,Workspace))
+    end=time.monotonic()+30
+    while time.monotonic()<end:
+        app.processEvents()
+        if window.task is None and window.status_value is not None:break
+        time.sleep(.02)
+    assert window.task is None and window.status_value is not None
+    assert all(Path(p).resolve().is_relative_to(root) for p in C.QCoreApplication.libraryPaths())
+    assert window.interpreter.isReadOnly()
+    window.navigate('Logs');end=time.monotonic()+20
+    while window.task is not None and time.monotonic()<end:app.processEvents();time.sleep(.02)
+    assert window.task is None and 'COMMAND_OK' in window.log_text.toPlainText()
+    window.status_timer.stop();end=time.monotonic()+20
+    while window.status_task is not None and time.monotonic()<end:app.processEvents();time.sleep(.02)
+    assert window.status_task is None;window.close();app.processEvents();return 0
+with patch.object(W.QApplication,'exec',lambda self:exercise(self)):launch(root,'start','qt')
+""")
+        step('locked_root_local_qt_desktop',qt_desktop)
         def ui_profile():
             report_path=local(root,'workspace/ui-qualification.json')
             code="""import tkinter as tk,time,json,statistics,os
