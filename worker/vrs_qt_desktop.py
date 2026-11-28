@@ -1,6 +1,6 @@
-"""VRS Qt migration: read-only review vertical slice; explicit developer entry point.
+"""VRS Qt migration: review vertical slice; explicit developer entry point.
 
-No automatic publication, scientific state changes, worker launch or dependency download.
+Explicit local review decisions only; no automatic publication, worker launch or dependency download.
 The Tk portable launcher remains the qualified fallback until feature parity and acceptance.
 """
 import argparse
@@ -113,8 +113,8 @@ class ReviewWindow(W.QMainWindow):
         self.task=None;self.callback=None
         self.run=None;self.queue=None;self.offset=0;self.index=0;self.item=None
         self.crop=None;self.page=None;self.zone_page=None;self.vectors=None;self.hypothesis=0
-        self.mode='context';self.catalog={}
-        self.setWindowTitle('VRS · Qt migration / read-only')
+        self.mode='context';self.catalog={};self.maps={};self.samples=[];self.sample_index=0;self.draft=None
+        self.setWindowTitle('VRS · Qt migration / review')
         self.setMinimumSize(800,520)
         self.resize(1280,800)
         self.runs=W.QComboBox();self.runs.currentIndexChanged.connect(self.select_run)
@@ -148,18 +148,37 @@ class ReviewWindow(W.QMainWindow):
         split=W.QSplitter();left=W.QWidget();ll=W.QVBoxLayout(left)
         ll.addWidget(self.meta);ll.addWidget(self.canvas,1)
         right=W.QWidget();rl=W.QVBoxLayout(right)
-        rl.addWidget(W.QLabel('Reference inventory (read-only)'))
+        rl.addWidget(W.QLabel('Reference inventory · explicit assignment'))
         self.scheme=W.QComboBox();self.scheme.currentIndexChanged.connect(self.update_refs)
         self.filter=W.QLineEdit();self.filter.setPlaceholderText('Filter labels');self.filter.textChanged.connect(self.update_refs)
         self.refs=W.QListView();self.refmodel=C.QStringListModel([],self.refs);self.refs.setModel(self.refmodel)
         self.refs.setUniformItemSizes(True)
         rl.addWidget(self.scheme);rl.addWidget(self.filter);rl.addWidget(self.refs,1)
+        self.refs.selectionModel().currentChanged.connect(self.reference_selected)
+        self.sample=W.QLabel('No visual sample');self.sample.setAlignment(C.Qt.AlignmentFlag.AlignCenter);self.sample.setMinimumHeight(60)
+        self.sample_meta=W.QLabel('');self.sample_meta.setWordWrap(True)
+        samples=W.QHBoxLayout();self.sample_prev=W.QPushButton('‹');self.sample_next=W.QPushButton('›');self.assign=W.QPushButton('Assign label')
+        self.sample_prev.clicked.connect(lambda:self.step_sample(-1));self.sample_next.clicked.connect(lambda:self.step_sample(1));self.assign.clicked.connect(self.assign_reference)
+        for w in (self.sample_prev,self.sample_next,self.assign):samples.addWidget(w)
+        rl.addWidget(self.sample);rl.addWidget(self.sample_meta);rl.addLayout(samples)
+        self.controls.extend([self.scheme,self.filter,self.refs,self.sample_prev,self.sample_next,self.assign])
         self.provenance=W.QPlainTextEdit();self.provenance.setReadOnly(True);self.provenance.setMaximumBlockCount(1000)
-        rl.addWidget(self.provenance)
+        self.provenance.setMaximumHeight(100);rl.addWidget(self.provenance)
+        decision=W.QGroupBox('Manual review');dl=W.QVBoxLayout(decision)
+        self.kind=W.QComboBox();self.kind.addItems(['glyph','false_positive','compound','deferred']);self.kind.currentTextChanged.connect(self.kind_changed)
+        self.reviewer=W.QLineEdit(self.config['reviewer']);self.reviewer.setPlaceholderText('Reviewer identity')
+        dl.addWidget(self.kind);dl.addWidget(self.reviewer)
+        self.mapping_widget=W.QWidget();self.mapping_layout=W.QFormLayout(self.mapping_widget)
+        scroll=W.QScrollArea();scroll.setWidgetResizable(True);scroll.setWidget(self.mapping_widget);scroll.setMinimumHeight(80);scroll.setMaximumHeight(160);dl.addWidget(scroll)
+        actions=W.QHBoxLayout();self.save_button=W.QPushButton('Save draft');self.submit_button=W.QPushButton('Submit / next');self.save_button.clicked.connect(lambda:self.save_decision(False));self.submit_button.clicked.connect(lambda:self.save_decision(True));actions.addWidget(self.save_button);actions.addWidget(self.submit_button);dl.addLayout(actions)
+        rl.addWidget(decision);self.controls.extend([self.kind,self.reviewer,self.save_button,self.submit_button,self.mapping_widget])
         split.addWidget(left);split.addWidget(right);split.setStretchFactor(0,3);split.setStretchFactor(1,1)
         layout.addWidget(split,1);self.setCentralWidget(central)
-        self.statusBar().showMessage('Read-only · UNADJUDICATED')
-        self.load_runs()
+        self.statusBar().showMessage('Local review · UNADJUDICATED')
+        def read_catalog():
+            try:return self.api.catalog(self.config['catalog']),None
+            except Exception as exc:return {},str(exc)
+        self.work(read_catalog,self.catalog_loaded)
 
     def work(self,fn,callback):
         if self.task is not None:return False
@@ -175,10 +194,16 @@ class ReviewWindow(W.QMainWindow):
         callback=self.callback;self.callback=None;self.task=None
         for w in self.controls:w.setEnabled(True)
         if error is not None:
-            self.statusBar().showMessage('Unavailable: '+str(error));return
-        self.statusBar().showMessage('Read-only · UNADJUDICATED')
+            self.statusBar().showMessage('Unavailable: '+str(error)+(' · draft retained' if self.draft else ''));self.kind_changed();return
+        self.statusBar().showMessage('Local review · UNADJUDICATED')
         try:callback(result)
         except Exception as exc:self.statusBar().showMessage('Unavailable: '+str(exc))
+        if self.task is None:self.kind_changed()
+
+    def catalog_loaded(self,value):
+        self.catalog,error=value
+        if error:self.sample_meta.setText('Catalog unavailable: '+error)
+        self.load_runs()
 
     def load_runs(self):
         self.work(self.api.runs,self.runs_loaded)
@@ -199,15 +224,15 @@ class ReviewWindow(W.QMainWindow):
         else:self.summary.setText('No runs')
 
     def clear_candidate(self):
-        self.item=None;self.crop=None;self.page=None;self.zone_page=None;self.vectors=None
-        self.canvas.reset_image();self.meta.setText('No candidate');self.provenance.clear()
+        self.item=None;self.crop=None;self.page=None;self.zone_page=None;self.vectors=None;self.mode='context'
+        self.canvas.reset_image();self.meta.setText('No candidate');self.provenance.clear();self.draft=None;self.reset_mappings()
 
-    def load_queue(self,offset):
+    def load_queue(self,offset,last=False):
         run=self.run
-        self.work(lambda:self.api.review(run,offset),lambda q:self.queue_loaded(q,offset))
+        self.work(lambda:self.api.review(run,offset),lambda q:self.queue_loaded(q,offset,last))
 
-    def queue_loaded(self,q,offset):
-        self.queue=q;self.offset=offset;self.index=0
+    def queue_loaded(self,q,offset,last=False):
+        self.queue=q;self.offset=offset;self.index=max(0,len(q['items'])-1) if last else 0
         snap=q['snapshot']
         self.summary.setText('No queue' if snap is None else
                              f"Pending {snap['pending']} · Resolved {snap['resolved']} · Deferred {snap['deferred']}")
@@ -217,7 +242,68 @@ class ReviewWindow(W.QMainWindow):
     def update_refs(self,*_):
         labels=(self.queue or {}).get('inventory',{}).get(self.scheme.currentText(),[])
         query=self.filter.text().casefold()
-        self.refmodel.setStringList([x for x in labels if query in x.casefold()])
+        self.clear_sample();self.refmodel.setStringList([x for x in labels if query in x.casefold()])
+
+    def clear_sample(self):
+        self.samples=[];self.sample_index=0;self.sample.clear();self.sample.setText('No visual sample');self.sample_meta.clear()
+
+    def reference_selected(self,*_):
+        if self.task is not None:return
+        self.clear_sample();scheme=self.scheme.currentText();label=self.refs.currentIndex().data()
+        entry=self.catalog.get(scheme,{})
+        self.samples=entry.get('entries',{}).get(label,[])
+        if self.samples:self.load_sample()
+
+    def load_sample(self):
+        if self.task is not None or not self.samples:return
+        ref,source=self.samples[self.sample_index];entry=self.catalog[self.scheme.currentText()]
+        provenance=f"{source} · {entry['version']} · {entry['coverage']} · "+('PREVIEW' if entry['preview'] else 'CATALOG')
+        self.work(lambda:self.api.reference_image(ref),lambda im:self.sample_loaded(im,provenance))
+
+    def sample_loaded(self,im,provenance):
+        im=im.convert('RGB');q=G.QImage(im.tobytes(),im.width,im.height,im.width*3,G.QImage.Format.Format_RGB888).copy()
+        self.sample.setPixmap(G.QPixmap.fromImage(q));self.sample_meta.setText(provenance+f' · {self.sample_index+1}/{len(self.samples)}')
+
+    def step_sample(self,delta):
+        if self.task is None and self.samples:self.sample_index=(self.sample_index+delta)%len(self.samples);self.load_sample()
+
+    def reset_mappings(self):
+        while self.mapping_layout.rowCount():self.mapping_layout.removeRow(0)
+        self.maps={};self.kind.setCurrentText('glyph')
+        for scheme,labels in (self.queue or {}).get('inventory',{}).items():
+            state=W.QComboBox();state.addItems(['unreviewed','mapped','absent','unknown']);label=W.QComboBox();label.addItem('—',None)
+            for value in labels:label.addItem(value,value)
+            row=W.QWidget();layout=W.QHBoxLayout(row);layout.setContentsMargins(0,0,0,0);layout.addWidget(state);layout.addWidget(label)
+            label.currentIndexChanged.connect(lambda i,s=state:s.setCurrentText('mapped') if i>0 else None)
+            self.maps[scheme]=(state,label);self.mapping_layout.addRow(scheme,row)
+        self.kind_changed()
+
+    def kind_changed(self,*_):
+        enabled=self.task is None and self.item is not None and self.crop is not None
+        self.mapping_widget.setEnabled(enabled and self.kind.currentText()=='glyph');self.assign.setEnabled(enabled and self.kind.currentText()=='glyph')
+        self.save_button.setEnabled(enabled);self.submit_button.setEnabled(enabled and bool(self.config['interpreter']) and self.queue['control'] in ('BLOCKED','PAUSED'))
+
+    def assign_reference(self):
+        if self.task is not None or self.item is None or self.kind.currentText()!='glyph':return
+        scheme=self.scheme.currentText();label=self.refs.currentIndex().data()
+        if scheme in self.maps and label in self.queue['inventory'][scheme]:
+            state,combo=self.maps[scheme];combo.setCurrentIndex(combo.findData(label));state.setCurrentText('mapped')
+
+    def save_decision(self,send):
+        if self.task is not None or self.item is None or self.crop is None:return
+        if send and (not self.config['interpreter'] or self.queue['control'] not in ('BLOCKED','PAUSED')):
+            self.statusBar().showMessage('Explicit compute Python and parked run required');return
+        item=self.item;snap=self.queue['snapshot'];inventory=self.queue['inventory'];kind=self.kind.currentText();reviewer=self.reviewer.text();interpreter=self.config['interpreter']
+        mappings={n:dict(state=s.currentText(),label=l.currentData() if s.currentText()=='mapped' else None) for n,(s,l) in self.maps.items()} if kind=='glyph' else {}
+        def stage():return self.api.stage_decision(item,snap,inventory,reviewer,kind,mappings)
+        self.work(stage,lambda path:self.draft_saved(path,send,interpreter))
+
+    def draft_saved(self,path,send,interpreter):
+        self.draft=path;self.statusBar().showMessage('Local draft saved · '+path)
+        if send:self.work(lambda:self.api.submit_draft(interpreter,path),self.submitted)
+
+    def submitted(self,result):
+        self.clear_candidate();self.load_queue(0)
 
     def load_candidate(self):
         self.clear_candidate()
@@ -227,14 +313,14 @@ class ReviewWindow(W.QMainWindow):
         self.work(lambda:self.api.crop(item),self.crop_loaded)
 
     def crop_loaded(self,result):
-        self.crop=result;self.context(False)
+        self.crop=result;self.context(False);self.kind_changed()
 
     def move(self,delta):
         if self.task is not None or not self.queue:return
         i=self.index+delta
         if 0<=i<len(self.queue['items']):self.index=i;self.load_candidate()
         elif delta>0 and self.queue['next_offset'] is not None:self.load_queue(self.queue['next_offset'])
-        elif delta<0 and self.offset:self.load_queue(max(0,self.offset-24))
+        elif delta<0 and self.offset:self.load_queue(max(0,self.offset-24),last=True)
 
     def context(self,only):
         if self.crop is None:return
