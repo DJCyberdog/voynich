@@ -17,7 +17,7 @@
     "REGIONS.md": "70e2cdf1ff29e8729990aaa9f0469d46312b0815",
     "REVIEW_CLIENT.md": "6ecd3987bef563240edd07f452e8ecfad0292314",
     "Repair.bat": "a29051366513b110cd650598d0893e7750041eda",
-    "Roadmap.md": "f236a2c83639539cd1606beea523bd1dc77f4b92",
+    "Roadmap.md": "3613fac47a08f017b9cc1fb489d7b3ad3e798af5",
     "Setup-Auto.ps1": "bfc4b3a6197d3167e88d3995f6e48c5dcae1651c",
     "Setup.bat": "ef4cde60b742b08288c3a091c6a4f8b77783f298",
     "Start.bat": "cf875983f7f2c777197c7a7c4952eafee2ec695f",
@@ -233,6 +233,7 @@
     "vrs_vectors.py": "ecf9ddca772a1742b1522126d95fb7e8a87408a5",
     "vrs_worker_log.py": "fd16b56bcb3087896a379c31a57096752bd03bd8",
     "vrs_workstation.py": "555ea9079b0b532b9f9ec9bfadf72885856ffc8b",
-    "worker.py": "0dee413c5031c7397bab7b2ac38cdba46d7a84f1"
+    "worker.py": "0dee413c5031c7397bab7b2ac38cdba46d7a84f1",
+    "vrs_qt_desktop.py": "73672ea639861170f84d04a3b12b9b2adad45fbf"
   }
 }

@@ -1,0 +1,302 @@
+"""VRS Qt migration: read-only review vertical slice; explicit developer entry point.
+
+No automatic publication, scientific state changes, worker launch or dependency download.
+The Tk portable launcher remains the qualified fallback until feature parity and acceptance.
+"""
+import argparse
+from pathlib import Path
+from PySide6 import QtCore as C, QtGui as G, QtWidgets as W
+from vrs_desktop_api import Desktop
+
+
+class Signals(C.QObject):
+    completed = C.Signal(object, object)
+
+
+class Task(C.QRunnable):
+    def __init__(self, fn):
+        super().__init__()
+        self.fn = fn
+        self.signals = Signals()
+
+    def run(self):
+        try:
+            result = self.fn()
+        except Exception as exc:
+            self.signals.completed.emit(None, exc)
+        else:
+            self.signals.completed.emit(result, None)
+
+
+class ManuscriptView(W.QGraphicsView):
+    def __init__(self):
+        self.scene_object = W.QGraphicsScene()
+        super().__init__(self.scene_object)
+        self.setDragMode(W.QGraphicsView.DragMode.ScrollHandDrag)
+        self.setTransformationAnchor(W.QGraphicsView.ViewportAnchor.AnchorUnderMouse)
+        self.setResizeAnchor(W.QGraphicsView.ViewportAnchor.AnchorViewCenter)
+        self.setRenderHint(G.QPainter.RenderHint.SmoothPixmapTransform, False)
+        self.target = None
+        self.factor = 1.
+
+    def reset_image(self):
+        self.scene_object.clear()
+        self.scene_object.setSceneRect(0, 0, 1, 1)
+        self.target = None
+
+    def rectangle(self, box, color, dashed=False, tag=''):
+        l,t,r,b = box
+        pen = G.QPen(G.QColor(color)); pen.setWidth(2); pen.setCosmetic(True)
+        if dashed: pen.setStyle(C.Qt.PenStyle.DashLine)
+        item = self.scene_object.addRect(l,t,r-l,b-t,pen)
+        item.setData(0, tag)
+        return item
+
+    def display(self, image, box, details=None, vectors=None, layer='contours', hypothesis=0):
+        self.reset_image()
+        im = image.convert('RGB')
+        q = G.QImage(im.tobytes(), im.width, im.height, im.width*3,
+                     G.QImage.Format.Format_RGB888).copy()
+        self.scene_object.addPixmap(G.QPixmap.fromImage(q))
+        self.scene_object.setSceneRect(0,0,im.width,im.height)
+        if details:
+            self.rectangle(details['region_box'],'#477de8',True,'source-region')
+            for z in details['zones']:
+                self.rectangle(z['box'],'#ff9f20',True,'zone-proposal')
+        if vectors:
+            _,_,paths,_,layers = vectors
+            pen = G.QPen(G.QColor('#ff9f20'));pen.setCosmetic(True)
+            if layer in ('contours','skeleton'):
+                for path in paths if layer=='contours' else layers['skeleton']:
+                    if len(path)<2: continue
+                    p = G.QPainterPath(C.QPointF(*path[0]))
+                    for x,y in path[1:]:p.lineTo(x,y)
+                    self.scene_object.addPath(p,pen).setData(0,'vector-evidence')
+                if layer=='skeleton':
+                    for x,y,degree in layers['nodes']:
+                        self.scene_object.addEllipse(x-1,y-1,2,2,pen).setData(0,'vector-node')
+            else:
+                rows=layers['hypotheses'][layer]
+                if rows:
+                    for b in rows[hypothesis % len(rows)][1]:
+                        self.rectangle(b,'#ff9f20',True,'vector-hypothesis')
+        self.target = self.rectangle(box,'#00bca5',False,'candidate-box') if box is not None else None
+        self.fit()
+
+    def fit(self):
+        if self.target is None and not self.scene_object.items(): return
+        self.factor=1.;self.resetTransform()
+        self.fitInView(self.scene_object.sceneRect(),C.Qt.AspectRatioMode.KeepAspectRatio)
+
+    def zoom(self, multiplier):
+        if not self.scene_object.items():return
+        new=max(.25,min(8.,self.factor*multiplier))
+        self.scale(new/self.factor,new/self.factor);self.factor=new
+
+    def locate(self):
+        if self.target is None:return
+        self.fit();self.zoom(4.);self.centerOn(self.target.rect().center())
+
+    def wheelEvent(self,event):
+        if event.angleDelta().y():
+            self.zoom(1.25 if event.angleDelta().y()>0 else .8)
+            event.accept()
+        else:super().wheelEvent(event)
+
+
+class ReviewWindow(W.QMainWindow):
+    """All queue/page reads go through the same Desktop contract as Tk."""
+    def __init__(self,api):
+        super().__init__()
+        self.api=api;self.config=api.settings()
+        self.pool=C.QThreadPool(self);self.pool.setMaxThreadCount(1)
+        self.task=None;self.callback=None
+        self.run=None;self.queue=None;self.offset=0;self.index=0;self.item=None
+        self.crop=None;self.page=None;self.zone_page=None;self.vectors=None;self.hypothesis=0
+        self.mode='context';self.catalog={}
+        self.setWindowTitle('VRS · Qt migration / read-only')
+        self.setMinimumSize(800,520)
+        self.resize(1280,800)
+        self.runs=W.QComboBox();self.runs.currentIndexChanged.connect(self.select_run)
+        self.refresh=W.QPushButton('Refresh runs');self.refresh.clicked.connect(self.load_runs)
+        self.previous=W.QPushButton('Previous');self.previous.clicked.connect(lambda:self.move(-1))
+        self.next=W.QPushButton('Next');self.next.clicked.connect(lambda:self.move(1))
+        self.summary=W.QLabel('No queue');self.meta=W.QLabel('No candidate')
+        self.meta.setWordWrap(True)
+        self.canvas=ManuscriptView()
+        self.toolbar=W.QToolBar('Context');self.addToolBar(self.toolbar)
+        self.controls=[self.runs,self.refresh,self.previous,self.next]
+        for name,fn in [('Region',lambda:self.context(False)),('Glyph',lambda:self.context(True)),
+                        ('Page',lambda:self.open_page(False)),('Zones',lambda:self.open_page(True)),
+                        ('Vectors',self.open_vectors),('Locus',self.open_locus),
+                        ('Fit',self.canvas.fit),('+',lambda:self.canvas.zoom(1.25)),
+                        ('−',lambda:self.canvas.zoom(.8)),('Locate',self.canvas.locate)]:
+            action=self.toolbar.addAction(name)
+            action.triggered.connect(lambda checked=False,fn=fn:fn())
+            self.controls.append(action)
+        self.mask=W.QComboBox();self.mask.addItems(['majority','union','intersection'])
+        self.layer=W.QComboBox();self.layer.addItems(['contours','skeleton','splits','pairs','compounds'])
+        self.layer.currentTextChanged.connect(self.change_layer)
+        self.toolbar.addWidget(self.mask);self.toolbar.addWidget(self.layer)
+        self.controls.extend([self.mask,self.layer])
+        for name,delta in [('‹',-1),('›',1)]:
+            a=self.toolbar.addAction(name);a.triggered.connect(lambda checked=False,d=delta:self.step_hypothesis(d));self.controls.append(a)
+        central=W.QWidget();layout=W.QVBoxLayout(central)
+        top=W.QHBoxLayout()
+        for widget in [self.runs,self.refresh,self.previous,self.next]:top.addWidget(widget)
+        layout.addLayout(top);layout.addWidget(self.summary)
+        split=W.QSplitter();left=W.QWidget();ll=W.QVBoxLayout(left)
+        ll.addWidget(self.meta);ll.addWidget(self.canvas,1)
+        right=W.QWidget();rl=W.QVBoxLayout(right)
+        rl.addWidget(W.QLabel('Reference inventory (read-only)'))
+        self.scheme=W.QComboBox();self.scheme.currentIndexChanged.connect(self.update_refs)
+        self.filter=W.QLineEdit();self.filter.setPlaceholderText('Filter labels');self.filter.textChanged.connect(self.update_refs)
+        self.refs=W.QListView();self.refmodel=C.QStringListModel([],self.refs);self.refs.setModel(self.refmodel)
+        self.refs.setUniformItemSizes(True)
+        rl.addWidget(self.scheme);rl.addWidget(self.filter);rl.addWidget(self.refs,1)
+        self.provenance=W.QPlainTextEdit();self.provenance.setReadOnly(True);self.provenance.setMaximumBlockCount(1000)
+        rl.addWidget(self.provenance)
+        split.addWidget(left);split.addWidget(right);split.setStretchFactor(0,3);split.setStretchFactor(1,1)
+        layout.addWidget(split,1);self.setCentralWidget(central)
+        self.statusBar().showMessage('Read-only · UNADJUDICATED')
+        self.load_runs()
+
+    def work(self,fn,callback):
+        if self.task is not None:return False
+        self.callback=callback;self.task=Task(fn)
+        self.task.signals.completed.connect(self.finished,C.Qt.ConnectionType.QueuedConnection)
+        for w in self.controls:w.setEnabled(False)
+        self.statusBar().showMessage('Loading …')
+        self.pool.start(self.task)
+        return True
+
+    @C.Slot(object,object)
+    def finished(self,result,error):
+        callback=self.callback;self.callback=None;self.task=None
+        for w in self.controls:w.setEnabled(True)
+        if error is not None:
+            self.statusBar().showMessage('Unavailable: '+str(error));return
+        self.statusBar().showMessage('Read-only · UNADJUDICATED')
+        try:callback(result)
+        except Exception as exc:self.statusBar().showMessage('Unavailable: '+str(exc))
+
+    def load_runs(self):
+        self.work(self.api.runs,self.runs_loaded)
+
+    def runs_loaded(self,rows):
+        selected=self.run
+        self.runs.blockSignals(True);self.runs.clear()
+        for row in rows:self.runs.addItem(row['id'][:16]+' · '+row['control'],row['id'])
+        i=self.runs.findData(selected)
+        if i>=0:self.runs.setCurrentIndex(i)
+        self.runs.blockSignals(False)
+        self.select_run()
+
+    def select_run(self,*_):
+        if self.task is not None:return
+        self.run=self.runs.currentData();self.queue=None;self.clear_candidate()
+        if self.run:self.load_queue(0)
+        else:self.summary.setText('No runs')
+
+    def clear_candidate(self):
+        self.item=None;self.crop=None;self.page=None;self.zone_page=None;self.vectors=None
+        self.canvas.reset_image();self.meta.setText('No candidate');self.provenance.clear()
+
+    def load_queue(self,offset):
+        run=self.run
+        self.work(lambda:self.api.review(run,offset),lambda q:self.queue_loaded(q,offset))
+
+    def queue_loaded(self,q,offset):
+        self.queue=q;self.offset=offset;self.index=0
+        snap=q['snapshot']
+        self.summary.setText('No queue' if snap is None else
+                             f"Pending {snap['pending']} · Resolved {snap['resolved']} · Deferred {snap['deferred']}")
+        self.scheme.blockSignals(True);self.scheme.clear();self.scheme.addItems(list(q['inventory']));self.scheme.blockSignals(False)
+        self.update_refs();self.load_candidate()
+
+    def update_refs(self,*_):
+        labels=(self.queue or {}).get('inventory',{}).get(self.scheme.currentText(),[])
+        query=self.filter.text().casefold()
+        self.refmodel.setStringList([x for x in labels if query in x.casefold()])
+
+    def load_candidate(self):
+        self.clear_candidate()
+        if not self.queue or not self.queue['items']:return
+        self.item=self.queue['items'][self.index];item=self.item
+        self.meta.setText(f"Page {item['page']} · Candidate {self.offset+self.index+1} · Revision {item['revision']}\n{item['reason']}")
+        self.work(lambda:self.api.crop(item),self.crop_loaded)
+
+    def crop_loaded(self,result):
+        self.crop=result;self.context(False)
+
+    def move(self,delta):
+        if self.task is not None or not self.queue:return
+        i=self.index+delta
+        if 0<=i<len(self.queue['items']):self.index=i;self.load_candidate()
+        elif delta>0 and self.queue['next_offset'] is not None:self.load_queue(self.queue['next_offset'])
+        elif delta<0 and self.offset:self.load_queue(max(0,self.offset-24))
+
+    def context(self,only):
+        if self.crop is None:return
+        im,b=self.crop
+        self.mode='glyph' if only else 'context'
+        self.canvas.display(im.crop(b) if only else im,None if only else b)
+        self.provenance.setPlainText('Original region / candidate geometry; no inferred reading.')
+
+    def open_page(self,zones):
+        if self.item is None or self.crop is None:return
+        cached=self.zone_page if zones else self.page
+        if cached is not None:self.page_loaded(cached,zones);return
+        item=self.item
+        self.work(lambda:self.api.page_zone_context(item) if zones else self.api.page_context(item,details=True),
+                  lambda result:self.page_loaded(result,zones))
+
+    def page_loaded(self,result,zones):
+        im,b,details=result
+        if zones:self.zone_page=result
+        else:self.page=result
+        self.mode='zones' if zones else 'page';self.canvas.display(im,b,details)
+        self.provenance.setPlainText('Verified page/crop geometry\nLine / word alignment: UNKNOWN\nZone status: '+details['zone_status'])
+
+    def open_vectors(self):
+        if self.item is None or self.crop is None:return
+        item=self.item;mask=self.mask.currentText()
+        self.work(lambda:self.api.vector_context(item,mask),lambda v:self.vectors_loaded(v,mask))
+
+    def vectors_loaded(self,v,mask):
+        self.vectors=v;self.vector_mask=mask;self.hypothesis=0;self.mode='vectors';self.draw_vectors()
+
+    def draw_vectors(self):
+        if self.mode!='vectors' or self.vectors is None:return
+        self.canvas.display(*self.vectors[:2],vectors=self.vectors,layer=self.layer.currentText(),hypothesis=self.hypothesis)
+        self.provenance.setPlainText('Native '+self.vector_mask+' · UNADJUDICATED\n'+str(self.vectors[4].get('clipping',{})))
+
+    def change_layer(self,*_):
+        self.hypothesis=0;self.draw_vectors()
+
+    def step_hypothesis(self,delta):
+        if self.mode!='vectors' or self.vectors is None:return
+        rows=self.vectors[4]['hypotheses'].get(self.layer.currentText(),[])
+        if rows:self.hypothesis=(self.hypothesis+delta)%len(rows);self.draw_vectors()
+
+    def open_locus(self):
+        if self.item is None:return
+        item=self.item
+        self.work(lambda:self.api.locus_context(item),lambda rows:self.provenance.setPlainText(
+            'Declared locus only; no verified line / word geometry.\n'+
+            '\n'.join(' · '.join(str(row.get(k,'—')) for k in ('status','scheme','locus','subtype','mapper')) for row in rows)))
+
+    def closeEvent(self,event):
+        if self.task is not None:
+            self.statusBar().showMessage('Wait for the active local read before closing');event.ignore();return
+        super().closeEvent(event)
+
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument('root',type=Path);args=p.parse_args()
+    app=W.QApplication([]);window=ReviewWindow(Desktop(args.root));window.show()
+    return app.exec()
+
+
+if __name__=='__main__':raise SystemExit(main())
