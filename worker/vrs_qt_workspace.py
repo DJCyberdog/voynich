@@ -1,0 +1,241 @@
+"""Qt research workspace, built on the existing VRS review and Operations APIs.
+
+Explicit development entry point; no publication, worker start or dependency installation.
+"""
+import argparse
+import json
+import time
+from pathlib import Path
+from PySide6 import QtCore as C, QtGui as G, QtWidgets as W
+from vrs_qt_desktop import ReviewWindow,Task
+from vrs_operations import Operations
+from vrs_ui_format import human,gpu_telemetry,log_line,status_fields
+from vrs_portable_logs import records,LEVELS,MODULES
+
+NAV=('Overview','Review','Sources','Evidence','Jobs','Logs','Settings')
+DE={'Overview':'Übersicht','Review':'Review','Sources':'Quellen','Evidence':'Evidenz','Jobs':'Jobs','Logs':'Protokolle','Settings':'Einstellungen',
+    'Research runs':'Forschungsdurchläufe','Local only · no automatic publication':'Nur lokal · keine automatische Veröffentlichung',
+    'Refresh':'Aktualisieren','Open review':'Review öffnen','Details':'Details','Verified imported sources':'Verifizierte importierte Quellen',
+    'Evidence and provenance':'Evidenz und Provenienz','Read-only local operations':'Lokale Betriebsübersicht (lesend)',
+    'Technical logs, not scientific evidence':'Technische Protokolle, keine wissenschaftliche Evidenz',
+    'Appearance and identity':'Darstellung und Identität','Theme':'Design','Language':'Sprache','Reviewer':'Prüfer:in','Apply':'Übernehmen',
+    'Worker':'Worker','Phase':'Phase','Review runs':'Review-Runs','Local outbox':'Lokaler Postausgang','Local outbox only; no remote connectivity test':'Nur lokaler Postausgang; keine Prüfung der Remote-Verbindung',
+    'No verified data yet':'Noch keine verifizierten Daten','Run':'Run','Status':'Status','Stage':'Phase','Backend':'Backend','Stages':'Phasen',
+    'Role':'Rolle','Source':'Quelle','Filter':'Filter','All modules':'Alle Module','Open evidence':'Evidenz öffnen',
+    'Compact scientific workspace':'Kompakter Forschungsarbeitsplatz','Settings saved':'Einstellungen gespeichert',
+    'Select a run first':'Zuerst einen Run auswählen','Loading…':'Laden…','Local status unavailable':'Lokaler Status nicht verfügbar',
+    'Dark':'Dunkel','Light':'Hell','Import local source':'Lokale Quelle importieren','Source role':'Quellenrolle',
+    'Pending / sending / sent':'Offen / Versand / gesendet','Scientific status: UNADJUDICATED':'Wissenschaftlicher Status: UNADJUDICATED'}
+
+
+def read_status(api):
+    rows=api.jobs();data=api.resources();data['gpu_telemetry']=gpu_telemetry()
+    return rows,data,api.outbox_counts()
+
+
+class Workspace(ReviewWindow):
+    def __init__(self,api):
+        super().__init__(api)
+        self.setWindowTitle('Voynich Research Studio · Qt')
+        self.labels=[];self.buttons=[];self.tables=[];self.pages={};self.active='Review'
+        self.status_task=None;self.status_started=0.;self.status_value=None
+        self.status_pool=C.QThreadPool(self);self.status_pool.setMaxThreadCount(1)
+        review=self.takeCentralWidget()
+        root=W.QWidget();outer=W.QVBoxLayout(root);outer.setContentsMargins(12,8,12,8);outer.setSpacing(6)
+        header=W.QHBoxLayout();brand=W.QLabel('VRS');font=brand.font();font.setPointSize(20);font.setBold(True);brand.setFont(font)
+        header.addWidget(brand);header.addWidget(self.label('Compact scientific workspace'));header.addStretch(1);header.addWidget(self.label('Local only · no automatic publication'));outer.addLayout(header)
+        nav=W.QHBoxLayout();self.nav_group=W.QButtonGroup(self);self.nav_group.setExclusive(True);self.nav_buttons={}
+        for i,name in enumerate(NAV,1):
+            b=self.button(name,lambda n=name:self.navigate(n));b.setCheckable(True);b.setShortcut(G.QKeySequence(f'Ctrl+{i}'));self.nav_group.addButton(b);nav.addWidget(b);self.nav_buttons[name]=b
+        outer.addLayout(nav)
+        self.stack=W.QStackedWidget();outer.addWidget(self.stack,1)
+        self.pages['Review']=review;self.stack.addWidget(review)
+        self.overview_table=self.run_page('Overview','Research runs',False)
+        self.jobs_table=self.run_page('Jobs','Read-only local operations',True)
+        self.source_page();self.evidence_page();self.logs_page();self.settings_page()
+        self.setCentralWidget(root)
+        self.metrics=W.QWidget();metric_layout=W.QHBoxLayout(self.metrics);metric_layout.setContentsMargins(0,0,0,0);metric_layout.setSpacing(4)
+        self.metric_buttons={}
+        for key,name,target in [('worker','Worker','Jobs'),('phase','Phase','Jobs'),('cpu','CPU','Jobs'),('ram','RAM','Jobs'),('gpu','GPU/VRAM','Jobs'),('review','Review runs','Review'),('outbox','Local outbox',None)]:
+            b=W.QPushButton();b.setFlat(True);b.setSizePolicy(W.QSizePolicy.Policy.Expanding,W.QSizePolicy.Policy.Preferred)
+            b.clicked.connect((lambda checked=False,n=target:self.navigate(n)) if target else self.outbox_dialog)
+            metric_layout.addWidget(b);self.metric_buttons[key]=(name,b)
+        outer.addWidget(self.metrics)
+        self.render_metrics(None);self.apply_theme(self.config['theme']);self.retranslate()
+        self.navigate('Review',refresh=False)
+        self.status_timer=C.QTimer(self);self.status_timer.setInterval(1000);self.status_timer.timeout.connect(self.poll_metrics);self.status_timer.start()
+        C.QTimer.singleShot(0,self.poll_metrics)
+
+    def tr_label(self,key):return DE.get(key,key) if self.config['language']=='de' else key
+    def label(self,key):
+        w=W.QLabel(self.tr_label(key));self.labels.append((w,key));return w
+    def button(self,key,fn):
+        w=W.QPushButton(self.tr_label(key));w.clicked.connect(lambda checked=False:fn());self.buttons.append((w,key));return w
+    def make_page(self,name,title):
+        w=W.QWidget();layout=W.QVBoxLayout(w);h=self.label(title);font=h.font();font.setPointSize(15);font.setBold(True);h.setFont(font);layout.addWidget(h)
+        self.pages[name]=w;self.stack.addWidget(w);return layout
+    def table(self,layout,headers):
+        table=W.QTableWidget(0,len(headers));table.setEditTriggers(W.QAbstractItemView.EditTrigger.NoEditTriggers)
+        table.setSelectionBehavior(W.QAbstractItemView.SelectionBehavior.SelectRows);table.setSelectionMode(W.QAbstractItemView.SelectionMode.SingleSelection)
+        table.verticalHeader().hide();table.horizontalHeader().setSectionResizeMode(W.QHeaderView.ResizeMode.Stretch)
+        self.tables.append((table,headers));table.setHorizontalHeaderLabels([self.tr_label(x) for x in headers]);layout.addWidget(table,1);return table
+    def run_page(self,name,title,with_jobs):
+        layout=self.make_page(name,title)
+        bar=W.QHBoxLayout();bar.addWidget(self.button('Refresh',lambda:self.refresh_page(name)));bar.addWidget(self.button('Open review',lambda:self.open_selected(name)));bar.addWidget(self.button('Open evidence',lambda:self.open_evidence(name)));bar.addStretch(1);layout.addLayout(bar)
+        table=self.table(layout,('Run','Status','Stage','Backend','Stages') if with_jobs else ('Run','Status','Stage'))
+        table.cellDoubleClicked.connect(lambda *_:self.open_selected(name))
+        if with_jobs:
+            self.job_detail=W.QPlainTextEdit();self.job_detail.setReadOnly(True);self.job_detail.setMaximumHeight(180);layout.addWidget(self.job_detail)
+            layout.addWidget(self.button('Details',self.load_job_detail))
+        return table
+    def source_page(self):
+        layout=self.make_page('Sources','Verified imported sources')
+        bar=W.QHBoxLayout();self.source_role=W.QComboBox();self.source_role.addItems(['manuscript','reference_pdf','transcription','json'])
+        bar.addWidget(self.label('Source role'));bar.addWidget(self.source_role);bar.addWidget(self.button('Import local source',self.import_source));bar.addWidget(self.button('Refresh',lambda:self.refresh_page('Sources')));bar.addStretch(1);layout.addLayout(bar)
+        self.source_table=self.table(layout,('Role','Source','SHA-256'));self.source_table.setWordWrap(False)
+        self.source_detail=W.QPlainTextEdit();self.source_detail.setReadOnly(True);self.source_detail.setMaximumHeight(180);layout.addWidget(self.source_detail)
+        self.source_table.itemSelectionChanged.connect(self.source_selected)
+    def evidence_page(self):
+        layout=self.make_page('Evidence','Evidence and provenance')
+        bar=W.QHBoxLayout();self.evidence_run=W.QComboBox();bar.addWidget(self.evidence_run,1);bar.addWidget(self.button('Refresh',lambda:self.refresh_page('Evidence')));bar.addWidget(self.button('Details',self.load_evidence));layout.addLayout(bar)
+        layout.addWidget(self.label('Scientific status: UNADJUDICATED'))
+        self.evidence_text=W.QPlainTextEdit();self.evidence_text.setReadOnly(True);layout.addWidget(self.evidence_text,1)
+    def logs_page(self):
+        layout=self.make_page('Logs','Technical logs, not scientific evidence');bar=W.QHBoxLayout()
+        self.log_level=W.QComboBox();self.log_level.addItems(LEVELS);self.log_module=W.QComboBox();self.log_module.addItem('all',None)
+        for name in MODULES:self.log_module.addItem(name,name)
+        self.log_query=W.QLineEdit();self.log_query.setPlaceholderText('Filter')
+        for w in (self.log_level,self.log_module,self.log_query):bar.addWidget(w)
+        bar.addWidget(self.button('Refresh',lambda:self.refresh_page('Logs')));layout.addLayout(bar)
+        self.log_text=W.QPlainTextEdit();self.log_text.setReadOnly(True);layout.addWidget(self.log_text,1)
+    def settings_page(self):
+        layout=self.make_page('Settings','Appearance and identity');form=W.QFormLayout()
+        self.theme_choice=W.QComboBox();self.theme_choice.addItem(self.tr_label('Dark'),'dark');self.theme_choice.addItem(self.tr_label('Light'),'light');self.theme_choice.setCurrentIndex(self.theme_choice.findData(self.config['theme']))
+        self.language_choice=W.QComboBox();self.language_choice.addItem('Deutsch','de');self.language_choice.addItem('English','en');self.language_choice.setCurrentIndex(self.language_choice.findData(self.config['language']))
+        self.identity=W.QLineEdit(self.config['reviewer']);self.identity.setMaxLength(128)
+        for key,widget in [('Theme',self.theme_choice),('Language',self.language_choice),('Reviewer',self.identity)]:form.addRow(self.label(key),widget)
+        layout.addLayout(form);layout.addWidget(self.button('Apply',self.save_preferences));layout.addStretch(1)
+    def retranslate(self):
+        for w,key in self.labels:w.setText(self.tr_label(key))
+        for w,key in self.buttons:w.setText(self.tr_label(key))
+        for table,headers in self.tables:table.setHorizontalHeaderLabels([self.tr_label(x) for x in headers])
+        self.theme_choice.setItemText(0,self.tr_label('Dark'));self.theme_choice.setItemText(1,self.tr_label('Light'))
+        self.log_query.setPlaceholderText(self.tr_label('Filter'));self.render_metrics(self.status_value)
+    def apply_theme(self,theme):
+        bg,panel,fg,edge,accent=('#101820','#1b2934','#e4edf3','#3d5261','#57d7c3') if theme=='dark' else ('#f4f6f8','#ffffff','#172b38','#c9d4dc','#147d75')
+        app=W.QApplication.instance();palette=G.QPalette()
+        for role,color in [('Window',bg),('Base',panel),('AlternateBase',bg),('WindowText',fg),('Text',fg),('Button',panel),('ButtonText',fg),('Highlight',accent),('HighlightedText','#101820' if theme=='dark' else '#ffffff'),('ToolTipBase',panel),('ToolTipText',fg)]:palette.setColor(getattr(G.QPalette.ColorRole,role),G.QColor(color))
+        palette.setColor(G.QPalette.ColorGroup.Disabled,G.QPalette.ColorRole.Text,G.QColor('#85919a'))
+        app.setPalette(palette)
+        self.setStyleSheet(f'QPushButton {{ padding:5px 8px; border:1px solid {edge}; border-radius:4px; }} QPushButton:checked {{ border:2px solid {accent}; }} QPushButton:focus,QComboBox:focus,QLineEdit:focus {{ border:2px solid {accent}; }} QPushButton:disabled {{ color:#85919a; }} QGroupBox {{ margin-top:8px; }}')
+    def navigate(self,name,refresh=True):
+        if self.task is not None and refresh:
+            self.nav_buttons[self.active].setChecked(True);self.statusBar().showMessage(self.tr_label('Loading…'));return
+        self.active=name;self.stack.setCurrentWidget(self.pages[name]);self.nav_buttons[name].setChecked(True)
+        self.toolbar.setVisible(name=='Review');self.vector_toolbar.setVisible(name=='Review')
+        if refresh and name!='Review':self.refresh_page(name)
+    def refresh_page(self,name):
+        if self.task is not None:return
+        if name=='Overview':self.work(self.api.runs,lambda rows:self.fill_runs(self.overview_table,rows,False))
+        elif name=='Jobs':self.work(self.api.jobs,lambda rows:self.fill_runs(self.jobs_table,rows,True))
+        elif name=='Sources':self.work(self.api.sources,self.fill_sources)
+        elif name=='Evidence':self.work(self.api.runs,self.evidence_runs)
+        elif name=='Logs':
+            level,module,query=self.log_level.currentText(),self.log_module.currentData(),self.log_query.text()
+            self.work(lambda:records(self.api.root,level,module,query),lambda rows:self.log_text.setPlainText('\n'.join(log_line(r) for r in rows)))
+    def fill_table(self,table,rows):
+        table.setRowCount(len(rows))
+        for i,row in enumerate(rows):
+            for j,value in enumerate(row):
+                item=W.QTableWidgetItem(str(value));item.setToolTip(str(value));table.setItem(i,j,item)
+    def fill_runs(self,table,rows,jobs):
+        selected=self.selected_id(table);self.fill_table(table,[(r['id'],r['control'],r['stage'] or 'DONE',r['backend'],f"{r['completed']}/{r['total']}") if jobs else (r['id'],r['control'],r['stage'] or 'DONE') for r in rows])
+        for i,r in enumerate(rows):
+            if r['id']==selected:table.selectRow(i);break
+    def selected_id(self,table):
+        i=table.currentRow();return table.item(i,0).text() if i>=0 and table.item(i,0) else None
+    def selected_run(self,name):return self.selected_id(self.jobs_table if name=='Jobs' else self.overview_table)
+    def open_selected(self,name):
+        if self.task is not None:return
+        run=self.selected_run(name)
+        if not run:self.statusBar().showMessage(self.tr_label('Select a run first'));return
+        self.navigate('Review',False);i=self.runs.findData(run)
+        if i>=0:self.runs.setCurrentIndex(i);self.select_run() if self.run!=run and self.task is None else None
+        else:self.run=run;self.load_runs()
+    def open_evidence(self,name):
+        if self.task is not None:return
+        run=self.selected_run(name)
+        if not run:self.statusBar().showMessage(self.tr_label('Select a run first'));return
+        self.navigate('Evidence',False)
+        self.work(self.api.runs,lambda rows:self.evidence_runs(rows,run))
+    def evidence_runs(self,rows,selected=None):
+        selected=selected or self.evidence_run.currentData() or self.run;self.evidence_run.clear()
+        for r in rows:self.evidence_run.addItem(r['id'][:16]+' · '+r['control'],r['id'])
+        i=self.evidence_run.findData(selected)
+        if i>=0:self.evidence_run.setCurrentIndex(i)
+        self.load_evidence()
+    def load_evidence(self):
+        if self.task is not None:return
+        run=self.evidence_run.currentData();self.evidence_text.clear()
+        if run:self.work(lambda:self.api.evidence(run),lambda value:self.evidence_text.setPlainText(human(value)))
+    def load_job_detail(self):
+        if self.task is not None:return
+        run=self.selected_id(self.jobs_table)
+        if run:self.work(lambda:self.api.detail(run),lambda value:self.job_detail.setPlainText(human(value)))
+    def fill_sources(self,rows):
+        self.source_rows=rows;self.source_detail.clear();self.fill_table(self.source_table,[(r['role'],r['path'],r['sha256']) for r in rows])
+    def source_selected(self):
+        i=self.source_table.currentRow();rows=getattr(self,'source_rows',[])
+        self.source_detail.setPlainText(human(rows[i]) if 0<=i<len(rows) else '')
+    def import_source(self):
+        if self.task is not None:return
+        path,_=W.QFileDialog.getOpenFileName(self,self.tr_label('Import local source'),str(self.api.root))
+        if path:
+            role=self.source_role.currentText();self.work(lambda:self.api.import_source(path,role),lambda _:self.refresh_page('Sources'))
+    def save_preferences(self):
+        if self.task is not None:return
+        value=dict(self.config,theme=self.theme_choice.currentData(),language=self.language_choice.currentData(),reviewer=self.identity.text())
+        self.work(lambda:self.api.save_settings(value),self.preferences_saved)
+    def preferences_saved(self,value):
+        changed=value['reviewer']!=self.config['reviewer'];self.config=value
+        if changed:self.reviewer.setText(value['reviewer'])
+        self.apply_theme(value['theme']);self.retranslate();self.statusBar().showMessage(self.tr_label('Settings saved'))
+    def render_metrics(self,fields):
+        self.status_value=fields
+        for key,(name,b) in self.metric_buttons.items():
+            value=fields[key] if fields else '—';text=self.tr_label(name)+': '+value
+            b.setText(text);b.setToolTip(text)
+        self.metric_buttons['phase'][1].setVisible(self.width()>=1280)
+    def poll_metrics(self):
+        now=time.monotonic()
+        if self.status_task is not None:
+            if now-self.status_started>12:self.render_metrics(None)
+            return
+        if now-self.status_started<5 or not self.isVisible():return
+        self.status_started=now;self.status_task=Task(lambda:read_status(self.api))
+        self.status_task.signals.completed.connect(self.metrics_loaded,C.Qt.ConnectionType.QueuedConnection);self.status_pool.start(self.status_task)
+    @C.Slot(object,object)
+    def metrics_loaded(self,result,error):
+        self.status_task=None
+        if error is not None:self.render_metrics(None);return
+        try:self.render_metrics(status_fields(*result))
+        except Exception:self.render_metrics(None)
+    def outbox_dialog(self):
+        value=self.status_value['outbox'] if self.status_value else '—'
+        W.QMessageBox.information(self,self.tr_label('Local outbox'),self.tr_label('Local outbox only; no remote connectivity test')+'\n'+self.tr_label('Pending / sending / sent')+': '+value)
+    def resizeEvent(self,event):
+        super().resizeEvent(event)
+        if hasattr(self,'metric_buttons'):self.metric_buttons['phase'][1].setVisible(self.width()>=1280)
+    def closeEvent(self,event):
+        if self.status_task is not None:
+            self.status_timer.stop();event.ignore();C.QTimer.singleShot(200,self.close);return
+        super().closeEvent(event)
+        if event.isAccepted():self.status_timer.stop()
+
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('root',type=Path);args=parser.parse_args()
+    app=W.QApplication([]);app.setStyle('Fusion');window=Workspace(Operations(args.root));window.show();return app.exec()
+
+
+if __name__=='__main__':raise SystemExit(main())

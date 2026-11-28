@@ -5,6 +5,9 @@ on:
     paths:
       - 'worker/experiments/rc2_ui_framework.py'
       - 'worker/vrs_qt_desktop.py'
+      - 'worker/vrs_qt_workspace.py'
+      - 'worker/experiments/test_vrs_qt_workspace.py'
+      - 'worker/vrs_ui_format.py'
       - 'worker/experiments/test_vrs_qt_desktop.py'
       - '.github/workflows/vrs-rc2-qt-experiment.yml'
   workflow_dispatch:
@@ -47,10 +50,14 @@ jobs:
           python -m pip install PyMuPDF==1.26.7 numpy==2.3.5
       - name: Actual Qt review smoke Linux
         if: runner.os == 'Linux'
-        run: xvfb-run -a -s "-screen 0 1600x1000x24" python -B worker/experiments/test_vrs_qt_desktop.py -v
+        run: |
+          xvfb-run -a -s "-screen 0 1600x1000x24" python -B worker/experiments/test_vrs_qt_desktop.py -v
+          xvfb-run -a -s "-screen 0 1600x1000x24" python -B worker/experiments/test_vrs_qt_workspace.py -v
       - name: Actual Qt review smoke Windows
         if: runner.os == 'Windows'
-        run: python -B worker/experiments/test_vrs_qt_desktop.py -v
+        run: |
+          python -B worker/experiments/test_vrs_qt_desktop.py -v
+          python -B worker/experiments/test_vrs_qt_workspace.py -v
       - uses: actions/upload-artifact@v4
         if: always()
         with:
