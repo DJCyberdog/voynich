@@ -1,5 +1,7 @@
 # RC2-02 — conservative segmentation and occurrence deduplication
 
+**Owner decision 2026-11-29 (current, supersedes 2026-11-28 scientific patch gate):** Independent scientific RC2-02h acceptance is DEFERRED_TO_1.0, not PASS; existing NOT_MET findings, evidence and scientific criteria remain unchanged. Private RC2 patch and technically qualified pre-releases require technical provenance, reproducibility, non-destructive processing, abstention and no unvalidated automatic acceptance/rejection, plus applicable security, integrity, regression and migration gates. External pre-releases additionally require separate privacy, rights and owner authorization. No stable 1.0 before independent scientific acceptance. No intermediate patch.
+
 Status: GEOMETRY/LINEAGE/REPLAY TECH_PASS; broader independent glyph and false-positive validation PARTIAL / BLOCKED. No scientific, owner or release acceptance.
 
 The RC1 vertical projection was designed for a single line but is applied to overlapping, multiscale windows. It can combine unrelated rows and create repeated proposals. The RC2 page-stage adapter keeps the exact legacy projection as a hypothesis (method bit 1). Where horizontal row gaps without pixels below the ink threshold (160) of at least three raster pixels separate bands, it additionally emits per-band vertical projections (bit 2). A coincident method-1/2 box is one raw hypothesis with both bits. A band is not a verified text line. Legacy spanning, clipped, compound and partial boxes are never silently deleted by this change.
