@@ -1,5 +1,7 @@
 # RC2-04/12 — acceptance disposition, 2026-11-28
 
+**Owner decision 2026-11-29 (current, supersedes 2026-11-28 scientific patch gate):** Independent scientific RC2-02h acceptance is DEFERRED_TO_1.0, not PASS; existing NOT_MET findings, evidence and scientific criteria remain unchanged. Private RC2 patch and technically qualified pre-releases require technical provenance, reproducibility, non-destructive processing, abstention and no unvalidated automatic acceptance/rejection, plus applicable security, integrity, regression and migration gates. External pre-releases additionally require separate privacy, rights and owner authorization. No stable 1.0 before independent scientific acceptance. No intermediate patch.
+
 **Disposition: BLOCKED for unconditional technical acceptance on native owner hardware; licensing responsibility transferred to owner.**
 No generic PARTIAL/IN_PROGRESS status for this work package. This is not a PASS claim.
 Engineering scope frozen. The newly committed closure changes need exact CI; a regression is a bug, not an excuse to extend scope. Technical and scientific requirements remain binding; the owner has transferred license clearance outside the internal engineering workflow.
@@ -45,7 +47,7 @@ Primary references (checked 2026-11-28):
 - https://www.qt.io/development/open-source-lgpl-obligations
 - https://www.mail-archive.com/pyside%40qt-project.org/msg03212.html
 
-Keep Qt dynamically imported, separate wheels, no Qt binaries embedded in source-only patch. No bundled binary redistribution approval. Existing explicit approved portable lock and rollback remain intact. Do not produce or distribute any RC2 patch before RC2-02h PASS. The disposition records blockers, not a new architecture, scope change, waiver, legal opinion, or claim of complete RC2 acceptance.
+Keep Qt dynamically imported, separate wheels, no Qt binaries embedded in source-only patch. No bundled binary redistribution approval. Existing explicit approved portable lock and rollback remain intact. Do not produce or distribute any RC2 patch before applicable technical pre-delivery gates pass; independent scientific acceptance is required for 1.0. The disposition records blockers, not a new architecture, scope change, waiver, legal opinion, or claim of complete RC2 acceptance.
 
 ## Binding owner decision
 
