@@ -20,11 +20,13 @@ def layout(inventory,old_sources,new_sources,profile):
     old=set(old_sources);new=set(new_sources)
     need(old<=set(files),'snapshot missing managed source')
     generated={'config/portable.json','config/bootstrap-origin.json',f'config/install-{profile}.json'}
-    def tree(n):return any(n==p or n.startswith(p+'/') for p in GENERATED_TREES)
-    need(not any(tree(n) or n in generated for n in old|new),'managed source in generated state')
-    need(not any(n.startswith('config/install-') and n.endswith('.json') and n not in generated for n in files),'multiple install plans require explicit migration')
-    need(not any(n in files for n in ('workspace/source-update/journal.json','workspace/source-update/rc2-receipt.json')),'pending or prior RC2 source transaction')
-    excluded={n for n in files if n in old or n in generated or tree(n)}
+    def tree(n):
+        n=n.casefold()
+        return any(n==p.casefold() or n.startswith(p.casefold()+'/') for p in GENERATED_TREES)
+    need(not any(tree(n) or n.casefold() in generated for n in old|new),'managed source in generated state')
+    need(not any(n.casefold().startswith('config/install-') and n.casefold().endswith('.json') and n.casefold() not in generated for n in files),'multiple install plans require explicit migration')
+    need(not any(n.casefold() in ('workspace/source-update/journal.json','workspace/source-update/rc2-receipt.json') for n in files),'pending or prior RC2 source transaction')
+    excluded={n for n in files if n in old or n.casefold() in generated or tree(n)}
     kept={n:v for n,v in files.items() if n not in excluded}
     kept_dirs=[n for n in dirs if not tree(n)]
     state={n.casefold() for n in kept}|{n.casefold() for n in kept_dirs}
