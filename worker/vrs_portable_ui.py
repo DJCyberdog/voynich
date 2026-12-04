@@ -1,12 +1,29 @@
 """Portable desktop entry point and bounded local log viewer."""
 import sys
 from pathlib import Path
-from vrs_portable import active, exe, need, environment
+from vrs_portable import active, exe, need, environment, select_ui
 from vrs_portable_logs import event, crash, records, export, LEVELS, MODULES
 from vrs_ui_format import log_line
 
 
-def launch(root,action):
+def qt_environment(root,state):
+    from vrs_portable import plan,local,verify_interpreter
+    import importlib.metadata as md,os
+    locked=plan(root,state['profile'],state['plan'],state['sha256'])
+    for package in ('pyside6-essentials','shiboken6'):
+        need(any(line.startswith(package+'==6.11.3 --hash=sha256:') for line in locked['requirements']),'Qt not in approved portable lock')
+        dist=md.distribution(package);need(dist.version=='6.11.3' and Path(dist.locate_file('')).resolve().is_relative_to(root),'Qt dependency outside portable root')
+    verify_interpreter(root,state['profile'])
+    for key in list(os.environ):
+        if key.startswith(('QT_','QML','PYSIDE','SHIBOKEN')):os.environ.pop(key)
+    plugins=local(root,'.venv/'+state['profile']+'/Lib/site-packages/PySide6/plugins');need((plugins/'platforms/qwindows.dll').is_file(),'Root-local Qt platform plugin missing')
+    os.environ['QT_PLUGIN_PATH']=str(plugins);os.environ['QT_QPA_PLATFORM_PLUGIN_PATH']=str(plugins/'platforms')
+    from PySide6 import QtCore as C
+    C.QCoreApplication.setLibraryPaths([str(plugins)])
+    return plugins
+
+
+def launch(root,action,ui='auto'):
     from vrs_operations import Operations
     s=active(root)
     if action=='stop':
@@ -20,6 +37,16 @@ def launch(root,action):
                 time.sleep(.25)
             raise ValueError('Worker stop not confirmed')
         need(state in ('STOPPED','NOT_MANAGED'),'Worker recovery required before maintenance'); return
+    ui=select_ui(root,s,ui)
+    if ui=='qt':
+        from vrs_operations import Operations
+        plugins=qt_environment(root,s)
+        from PySide6 import QtWidgets as W,QtCore as C
+        from vrs_qt_workspace import Workspace
+        ops=Operations(root);cfg=ops.settings();cfg['interpreter']=str(exe(root,s['profile'])) if s['profile']!='review' else '';ops.save_settings(cfg)
+        app=W.QApplication([]);C.QCoreApplication.setLibraryPaths([str(plugins)]);app.setStyle('Fusion');window=Workspace(ops);window.interpreter.setReadOnly(True);window.show()
+        event(root,'application','INFO','GUI_OPEN');app.exec();event(root,'application','INFO','GUI_CLOSE');return
+    need(ui=='tk','Unknown presentation')
     import tkinter as tk
     from tkinter import ttk
     from vrs_monitor import Monitor, DE
@@ -60,5 +87,5 @@ def launch(root,action):
 
 if __name__=='__main__':
     root=Path(sys.argv[1]).resolve(strict=True)
-    try:launch(root,sys.argv[2])
+    try:launch(root,sys.argv[2],sys.argv[3] if len(sys.argv)>3 else 'auto')
     except Exception as e:crash(root,'application',e); sys.exit(1)

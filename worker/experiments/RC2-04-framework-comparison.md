@@ -1,0 +1,7 @@
+# RC2-04 framework experiment — initial hosted run
+
+Exact workflow commit 654418281c04b3cb58576d926b91828dc29240d0, run 46152672502. Windows both prototypes PASS geometry and capture, Linux Tk PASS but Qt import FAIL: libEGL.so.1 unavailable. Raw reported synthetic metrics preserved in rc2_ui_framework_run_46152672502.json. Production CPU and Windows regression at bdfb22e PASS (46152552035 / 46152552032).
+
+At 1024x650 Windows, p95 ms Tk/Qt: theme 38.892/10.130, zoom pair 21.736/8.157, next reference 2.715/4.357, zones 10.138/2.537, locate 46.234/3.871. Startup 1264.091/630.004 ms (single process sample each); initial RSS 67547136/111812608 bytes, sampled peak 96964608/125927424 bytes. Qt Essentials + shiboken installed files 217811823 bytes; not portable archive size. Synthetic scope only. Important fairness limitation: actual canvas 765x619 vs 913x622; the requested 1440x900 and 1920x1080 Windows Tk windows were clamped to 1028x749, and Qt reached 1920x1080 on its final iteration. Do not compare the mismatched Full HD rows or claim native owner latency, compositor timing, or production performance. The initial compact evidence motivates further evaluation, not an irreversible framework decision.
+
+Next increment: supply hosted Linux EGL/GL dependencies; set both pane allocations explicitly to 75/25; rerun and use measured actual geometry. No runtime dependencies changed. Architecture decision remains pending. License/security and portable runtime integration review still required; scientific gates unchanged.

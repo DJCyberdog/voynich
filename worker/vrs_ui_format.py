@@ -3,6 +3,7 @@ import json
 import math
 import os
 import subprocess
+from vrs_process import background_options
 from pathlib import Path
 
 def human(value):
@@ -41,7 +42,7 @@ def gpu_telemetry():
     exe=next((p for p in paths if p.is_file() and not p.is_symlink()),None)
     if exe is None:return None
     try:
-        out=subprocess.run([str(exe),'--query-gpu=index,utilization.gpu,memory.used,memory.total','--format=csv,noheader,nounits'],capture_output=True,text=True,encoding='utf-8',errors='strict',check=True,timeout=2,creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0) if os.name=='nt' else 0)
+        out=subprocess.run([str(exe),'--query-gpu=index,utilization.gpu,memory.used,memory.total','--format=csv,noheader,nounits'],capture_output=True,text=True,encoding='utf-8',errors='strict',check=True,timeout=2,**background_options())
         return parse_gpu(out.stdout)
     except (OSError,ValueError,subprocess.SubprocessError):return None
 
@@ -64,3 +65,19 @@ def brand_icon(size=64):
 def log_line(row):
     extra=' · '.join(f"{k}: {v}" for k,v in row.items() if k not in ('utc','level','module','event'))
     return f"{row['utc']}  |  {row['level']}  |  {row['module']}  |  {row['event']}"+('  ·  '+extra if extra else '')
+
+
+def status_fields(rows,data,outbox):
+    """Compact truthful metrics; no active backend inferred from configuration."""
+    worker=data['worker']; active=[r for r in rows if r['locked']]
+    stage=active[0] if len(active)==1 else None
+    mode=worker.get('evidence_mode') if worker['state'] in ('RUNNING','STOP_REQUESTED') else None
+    state=worker['state']+(' · '+mode if mode else '')
+    progress=(stage['stage'] or 'DONE')+' '+str(stage['completed'])+'/'+str(stage['total'])+' · '+stage['backend'] if stage else ('MULTIPLE' if active else '—')
+    ram=(data['ram_total']-data['ram_available'])/1024**3
+    gpu=data.get('gpu_telemetry'); device=gpu[0] if gpu and len(gpu)==1 else None
+    return dict(worker=state,phase=progress,cpu=f"{data['cpu_percent']:.0f}%",ram=f"{ram:.1f}/{data['ram_total']/1024**3:.1f} GiB",
+                gpu=f"{device['util']:.0f}% · {device['used_mib']/1024:.1f}/{device['total_mib']/1024:.1f} GiB" if device else '—',
+                review=str(sum(r['control']=='BLOCKED' and r['stage']=='exception_review' and r['reason']=='REVIEW_PENDING' for r in rows)),
+                outbox=f"{outbox['PENDING']}/{outbox['SENDING']}/{outbox['SENT']}")
+

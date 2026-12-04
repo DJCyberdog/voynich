@@ -45,10 +45,10 @@ def fetch_wheels(profile, folder, root):
     env=environment(root); env.pop('PIP_NO_INDEX',None)
     base=[sys.executable,'-m','pip','--isolated','download','--only-binary=:all:','--dest',str(folder)]
     def get(args):subprocess.run(base+args,cwd=root,env=env,check=True,timeout=1800)
-    req=['Pillow==12.3.0','psutil==7.2.2','pystray==0.19.5']
+    req=['Pillow==13.0.0','psutil==7.2.2','pystray==0.19.5','setuptools==84.1.0','PySide6-Essentials==6.11.3','shiboken6==6.11.3']
     if profile!='review':
-        backend='cpu' if profile=='cpu' else 'cu128'
-        get(['--no-deps','--index-url','https://download.pytorch.org/whl/'+backend,'torch==2.10.0+'+backend]); torch=list(folder.glob('torch-*.whl')); need(len(torch)==1,'Torch wheel cardinality')
+        backend='cpu' if profile=='cpu' else 'cu130'
+        get(['--no-deps','--index-url','https://download.pytorch.org/whl/'+backend,'torch==2.13.0+'+backend]); torch=list(folder.glob('torch-*.whl')); need(len(torch)==1,'Torch wheel cardinality')
         req+=['numpy==2.3.5','PyMuPDF==1.26.7',str(torch[0])]
     get(['--index-url','https://pypi.org/simple',*req])
 
@@ -145,10 +145,37 @@ def exercise(w):
         while app.future is not None and time.monotonic()<deadline:w.update();time.sleep(.02)
         assert app.future is None
     settle(); app.show('Logs'); settle(); assert 'COMMAND_OK' in app.log_text.get('1.0','end'); app.show('Jobs'); settle(); app.close()
-with patch.object(Monitor,'__init__',init),patch.object(tk.Tk,'mainloop',exercise):launch(Path.cwd(),'start')
+with patch.object(Monitor,'__init__',init),patch.object(tk.Tk,'mainloop',exercise):launch(Path.cwd(),'start','tk')
 assert not any(x['event']=='CRASH' for x in records(Path.cwd()))
 """)
         step('actual_desktop_log_view',desktop)
+        def qt_desktop():
+            run("""import time
+from pathlib import Path
+from unittest.mock import patch
+from PySide6 import QtWidgets as W,QtCore as C
+from vrs_portable_ui import launch
+from vrs_qt_workspace import Workspace
+root=Path.cwd().resolve()
+def exercise(app):
+    window=next(w for w in app.topLevelWidgets() if isinstance(w,Workspace))
+    end=time.monotonic()+30
+    while time.monotonic()<end:
+        app.processEvents()
+        if window.task is None and window.status_value is not None:break
+        time.sleep(.02)
+    assert window.task is None and window.status_value is not None
+    assert all(Path(p).resolve().is_relative_to(root) for p in C.QCoreApplication.libraryPaths())
+    assert window.interpreter.isReadOnly()
+    window.navigate('Logs');end=time.monotonic()+20
+    while window.task is not None and time.monotonic()<end:app.processEvents();time.sleep(.02)
+    assert window.task is None and 'COMMAND_OK' in window.log_text.toPlainText()
+    window.status_timer.stop();end=time.monotonic()+20
+    while window.status_task is not None and time.monotonic()<end:app.processEvents();time.sleep(.02)
+    assert window.status_task is None;window.close();app.processEvents();return 0
+with patch.object(W.QApplication,'exec',lambda self:exercise(self)):launch(root,'start')
+""")
+        step('locked_root_local_qt_desktop',qt_desktop)
         def ui_profile():
             report_path=local(root,'workspace/ui-qualification.json')
             code="""import tkinter as tk,time,json,statistics,os
@@ -205,7 +232,7 @@ def exercise(w):
     else:app.close()
     save(Path.cwd()/'workspace/ui-qualification.json',result)
 with patch.object(Monitor,'__init__',init),patch.object(tk.Tk,'mainloop',exercise):
-    launch(Path.cwd(),'start')
+    launch(Path.cwd(),'start','tk')
 """
             env=environment(root)
             if owner_interactive:env['VRS_OWNER_TRAY_TEST']='1'
@@ -222,9 +249,9 @@ with patch.object(Monitor,'__init__',init),patch.object(tk.Tk,'mainloop',exercis
             env=environment(root);env.pop('VRS_NATIVE_CUDA_TEST',None)
             if profile=='cuda':env['VRS_NATIVE_CUDA_TEST']='1'
             subprocess.run([str(exe(root,profile)),'-s','-m','unittest','-v',*names],cwd=root,env=env,check=True,timeout=1200)
-        step('portable_regression',lambda:test(['test_vrs_portable','test_vrs_prepare_plan','test_vrs_worker_log','test_vrs_native_acceptance','test_vrs_source_update','test_vrs_license_inventory','test_vrs_ui_format']))
+        step('portable_regression',lambda:test(['test_vrs_portable','test_vrs_prepare_plan','test_vrs_worker_log','test_vrs_native_acceptance','test_vrs_source_update','test_vrs_license_inventory','test_vrs_ui_format','test_vrs_dialogs','test_vrs_process','test_vrs_tray_controls']))
         if profile=='cuda':step('native_cuda_candidate',lambda:test(['test_vrs_runtime.RuntimeTests.test_native_cuda_candidate','test_vrs_runtime.RuntimeTests.test_native_cuda_checkpoint_resume','test_vrs_learning.LearningTests.test_native_cuda_training_and_cpu_replay']))
-        if profile=='cpu':step('cpu_integration',lambda:test(['test_vrs_runtime','test_vrs_desktop','test_vrs_operations','test_vrs_learning','test_vrs_repository','test_vrs_coordinator','test_vrs_service','test_vrs_exceptions','test_vrs_modules','test_vrs_rc_preflight','test_vrs_rc_snapshot']))
+        if profile=='cpu':step('cpu_integration',lambda:test(['test_vrs_runtime','test_vrs_desktop','test_vrs_operations','test_vrs_learning','test_vrs_repository','test_vrs_coordinator','test_vrs_service','test_vrs_exceptions','test_vrs_modules','test_vrs_rc_preflight','test_vrs_rc_snapshot','test_vrs_rc1_intake']))
         if profile=='cpu' and compat_source is not None:
             def cross_version():
                 result=subprocess.run([str(exe(root,profile)),'-B','-s',str(local(root,'vrs_rc_cross_version.py')),'--old-source',str(compat_source)],cwd=root,env=environment(root),capture_output=True,text=True,check=True,timeout=1200)
@@ -237,7 +264,7 @@ with patch.object(Monitor,'__init__',init),patch.object(tk.Tk,'mainloop',exercis
             try:active(root)
             except ValueError:return
             raise AssertionError('Stale environment accepted')
-        step('moved_environment_refused',moved_check);step('offline_repair',lambda:batch(root,'Repair'));step('relocated_gui',lambda:run(smoke));need((root/'workspace/preserve.txt').read_text()=='synthetic-state','State lost')
+        step('moved_environment_refused',moved_check);step('offline_repair',lambda:batch(root,'Repair'));step('relocated_gui',lambda:run(smoke));step('relocated_default_qt_desktop',qt_desktop);need((root/'workspace/preserve.txt').read_text()=='synthetic-state','State lost')
         if profile=='review':
             def restored_package():
                 # Actual portable installation, not just the synthetic ledger fixture.

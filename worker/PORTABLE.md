@@ -1,4 +1,8 @@
-# VRS 0.13.0 portable development candidate
+# VRS portable development candidate
+
+## RC1 automatic first-run setup
+
+Double-click Setup.bat without arguments. Setup-Auto.ps1 obtains the pinned full CPython 3.13.18 Windows x64 distribution from Astral python-build-standalone, verifies exact size and SHA-256, and extracts it locally. Explicit download consent covers profile-specific wheel resolution from PyPI/PyTorch and installation using the locally generated hashed lock. No system Python or CUDA toolkit; compatible NVIDIA driver required for CUDA. All VRS-managed files remain root-local. The manual offline commands below remain supported, not prerequisites of first-run setup. See README-RC1-TEST-DE.md. This is a test candidate, not a signed release or certified zero external OS traces.
 
 Source only; not an accepted self-installing distribution. Native assets and qualification are pending.
 
@@ -32,3 +36,7 @@ Keyboard shortcuts: Ctrl+1 Home, Ctrl+2 Review, Ctrl+3 Sources, Ctrl+4 Jobs, Ctr
 Development qualification only: from a trusted source checkout with full Windows CPython 3.13 x64, run `python vrs_native_acceptance.py --profile review --disposable-test --owner-interactive --report review-owner.json` as a standard non-elevated user in an interactive desktop session. Repeat with cpu and cuda as appropriate. This downloads disposable test candidate dependencies; it never approves a release lock or installs globally. The generated report records measured UI and classifier evidence. Do not treat hosted administrator CI as a non-admin owner test. No existing VRS workspace is used. Check actual tray icon/menu show/hide/review/exit and visible synthetic notification in the Windows notification area; Windows notification policy may suppress it. Do not upload logs containing private details.
 
 For independent usability acceptance, use a fresh disposable copy with authorized synthetic inputs and ask a researcher who has not seen the workflow to: import the source, create/verify the manifest, register a fixed run in Compute, review a pending glyph without model hints, save/submit a decision, resume, export the local evidence preview, and reproduce the run. Record completion/assistance, failure and recovery, elapsed time, keyboard-only navigation and Windows display scaling at 100%/150%/200%. In Review-only do not expect computation; test offline review/drafts and isolated compute handoff separately. Record actual hardware, observed issues and consent; no automatic publication. Do not report independent acceptance until a real participant has completed the tasks.
+
+### Qt standard presentation (RC2 development)
+
+New standalone Setup-Auto plans include the pinned PySide6-Essentials/shiboken6 6.11.3 pair. Start.bat selects Qt if that pair is present in the verified approved portable lock. Existing locks without Qt keep Tk; no automatic modification of an existing environment, no runtime download on Start. `Start.bat --ui tk` explicitly selects the legacy presentation; `Start.bat --ui qt` requires the exact pair. A damaged Qt installation fails closed instead of silently falling back; Repair uses the approved lock. The owner handles Qt licensing externally; no redistribution approval is inferred. This is source development only, not an RC2 patch delivery. Native owner acceptance and RC2-02h remain required.

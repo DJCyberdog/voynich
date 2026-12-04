@@ -68,8 +68,10 @@ def run(out):
                     settle();app.close()
             # Actual portable UI classes and generated data; only installed-profile
             # detection is substituted on Linux, where the Windows .venv is absent.
+            # This gallery explicitly exercises the legacy Tk fallback, not auto selection.
+            # The actual approved-lock default Qt path is tested by native acceptance.
             with patch('vrs_portable_ui.active',return_value={'profile':'cpu'}),patch('vrs_portable_ui.exe',return_value=Path(sys.executable)),patch.object(Monitor,'__init__',init),patch.object(tk.Tk,'mainloop',exercise):
-                launch(f.root,'start')
+                launch(f.root,'start','tk')
     finally:f.doCleanups()
     print('SYNTHETIC_GUI_GALLERY_PASS')
 

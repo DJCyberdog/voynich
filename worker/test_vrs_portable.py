@@ -21,10 +21,12 @@ class TestPortable(unittest.TestCase):
     def make_plan(self):
         z=self.root/'runtime-fixture.zip'
         with zipfile.ZipFile(z,'w') as f:f.writestr('python.exe',b'fixture')
-        runtime=self.asset('python.zip',z.read_bytes()); wheels=[self.asset(n+'.whl',n.encode()) for n in ('pillow','psutil')]; v=dict(schema=1,profile='review',runtime=runtime,wheels=wheels,requirements=[f'{n}=={ver} --hash=sha256:{w["sha256"]}' for n,ver,w in zip(('pillow','psutil'),('12.3.0','7.2.2'),wheels)],runtime_python='python.exe'); path=self.root/'config/plan.json'; p.save(path,v); return v,p.digest(path)
+        runtime=self.asset('python.zip',z.read_bytes()); wheels=[self.asset(n+'.whl',n.encode()) for n in ('pillow','psutil','setuptools')]; v=dict(schema=1,profile='review',runtime=runtime,wheels=wheels,requirements=[f'{n}=={ver} --hash=sha256:{w["sha256"]}' for n,ver,w in zip(('pillow','psutil','setuptools'),('13.0.0','7.2.2','84.1.0'),wheels)],runtime_python='python.exe'); path=self.root/'config/plan.json'; p.save(path,v); return v,p.digest(path)
     def test_paths_environment(self):
         with patch.dict(os.environ,{'PYTHONPATH':'outside','VRS_GITHUB_TOKEN_TEST':'SECRET','PIP_INDEX_URL':'evil'}):e=p.environment(self.root)
         for k in ('TEMP','HF_HOME','TORCH_HOME','CUDA_CACHE_PATH','PYTHONPYCACHEPREFIX','HOME'):self.assertTrue(Path(e[k]).is_relative_to(self.root))
+        for folder in ('Desktop','Documents','Downloads'):
+            self.assertTrue((Path(e['USERPROFILE'])/folder).is_dir())
         self.assertNotIn('VRS_GITHUB_TOKEN_TEST',e);self.assertNotIn('PYTHONPATH',e);self.assertNotIn('PIP_INDEX_URL',e)
         for name in ('../evil','/evil','a\\b','C:/a','a/../b','NUL.txt','file:stream','a/.. ','a//b'):
             with self.assertRaises(ValueError):p.local(self.root,name)
@@ -48,6 +50,22 @@ class TestPortable(unittest.TestCase):
         with self.assertRaises(ValueError):p.extract(z,out)
         with zipfile.ZipFile(z,'w') as f:f.writestr('bin/x',b'abc')
         p.extract(z,out);self.assertEqual((out/'bin/x').read_bytes(),b'abc')
+    def test_default_ui_lock_and_explicit_fallback(self):
+        v,h=self.make_plan();state=dict(profile='review',plan='config/plan.json',sha256=h)
+        self.assertEqual(p.select_ui(self.root,state),'tk')
+        self.assertEqual(p.select_ui(self.root,state,'tk'),'tk')
+        fixture={'profile':'cpu'}
+        self.assertEqual(p.select_ui(self.root,fixture,'tk'),'tk')
+        for requested in ('auto','qt'):
+            with self.subTest(requested=requested),self.assertRaisesRegex(ValueError,'Approved portable plan required'):p.select_ui(self.root,fixture,requested)
+        with self.assertRaisesRegex(ValueError,'Qt not in approved'):p.select_ui(self.root,state,'qt')
+        for name in ('pyside6-essentials','shiboken6'):
+            item=self.asset(name+'.whl',name.encode());v['wheels'].append(item)
+            v['requirements'].append(f"{name}==6.11.3 --hash=sha256:{item['sha256']}")
+        p.save(self.root/'config/plan.json',v);state['sha256']=p.digest(self.root/'config/plan.json')
+        self.assertEqual(p.select_ui(self.root,state),'qt');self.assertEqual(p.select_ui(self.root,state,'qt'),'qt')
+        self.assertEqual(p.select_ui(self.root,state,'tk'),'tk')
+        with self.assertRaisesRegex(ValueError,'Plan approval mismatch'):p.select_ui(self.root,dict(state,sha256='0'*64))
     def test_plan_offline_tamper(self):
         v,h=self.make_plan();self.assertEqual(p.plan(self.root,'review','config/plan.json',h),v)
         with self.assertRaises(ValueError):p.plan(self.root,'review','config/plan.json','0'*64)
