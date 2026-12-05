@@ -26,7 +26,16 @@ function Local-Dir([string]$Relative) {
 }
 function Assert-Archive([string]$Path) {
     Assert-Safe $Path
-    if ((Get-Item -LiteralPath $Path).Length -ne $size -or (Get-FileHash -LiteralPath $Path -Algorithm SHA256).Hash.ToLowerInvariant() -ne $sha) { throw 'Pinned Python download integrity failure.' }
+    # Avoid Get-FileHash module auto-loading in an isolated Windows PowerShell.
+    $stream=[IO.File]::Open($Path,[IO.FileMode]::Open,[IO.FileAccess]::Read,[IO.FileShare]::Read)
+    try {
+        if ($stream.Length -ne $size) { throw 'Pinned Python download integrity failure.' }
+        $algorithm=[Security.Cryptography.SHA256]::Create()
+        try {
+            $actual=[BitConverter]::ToString($algorithm.ComputeHash($stream)).Replace('-','').ToLowerInvariant()
+            if ($actual -ne $sha) { throw 'Pinned Python download integrity failure.' }
+        } finally { $algorithm.Dispose() }
+    } finally { $stream.Dispose() }
 }
 $guard=$null;$stage=$null;$createdBootstrap=$false;$part=$null
 try {
