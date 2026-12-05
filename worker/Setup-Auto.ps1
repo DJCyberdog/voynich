@@ -64,7 +64,7 @@ try {
     if (Test-Path -LiteralPath $plan) { throw 'Existing install plan: preserve and inspect it.' }
     Write-Host "VRS first-run setup: $Profile"
     Write-Host 'Downloads: pinned portable Python 3.13.18, PyPI and PyTorch wheels. All VRS-managed files remain here.'
-    if ($Profile -eq 'cuda') { Write-Host 'CUDA runtime via PyTorch cu128. Compatible NVIDIA driver required.' }
+    if ($Profile -eq 'cuda') { Write-Host 'CUDA runtime via PyTorch cu130. NVIDIA driver series 580 or newer required.' }
     if (-not $AcceptDownloads) {
         if ((Read-Host 'Download and install locally? [J/Y/N]') -notin @('j','y')) { exit 0 }
     }
