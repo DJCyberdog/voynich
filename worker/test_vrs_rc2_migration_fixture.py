@@ -117,7 +117,23 @@ class CandidateFixture(unittest.TestCase):
                 ps=system/'System32/WindowsPowerShell/v1.0/powershell.exe'
                 env=os.environ.copy()
                 env['PATH']=os.pathsep.join(map(str,(system/'System32',system,ps.parent)))
-                subprocess.run([str(ps),'-NoProfile','-ExecutionPolicy','Bypass','-File',str(app/'Setup-Auto.ps1'),'-Profile',profile,'-AcceptDownloads'],cwd=app,env=env,check=True,timeout=1200)
+                # Do not inherit PowerShell 7/hosted runner module paths into
+                # Windows PowerShell 5.1. Use only its own standard modules.
+                env['PSModulePath']=str(ps.parent/'Modules')
+                command=[str(ps),'-NoProfile','-ExecutionPolicy','Bypass','-File',str(app/'Setup-Auto.ps1'),'-Profile',profile,'-AcceptDownloads']
+                from vrs_auto_setup import BOOTSTRAP
+                cached=app/'cache/downloads'/BOOTSTRAP['sha256']/BOOTSTRAP['file']
+                cached.parent.mkdir(parents=True,exist_ok=True)
+                # Same-size invalid cached archive: must fail at SHA256, before
+                # extraction, without creating an installed runtime or receipt.
+                with cached.open('xb') as f:f.truncate(BOOTSTRAP['size'])
+                bad=subprocess.run(command,cwd=app,env=env,capture_output=True,text=True,timeout=120)
+                self.assertNotEqual(bad.returncode,0)
+                self.assertIn('Pinned Python download integrity failure.',bad.stdout+bad.stderr)
+                self.assertFalse((app/'bootstrap').exists())
+                self.assertFalse((app/'config/portable.json').exists())
+                cached.unlink()
+                subprocess.run(command,cwd=app,env=env,check=True,timeout=1200)
                 state=portable.active(app)
                 self.assertEqual(state['profile'],profile)
                 self.assertEqual(state['plan'],f'config/install-{profile}.json')
