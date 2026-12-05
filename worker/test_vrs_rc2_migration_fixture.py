@@ -82,6 +82,28 @@ class CandidateFixture(unittest.TestCase):
                 migration.prepare(snapshot,approved,archive,digest(archive),'0'*64,home/'wrong')
             self.assertFalse((home/'wrong').exists())
             self.assertEqual(snap.scan(root,snap.LOCKS),baseline)
-            print(json.dumps(dict(status='PASS',counts=report['counts'],empty_sqlite_ledger_preserved=True,native_installation=False,activation=False)),flush=True)
+            original_args=(snapshot,approved,archive,digest(archive),target,root)
+            original=migration.verify_original(*original_args)
+            self.assertEqual(original['status'],'ORIGINAL_VERIFIED')
+            self.assertFalse(original['execution_authorized'])
+            self.assertFalse(original['activation_performed'])
+            changed=root/'workspace/review.json';original_bytes=changed.read_bytes()
+            changed.write_bytes(b'new owner decision')
+            with self.assertRaisesRegex(ValueError,'original changed since snapshot'):
+                migration.verify_original(*original_args)
+            self.assertEqual(changed.read_bytes(),b'new owner decision')
+            changed.write_bytes(original_bytes)
+            self.assertEqual(migration.verify_original(*original_args),original)
+            restore_dir=home/'rollback-rehearsal'
+            self.assertEqual(snap.restore(snapshot,restore_dir,approved)['status'],'RESTORE_PASS')
+            restored=restore_dir/'app'
+            self.assertEqual(snap.scan(restored),baseline)
+            self.assertEqual(source.installed(restored)[0],old)
+            self.assertEqual(snap.preflight(restored),logical)
+            with self.assertRaisesRegex(ValueError,'original installed root mismatch'):
+                migration.verify_original(*original_args[:-1],restored)
+            self.assertEqual(snap.scan(root,snap.LOCKS),baseline)
+            self.assertEqual(migration.verify_prepared(*args),verified)
+            print(json.dumps(dict(status='PASS',counts=report['counts'],empty_sqlite_ledger_preserved=True,original_verified=True,separate_rollback_rehearsed=True,native_installation=False,activation=False)),flush=True)
 
 if __name__=='__main__':unittest.main()
