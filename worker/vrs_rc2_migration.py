@@ -90,6 +90,23 @@ def verify_prepared(snapshot,approved,bundle,bundle_sha,target_sha,out):
     return dict(report,status='CANDIDATE_VERIFIED')
 
 
+def verify_original(snapshot,approved,bundle,bundle_sha,target_sha,root):
+    """Check that the stopped original still matches the approved rollback snapshot."""
+    import vrs_rc_snapshot as snap
+    from vrs_portable import local,load
+    snapshot,manifest,new,subset,report=migration_plan(snapshot,approved,bundle,bundle_sha,target_sha)
+    root=snap.existing_directory(root)
+    need(not root.is_relative_to(snapshot) and not snapshot.is_relative_to(root),'Original must be separate from snapshot')
+    # A relocated snapshot or copy is not the installed root identified by RC1.
+    receipt=load(local(snapshot/'payload','config/portable.json'))
+    need(receipt['root']==str(root),'original installed root mismatch')
+    with snap.stopped(root):
+        need(snap.scan(root,snap.LOCKS)==manifest['inventory'],'original changed since snapshot')
+        need(snap.preflight(root)==manifest['ledger_logical_sha256'],'original ledger mismatch')
+        need(snap.verify(snapshot,approved)==manifest,'snapshot changed')
+    return dict(report,status='ORIGINAL_VERIFIED',setup_required=True)
+
+
 def prepare(snapshot,approved,bundle,bundle_sha,target_sha,out):
     import vrs_rc_snapshot as snap
     from vrs_portable import local
@@ -111,8 +128,8 @@ def prepare(snapshot,approved,bundle,bundle_sha,target_sha,out):
 
 
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('snapshot',type=Path);p.add_argument('bundle',type=Path);p.add_argument('destination',type=Path);p.add_argument('--snapshot-sha256',required=True);p.add_argument('--bundle-sha256',required=True);p.add_argument('--target-sha256',required=True);p.add_argument('--private-local',required=True,action='store_true');p.add_argument('--verify-prepared',action='store_true');a=p.parse_args()
-    action=verify_prepared if a.verify_prepared else prepare
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('snapshot',type=Path);p.add_argument('bundle',type=Path);p.add_argument('destination',type=Path);p.add_argument('--snapshot-sha256',required=True);p.add_argument('--bundle-sha256',required=True);p.add_argument('--target-sha256',required=True);p.add_argument('--private-local',required=True,action='store_true');modes=p.add_mutually_exclusive_group();modes.add_argument('--verify-prepared',action='store_true');modes.add_argument('--verify-original',action='store_true');a=p.parse_args()
+    action=verify_original if a.verify_original else verify_prepared if a.verify_prepared else prepare
     print(json.dumps(action(a.snapshot,a.snapshot_sha256,a.bundle,a.bundle_sha256,a.target_sha256,a.destination),sort_keys=True))
 
 if __name__=='__main__':main()
