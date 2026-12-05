@@ -30,6 +30,7 @@ class CandidateFixture(unittest.TestCase):
             for name,data in {**sentinels,**generated}.items():
                 p=root/name;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(data)
             (root/'config/portable.json').write_text(json.dumps(dict(schema=1,profile='cuda',root=str(root),plan='config/install-cuda.json',sha256=digest(root/'config/install-cuda.json'))),encoding='utf-8')
+            (root/'workspace/empty-retained').mkdir()
             db=root/'workspace/vrs095/ledger.sqlite';db.parent.mkdir();Ledger(root,db)
             logical=snap.preflight(root);self.assertIsNotNone(logical)
             archive=home/'candidate.zip'
@@ -44,6 +45,37 @@ class CandidateFixture(unittest.TestCase):
             self.assertEqual(snap.preflight(out/'app'),logical)
             for name,data in sentinels.items():self.assertEqual((out/'app'/name).read_bytes(),data)
             for name in (*generated,'config/portable.json'):self.assertFalse((out/'app'/name).exists())
+            args=(snapshot,approved,archive,digest(archive),target,out)
+            verified=migration.verify_prepared(*args)
+            self.assertEqual(verified['status'],'CANDIDATE_VERIFIED')
+            self.assertFalse(verified['execution_authorized'])
+            self.assertFalse(verified['activation_performed'])
+            app=out/'app'
+            receipt=out/'candidate.json';raw=receipt.read_bytes()
+            receipt.write_bytes(raw+b' ')
+            with self.assertRaisesRegex(ValueError,'receipt mismatch'):
+                migration.verify_prepared(*args)
+            receipt.write_bytes(raw)
+            receipt.unlink()
+            with self.assertRaisesRegex(ValueError,'incomplete candidate'):
+                migration.verify_prepared(*args)
+            receipt.write_bytes(raw)
+            empty=app/'workspace/empty-retained';empty.rmdir()
+            with self.assertRaisesRegex(ValueError,'inventory mismatch'):
+                migration.verify_prepared(*args)
+            empty.mkdir()
+            extra=app/'unexpected.txt';extra.write_bytes(b'unknown')
+            with self.assertRaisesRegex(ValueError,'inventory mismatch'):
+                migration.verify_prepared(*args)
+            extra.unlink()
+            for name in ('workspace/review.json',source.MANIFEST):
+                with self.subTest(tampered=name):
+                    p=app/name;original=p.read_bytes()
+                    p.write_bytes(original+b'X')
+                    with self.assertRaisesRegex(ValueError,'inventory mismatch'):
+                        migration.verify_prepared(*args)
+                    p.write_bytes(original)
+            self.assertEqual(migration.verify_prepared(*args),verified)
             self.assertEqual(snap.scan(root,snap.LOCKS),baseline)
             self.assertEqual(snap.verify(snapshot,approved)['inventory'],baseline)
             with self.assertRaisesRegex(ValueError,'wrong target manifest'):
