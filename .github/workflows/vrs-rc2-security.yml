@@ -8,6 +8,11 @@ on:
       - 'worker/vrs_auto_setup.py'
       - 'worker/vrs_audit_projection.py'
       - 'worker/vrs_rc2_migration.py'
+      - 'worker/portable_sources.json'
+      - 'worker/vrs_rc_snapshot.py'
+      - 'worker/vrs_source_update.py'
+      - 'worker/vrs_build_portable.py'
+      - 'worker/tests/test_rc2_migration_windows_paths.py'
       - 'worker/test_vrs_security_migration.py'
       - 'worker/test_vrs_rc2_migration_fixture.py'
       - '.github/workflows/vrs-rc2-security.yml'
@@ -82,4 +87,6 @@ jobs:
         working-directory: worker
         env:
           VRS_RC1_SOURCE: ${{ github.workspace }}/immutable-rc1/worker
-        run: python -B -m unittest -v test_vrs_security_migration test_vrs_rc2_migration_fixture
+        run: |
+          python -B -m unittest -v test_vrs_security_migration test_vrs_rc2_migration_fixture
+          python -B -m unittest discover -s tests -p test_rc2_migration_windows_paths.py -v
