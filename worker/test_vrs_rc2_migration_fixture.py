@@ -2,6 +2,7 @@
 import hashlib
 import json
 import os
+import subprocess
 import tempfile
 import unittest
 import zipfile
@@ -13,11 +14,15 @@ import vrs_source_update as source
 from vrs_build_portable import source_payload
 from vrs_ledger import Ledger
 from vrs_portable import digest
+import vrs_portable as portable
 
 
 @unittest.skipUnless(os.environ.get('VRS_RC1_SOURCE'),'explicit immutable RC1 checkout required')
 class CandidateFixture(unittest.TestCase):
     def test_exact_source_and_retained_state(self):
+        native=os.environ.get('VRS_RC2_NATIVE_REVIEW')=='1'
+        if native:self.assertEqual(os.name,'nt','Native migration rehearsal requires Windows')
+        profile='review' if native else 'cuda'
         old=source_payload(Path(os.environ['VRS_RC1_SOURCE']))
         self.assertEqual(source.blob(old[source.MANIFEST]),source.RC1_BASE_BLOB)
         new=source_payload(Path(__file__).resolve().parent)
@@ -26,10 +31,10 @@ class CandidateFixture(unittest.TestCase):
             for name,data in old.items():
                 p=root/name;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(data)
             sentinels={'data/pinned.pdf':b'fixture source','models/glyph.bin':b'fixture model','workspace/review.json':b'fixture review','config/private.json':b'fixture config','workspace/outbox/report.json':b'fixture outbox'}
-            generated={'runtime/cuda/python.exe':b'old runtime','.venv/cuda/Scripts/python.exe':b'old venv','bootstrap/python.exe':b'old bootstrap','cache/downloads/wheel':b'old wheel','config/install-cuda.json':b'{}','config/bootstrap-origin.json':b'{}'}
+            generated={f'runtime/{profile}/python.exe':b'old runtime',f'.venv/{profile}/Scripts/python.exe':b'old venv','bootstrap/python.exe':b'old bootstrap','cache/downloads/wheel':b'old wheel',f'config/install-{profile}.json':b'{}','config/bootstrap-origin.json':b'{}'}
             for name,data in {**sentinels,**generated}.items():
                 p=root/name;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(data)
-            (root/'config/portable.json').write_text(json.dumps(dict(schema=1,profile='cuda',root=str(root),plan='config/install-cuda.json',sha256=digest(root/'config/install-cuda.json'))),encoding='utf-8')
+            (root/'config/portable.json').write_text(json.dumps(dict(schema=1,profile=profile,root=str(root),plan=f'config/install-{profile}.json',sha256=digest(root/f'config/install-{profile}.json'))),encoding='utf-8')
             (root/'workspace/empty-retained').mkdir()
             db=root/'workspace/vrs095/ledger.sqlite';db.parent.mkdir();Ledger(root,db)
             logical=snap.preflight(root);self.assertIsNotNone(logical)
@@ -104,6 +109,33 @@ class CandidateFixture(unittest.TestCase):
                 migration.verify_original(*original_args[:-1],restored)
             self.assertEqual(snap.scan(root,snap.LOCKS),baseline)
             self.assertEqual(migration.verify_prepared(*args),verified)
-            print(json.dumps(dict(status='PASS',counts=report['counts'],empty_sqlite_ledger_preserved=True,original_verified=True,separate_rollback_rehearsed=True,native_installation=False,activation=False)),flush=True)
+            if native:
+                # The candidate is installed at its permanent test path. Never
+                # move a populated venv; interpreter and receipt bind that path.
+                before=snap.scan(app)
+                system=Path(os.environ['SystemRoot'])
+                ps=system/'System32/WindowsPowerShell/v1.0/powershell.exe'
+                env=os.environ.copy()
+                env['PATH']=os.pathsep.join(map(str,(system/'System32',system,ps.parent)))
+                subprocess.run([str(ps),'-NoProfile','-ExecutionPolicy','Bypass','-File',str(app/'Setup-Auto.ps1'),'-Profile',profile,'-AcceptDownloads'],cwd=app,env=env,check=True,timeout=1200)
+                state=portable.active(app)
+                self.assertEqual(state['profile'],profile)
+                self.assertEqual(state['plan'],f'config/install-{profile}.json')
+                locked=portable.plan(app,profile,state['plan'],state['sha256'])
+                self.assertTrue(locked['wheels'])
+                self.assertEqual(portable.select_ui(app,state),'qt')
+                portable.verify_interpreter(app,profile)
+                portable.invoke(app,[portable.exe(app,profile),'-s','-B','-c',
+                    "import tkinter,PIL,psutil,PySide6,shiboken6; assert PIL.__version__=='13.0.0'; assert PySide6.__version__==shiboken6.__version__=='6.11.3'; print(tkinter.Tcl().eval('info patchlevel'))"])
+                after=snap.scan(app)
+                for name,entry in before['files'].items():
+                    self.assertEqual(after['files'].get(name),entry,name)
+                self.assertTrue(set(before['dirs'])<=set(after['dirs']))
+                self.assertEqual(source.installed(app)[0],new)
+                self.assertEqual(snap.preflight(app),logical)
+                self.assertEqual(snap.scan(root,snap.LOCKS),baseline)
+                self.assertEqual(snap.verify(snapshot,approved)['inventory'],baseline)
+                self.assertEqual(snap.scan(restored),baseline)
+            print(json.dumps(dict(status='PASS',counts=report['counts'],empty_sqlite_ledger_preserved=True,original_verified=True,separate_rollback_rehearsed=True,native_installation=native,installed_profile=profile if native else None,activation=False)),flush=True)
 
 if __name__=='__main__':unittest.main()
