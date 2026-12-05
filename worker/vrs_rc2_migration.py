@@ -38,11 +38,11 @@ def layout(inventory,old_sources,new_sources,profile):
     return subset,dict(retained_files=len(kept),retained_bytes=subset['bytes'],replaced_source_files=len(old),omitted_generated_files=len(excluded-old),omitted_generated_bytes=sum(files[n]['bytes'] for n in excluded-old))
 
 
-def prepare(snapshot,approved,bundle,bundle_sha,target_sha,out):
+def migration_plan(snapshot,approved,bundle,bundle_sha,target_sha):
     import vrs_rc_snapshot as snap
     import vrs_source_update as source
     from vrs_portable import local,load,digest
-    snapshot=snap.existing_directory(snapshot);out=snap.destination(out,snapshot)
+    snapshot=snap.existing_directory(snapshot)
     manifest=snap.verify(snapshot,approved);payload=local(snapshot,'payload')
     old,_=source.installed(payload)
     need(source.blob(old[source.MANIFEST])==source.RC1_BASE_BLOB,'wrong immutable RC1 base')
@@ -54,19 +54,56 @@ def prepare(snapshot,approved,bundle,bundle_sha,target_sha,out):
     profile=state['profile'];rel=f'config/install-{profile}.json'
     need(state['plan']==rel and digest(local(payload,rel))==state['sha256'],'old plan receipt mismatch')
     subset,counts=layout(manifest['inventory'],old,new,profile)
+    report=dict(schema=1,status='CANDIDATE_PREPARED',profile=profile,snapshot_sha256=approved,target_manifest_sha256=target_sha,bundle_sha256=bundle_sha,ledger_logical_sha256=manifest['ledger_logical_sha256'],counts=counts,execution_authorized=False,setup_required=True,activation_performed=False)
+    return snapshot,manifest,new,subset,report
+
+
+def verify_app(app,manifest,new,subset):
+    """Verify every file and directory of the stopped, pre-setup candidate."""
+    import vrs_rc_snapshot as snap
+    import vrs_source_update as source
+    app=snap.existing_directory(app)
+    expected_files=dict(subset['files'])
+    expected_dirs=set(subset['dirs'])
+    for name,data in new.items():
+        expected_files[name]={'bytes':len(data),'sha256':hashlib.sha256(data).hexdigest()}
+        expected_dirs.update(str(p) for p in PurePosixPath(name).parents if str(p)!='.')
+    expected=dict(files=expected_files,dirs=sorted(expected_dirs),bytes=sum(v['bytes'] for v in expected_files.values()))
+    need(snap.scan(app)==expected,'prepared candidate inventory mismatch')
+    need(source.installed(app)[0]==new,'target source verification failed')
+    need(snap.preflight(app)==manifest['ledger_logical_sha256'],'candidate ledger mismatch')
+
+
+def verify_prepared(snapshot,approved,bundle,bundle_sha,target_sha,out):
+    """Read-only pre-setup gate; no runtime installation or activation authority."""
+    import vrs_rc_snapshot as snap
+    from vrs_portable import local
+    snapshot,manifest,new,subset,report=migration_plan(snapshot,approved,bundle,bundle_sha,target_sha)
+    out=snap.existing_directory(out)
+    need(not out.is_relative_to(snapshot) and not snapshot.is_relative_to(out),'Candidate must be separate from snapshot')
+    need({p.name for p in out.iterdir()}=={'app','candidate.json'},'Unexpected or incomplete candidate members')
+    receipt=local(out,'candidate.json')
+    expected=snap.encode(report)
+    need(receipt.is_file() and receipt.stat().st_nlink==1 and receipt.stat().st_size==len(expected) and receipt.read_bytes()==expected,'candidate receipt mismatch')
+    verify_app(local(out,'app'),manifest,new,subset)
+    need(snap.verify(snapshot,approved)==manifest,'snapshot changed')
+    return dict(report,status='CANDIDATE_VERIFIED')
+
+
+def prepare(snapshot,approved,bundle,bundle_sha,target_sha,out):
+    import vrs_rc_snapshot as snap
+    from vrs_portable import local
+    snapshot,manifest,new,subset,report=migration_plan(snapshot,approved,bundle,bundle_sha,target_sha)
+    out=snap.destination(out,snapshot)
+    payload=local(snapshot,'payload')
     need(shutil.disk_usage(out.parent).free>=subset['bytes']+sum(map(len,new.values()))+1024**2,'insufficient candidate storage')
     snap.private_directory(out)
     try:
         partial=out/'.partial';snap.copy_tree(payload,partial,subset)
         for name,data in sorted(new.items()):
             p=local(partial,name);p.parent.mkdir(parents=True,exist_ok=True);snap.write_new(p,data)
-        need(source.installed(partial)[0]==new,'target source verification failed')
-        actual=snap.scan(partial)
-        need(set(actual['files'])==set(subset['files'])|set(new),'unexpected candidate leaves')
-        need(all(actual['files'][n]==v for n,v in subset['files'].items()),'retained state changed')
-        need(snap.preflight(partial)==manifest['ledger_logical_sha256'],'candidate ledger mismatch')
+        verify_app(partial,manifest,new,subset)
         need(snap.verify(snapshot,approved)==manifest,'snapshot changed')
-        report=dict(schema=1,status='CANDIDATE_PREPARED',profile=profile,snapshot_sha256=approved,target_manifest_sha256=target_sha,bundle_sha256=bundle_sha,ledger_logical_sha256=manifest['ledger_logical_sha256'],counts=counts,execution_authorized=False,setup_required=True,activation_performed=False)
         partial.rename(out/'app');snap.write_new(out/'candidate.json',snap.encode(report))
     except BaseException:
         shutil.rmtree(out);raise
@@ -74,7 +111,8 @@ def prepare(snapshot,approved,bundle,bundle_sha,target_sha,out):
 
 
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('snapshot',type=Path);p.add_argument('bundle',type=Path);p.add_argument('destination',type=Path);p.add_argument('--snapshot-sha256',required=True);p.add_argument('--bundle-sha256',required=True);p.add_argument('--target-sha256',required=True);p.add_argument('--private-local',required=True,action='store_true');a=p.parse_args()
-    print(json.dumps(prepare(a.snapshot,a.snapshot_sha256,a.bundle,a.bundle_sha256,a.target_sha256,a.destination),sort_keys=True))
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('snapshot',type=Path);p.add_argument('bundle',type=Path);p.add_argument('destination',type=Path);p.add_argument('--snapshot-sha256',required=True);p.add_argument('--bundle-sha256',required=True);p.add_argument('--target-sha256',required=True);p.add_argument('--private-local',required=True,action='store_true');p.add_argument('--verify-prepared',action='store_true');a=p.parse_args()
+    action=verify_prepared if a.verify_prepared else prepare
+    print(json.dumps(action(a.snapshot,a.snapshot_sha256,a.bundle,a.bundle_sha256,a.target_sha256,a.destination),sort_keys=True))
 
 if __name__=='__main__':main()
