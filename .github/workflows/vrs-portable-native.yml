@@ -88,3 +88,29 @@ jobs:
           path: ${{ runner.temp }}/vrs-auto-*.json
           if-no-files-found: warn
           retention-days: 14
+
+  rc2-migration-review:
+    if: github.ref == 'refs/heads/development/vrs-0.14.1-rc1'
+    runs-on: windows-2025
+    timeout-minutes: 35
+    steps:
+      - name: Preserve Git blob line endings
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 8121427f4612eee3d95de58c685015de84bb3491
+          path: immutable-rc1
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          architecture: x64
+      - name: Install actual review runtime in verified migrated candidate
+        working-directory: worker
+        env:
+          VRS_RC1_SOURCE: ${{ github.workspace }}/immutable-rc1/worker
+          VRS_RC2_NATIVE_REVIEW: '1'
+        run: python -B -m unittest -v test_vrs_rc2_migration_fixture
