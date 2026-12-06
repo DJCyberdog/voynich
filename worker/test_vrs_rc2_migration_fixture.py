@@ -3,6 +3,7 @@ import hashlib
 import json
 import os
 import subprocess
+import sys
 import tempfile
 import unittest
 import zipfile
@@ -25,22 +26,58 @@ class CandidateFixture(unittest.TestCase):
             self.assertIn(native_profile,('review','cpu'))
             self.assertEqual(os.name,'nt','Native migration rehearsal requires Windows')
         native=native_profile is not None
-        profile=native_profile or 'cuda'
+        historical=os.environ.get('VRS_RC2_HISTORICAL_LEDGER')=='1'
+        profile=native_profile or ('cpu' if historical else 'cuda')
         old=source_payload(Path(os.environ['VRS_RC1_SOURCE']))
         self.assertEqual(source.blob(old[source.MANIFEST]),source.RC1_BASE_BLOB)
         new=source_payload(Path(__file__).resolve().parent)
         with tempfile.TemporaryDirectory() as tmp:
-            home=Path(tmp).resolve();root=home/'rc1';root.mkdir()
+            home=Path(tmp).resolve();root=home/'rc1'
+            if historical:
+                # Run the immutable RC1 implementation, not RC2's fixture.
+                # The hosted interpreter uses the audited RC2 CPU dependency
+                # environment; this qualifies historical schema, not old wheels.
+                script="""import json,shutil,sys
+from pathlib import Path
+sys.path.insert(0,sys.argv[1])
+from test_vrs_runtime import RuntimeTests
+from vrs_rc_preflight import inspect
+f=RuntimeTests()
+try:
+    f.setUp()
+    run=f.run_to_review()
+    item=f.app.review_items(run)['items'][0]
+    f.app.submit(f.decision(run,item,'deferred'))
+    item=f.app.review_items(run)['items'][0]
+    f.app.submit(f.decision(run,item,'glyph'))
+    report=inspect(f.root)
+    assert report['status']=='PREFLIGHT_PASS'
+    assert report['counts']['runs']==1 and report['counts']['decision_revisions']==2
+    shutil.copytree(f.root,sys.argv[2])
+    Path(sys.argv[3]).write_text(json.dumps(report,sort_keys=True),encoding='utf-8')
+finally:
+    f.doCleanups()
+"""
+                evidence=home/'rc1-preflight.json'
+                subprocess.run([sys.executable,'-I','-B','-c',script,str(Path(os.environ['VRS_RC1_SOURCE']).resolve()),str(root),str(evidence)],cwd=home,check=True,timeout=180)
+                historical_report=json.loads(evidence.read_text(encoding='utf-8'))
+            else:root.mkdir()
             for name,data in old.items():
-                p=root/name;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(data)
+                p=root/name;p.parent.mkdir(parents=True,exist_ok=True);snap.write_new(p,data)
             sentinels={'data/pinned.pdf':b'fixture source','models/glyph.bin':b'fixture model','workspace/review.json':b'fixture review','config/private.json':b'fixture config','workspace/outbox/report.json':b'fixture outbox'}
             generated={f'runtime/{profile}/python.exe':b'old runtime',f'.venv/{profile}/Scripts/python.exe':b'old venv','bootstrap/python.exe':b'old bootstrap','cache/downloads/wheel':b'old wheel',f'config/install-{profile}.json':b'{}','config/bootstrap-origin.json':b'{}'}
             for name,data in {**sentinels,**generated}.items():
                 p=root/name;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(data)
             (root/'config/portable.json').write_text(json.dumps(dict(schema=1,profile=profile,root=str(root),plan=f'config/install-{profile}.json',sha256=digest(root/f'config/install-{profile}.json'))),encoding='utf-8')
             (root/'workspace/empty-retained').mkdir()
-            db=root/'workspace/vrs095/ledger.sqlite';db.parent.mkdir();Ledger(root,db)
+            db=root/'workspace/vrs095/ledger.sqlite'
+            if not historical:
+                db.parent.mkdir();Ledger(root,db)
             logical=snap.preflight(root);self.assertIsNotNone(logical)
+            if historical:
+                self.assertEqual(logical,historical_report['logical_sha256'])
+                self.assertEqual(digest(db),historical_report['ledger_sha256'])
+                self.assertEqual(snap.inspect(root)['counts'],historical_report['counts'])
             archive=home/'candidate.zip'
             with zipfile.ZipFile(archive,'x',zipfile.ZIP_DEFLATED) as z:
                 for name,data in new.items():z.writestr(source.PREFIX+name,data)
@@ -108,6 +145,11 @@ class CandidateFixture(unittest.TestCase):
             self.assertEqual(snap.scan(restored),baseline)
             self.assertEqual(source.installed(restored)[0],old)
             self.assertEqual(snap.preflight(restored),logical)
+            if historical:
+                for location in (root,app,restored,snapshot/'payload'):
+                    observed=snap.inspect(location)
+                    for key in ('status','counts','run_states','outbox_states','ledger_sha256','logical_sha256'):
+                        self.assertEqual(observed[key],historical_report[key],key)
             with self.assertRaisesRegex(ValueError,'original installed root mismatch'):
                 migration.verify_original(*original_args[:-1],restored)
             self.assertEqual(snap.scan(root,snap.LOCKS),baseline)
@@ -168,6 +210,6 @@ class CandidateFixture(unittest.TestCase):
                 self.assertEqual(snap.scan(root,snap.LOCKS),baseline)
                 self.assertEqual(snap.verify(snapshot,approved)['inventory'],baseline)
                 self.assertEqual(snap.scan(restored),baseline)
-            print(json.dumps(dict(status='PASS',counts=report['counts'],empty_sqlite_ledger_preserved=True,original_verified=True,separate_rollback_rehearsed=True,native_installation=native,installed_profile=profile if native else None,activation=False)),flush=True)
+            print(json.dumps(dict(status='PASS',counts=report['counts'],empty_sqlite_ledger_preserved=not historical,historical_rc1_review_ledger_preserved=historical,decision_revisions=2 if historical else 0,original_verified=True,separate_rollback_rehearsed=True,native_installation=native,installed_profile=profile if native else None,activation=False)),flush=True)
 
 if __name__=='__main__':unittest.main()
