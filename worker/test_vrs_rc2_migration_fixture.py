@@ -1,4 +1,4 @@
-"""Hosted disposable source/state migration fixture, not a native installation."""
+"""Hosted disposable migration fixture, optionally installing a real Windows runtime."""
 import hashlib
 import json
 import os
@@ -20,9 +20,12 @@ import vrs_portable as portable
 @unittest.skipUnless(os.environ.get('VRS_RC1_SOURCE'),'explicit immutable RC1 checkout required')
 class CandidateFixture(unittest.TestCase):
     def test_exact_source_and_retained_state(self):
-        native=os.environ.get('VRS_RC2_NATIVE_REVIEW')=='1'
-        if native:self.assertEqual(os.name,'nt','Native migration rehearsal requires Windows')
-        profile='review' if native else 'cuda'
+        native_profile=os.environ.get('VRS_RC2_NATIVE_PROFILE')
+        if native_profile is not None:
+            self.assertIn(native_profile,('review','cpu'))
+            self.assertEqual(os.name,'nt','Native migration rehearsal requires Windows')
+        native=native_profile is not None
+        profile=native_profile or 'cuda'
         old=source_payload(Path(os.environ['VRS_RC1_SOURCE']))
         self.assertEqual(source.blob(old[source.MANIFEST]),source.RC1_BASE_BLOB)
         new=source_payload(Path(__file__).resolve().parent)
@@ -141,8 +144,21 @@ class CandidateFixture(unittest.TestCase):
                 self.assertTrue(locked['wheels'])
                 self.assertEqual(portable.select_ui(app,state),'qt')
                 portable.verify_interpreter(app,profile)
-                portable.invoke(app,[portable.exe(app,profile),'-s','-B','-c',
-                    "import tkinter,PIL,psutil,PySide6,shiboken6; assert PIL.__version__=='13.0.0'; assert PySide6.__version__==shiboken6.__version__=='6.11.3'; print(tkinter.Tcl().eval('info patchlevel'))"])
+                smoke="import tkinter,PIL,psutil,PySide6,shiboken6; assert PIL.__version__=='13.0.0'; assert PySide6.__version__==shiboken6.__version__=='6.11.3'; print(tkinter.Tcl().eval('info patchlevel'))"
+                if profile=='cpu':smoke+="; import torch,numpy,fitz; assert torch.__version__=='2.13.0+cpu' and torch.version.cuda is None; assert numpy.__version__=='2.3.5'; assert fitz.VersionBind=='1.26.7'; assert torch.ones(4,device='cpu').sum().item()==4"
+                portable.invoke(app,[portable.exe(app,profile),'-s','-B','-c',smoke])
+                installed=migration.verify_installed(*args,state['sha256'])
+                self.assertEqual(installed['status'],'INSTALLED_STATE_VERIFIED')
+                self.assertFalse(installed['execution_authorized'])
+                self.assertFalse(installed['runtime_execution_verified'])
+                with self.assertRaisesRegex(ValueError,'installed migration receipt mismatch'):
+                    migration.verify_installed(*args,'0'*64)
+                changed=app/'workspace/review.json';original_bytes=changed.read_bytes()
+                changed.write_bytes(b'changed after setup')
+                with self.assertRaisesRegex(ValueError,'retained bytes changed'):
+                    migration.verify_installed(*args,state['sha256'])
+                changed.write_bytes(original_bytes)
+                self.assertEqual(migration.verify_installed(*args,state['sha256']),installed)
                 after=snap.scan(app)
                 for name,entry in before['files'].items():
                     self.assertEqual(after['files'].get(name),entry,name)
