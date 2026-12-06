@@ -89,10 +89,14 @@ jobs:
           if-no-files-found: warn
           retention-days: 14
 
-  rc2-migration-review:
+  rc2-migration:
     if: github.ref == 'refs/heads/development/vrs-0.14.1-rc1'
     runs-on: windows-2025
-    timeout-minutes: 35
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [review, cpu]
     steps:
       - name: Preserve Git blob line endings
         run: git config --global core.autocrlf false
@@ -108,9 +112,9 @@ jobs:
         with:
           python-version: '3.13'
           architecture: x64
-      - name: Install actual review runtime in verified migrated candidate
+      - name: Install actual ${{ matrix.profile }} runtime in verified migrated candidate
         working-directory: worker
         env:
           VRS_RC1_SOURCE: ${{ github.workspace }}/immutable-rc1/worker
-          VRS_RC2_NATIVE_REVIEW: '1'
+          VRS_RC2_NATIVE_PROFILE: ${{ matrix.profile }}
         run: python -B -m unittest -v test_vrs_rc2_migration_fixture
