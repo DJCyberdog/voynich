@@ -42,6 +42,17 @@ def write_session(path,value):
             time.sleep(.05)
 
 
+def read_session(path):
+    # A Windows reader can also hit a transient sharing violation during an
+    # atomic session replacement. Retry the actual read, never invent a state.
+    deadline=time.monotonic()+3
+    while True:
+        try:return c.load(path)
+        except PermissionError:
+            if os.name!='nt' or time.monotonic()>=deadline:raise
+            time.sleep(.05)
+
+
 class Operations(Desktop):
     def runtime_mode(self):
         mode=super().runtime_mode();session=self.session()
@@ -129,7 +140,7 @@ class Operations(Desktop):
         import psutil
         p=safe(self.root,f'{BASE}/session.json')
         if not p.exists(): return dict(state='NOT_MANAGED')
-        s=c.load(p); require(type(s['pid']) is int and re.fullmatch('[0-9a-f]{32}',s['id']) is not None,'Invalid session')
+        s=read_session(p); require(type(s['pid']) is int and re.fullmatch('[0-9a-f]{32}',s['id']) is not None,'Invalid session')
         observation,rss=liveness(s['pid'],s['created'],psutil)
         state=session_state(s['state'],observation,safe(self.root,f'{BASE}/stop-{s["id"]}').exists())
         mode=s.get('evidence_mode','legacy')
