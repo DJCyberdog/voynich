@@ -21,6 +21,23 @@ class TestPlan(unittest.TestCase):
             for name,version in [('pillow','13.0.0'),('psutil','7.2.2'),('setuptools','84.1.0'),('PySide6_Essentials','6.11.3')]:wheel(name,version)
             with self.assertRaisesRegex(ValueError,'Qt candidate'):prepare(root,'review',r,w)
             wheel('shiboken6','6.11.3');result=prepare(root,'review',r,w);self.assertEqual(result['wheels'],5)
+    def test_compute_lock_requires_remediated_filelock(self):
+        for profile,torch in [('cpu','2.13.0+cpu'),('cuda','2.13.0+cu130')]:
+            with self.subTest(profile=profile), tempfile.TemporaryDirectory() as d:
+                root=Path(d).resolve();w=root/'input';w.mkdir();r=w/'python.zip'
+                with zipfile.ZipFile(r,'w') as z:z.writestr('python.exe',b'fixture')
+                def wheel(n,v):
+                    p=w/f'{n}-{v}-cp313-cp313-win_amd64.whl'
+                    with zipfile.ZipFile(p,'w') as z:z.writestr(f'{n}-{v}.dist-info/METADATA',f'Name: {n}\nVersion: {v}\n')
+                    return p
+                for n,v in [('pillow','13.0.0'),('psutil','7.2.2'),('setuptools','84.1.0'),('numpy','2.3.5'),('PyMuPDF','1.26.7'),('torch',torch)]:wheel(n,v)
+                with self.assertRaisesRegex(ValueError,'Core package pin mismatch'):prepare(root,profile,r,w)
+                old=wheel('filelock','4.2.4')
+                with self.assertRaisesRegex(ValueError,'Core package pin mismatch'):prepare(root,profile,r,w)
+                old.unlink();wheel('filelock','4.3.3')
+                result=prepare(root,profile,r,w)
+                self.assertEqual(result['wheels'],7)
+                plan(root,profile,result['plan'],result['sha256'])
     def test_foreign_or_mismatched_wheel(self):
         with tempfile.TemporaryDirectory() as d:
             for name in ('pillow-13.0.0-cp313-cp313-manylinux_x86_64.whl','pillow-13.0.0-cp313-cp313-win_amd64.whl'):
