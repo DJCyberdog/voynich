@@ -145,7 +145,7 @@ class CandidateFixture(unittest.TestCase):
                 self.assertEqual(portable.select_ui(app,state),'qt')
                 portable.verify_interpreter(app,profile)
                 smoke="import tkinter,PIL,psutil,PySide6,shiboken6; assert PIL.__version__=='13.0.0'; assert PySide6.__version__==shiboken6.__version__=='6.11.3'; print(tkinter.Tcl().eval('info patchlevel'))"
-                if profile=='cpu':smoke+="; import torch,numpy,fitz; assert torch.__version__=='2.13.0+cpu' and torch.version.cuda is None; assert numpy.__version__=='2.3.5'; assert fitz.VersionBind=='1.26.7'; assert torch.ones(4,device='cpu').sum().item()==4"
+                if profile=='cpu':smoke+="; import torch,numpy,fitz; import importlib.metadata as md; assert md.version('filelock')=='4.3.3'; assert torch.__version__=='2.13.0+cpu' and torch.version.cuda is None; assert numpy.__version__=='2.3.5'; assert fitz.VersionBind=='1.26.7'; assert torch.ones(4,device='cpu').sum().item()==4"
                 portable.invoke(app,[portable.exe(app,profile),'-s','-B','-c',smoke])
                 installed=migration.verify_installed(*args,state['sha256'])
                 self.assertEqual(installed['status'],'INSTALLED_STATE_VERIFIED')
