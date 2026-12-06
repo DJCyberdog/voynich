@@ -154,6 +154,38 @@ finally:
                 migration.verify_original(*original_args[:-1],restored)
             self.assertEqual(snap.scan(root,snap.LOCKS),baseline)
             self.assertEqual(migration.verify_prepared(*args),verified)
+            # Rehearse interrupted setup in a second disposable candidate,
+            # preserving its partial runtime and never touching the valid one.
+            interrupted=home/'interrupted';retry=home/'retry'
+            migration.prepare(*args[:-1],interrupted)
+            failed=interrupted/'app'
+            (failed/'runtime'/profile).mkdir(parents=True)
+            (failed/'runtime'/profile/'partial.exe').write_bytes(b'interrupted setup')
+            (failed/'temp').mkdir(exist_ok=True)
+            (failed/'temp'/'partial-download').write_bytes(b'partial')
+            retry_args=(*args[:-1],interrupted,retry)
+            private=failed/'workspace/review.json';saved=private.read_bytes()
+            private.write_bytes(b'new private decision')
+            with self.assertRaisesRegex(ValueError,'retained bytes changed'):
+                migration.restart_candidate(*retry_args)
+            self.assertFalse(retry.exists());private.write_bytes(saved)
+            unexpected=failed/'workspace/new-research.json';unexpected.write_bytes(b'new research')
+            with self.assertRaisesRegex(ValueError,'Unexpected interrupted candidate files'):
+                migration.restart_candidate(*retry_args)
+            self.assertFalse(retry.exists());unexpected.unlink()
+            portable.save(failed/'config/portable.json',dict(schema=1))
+            with self.assertRaisesRegex(ValueError,'Completed installation'):
+                migration.restart_candidate(*retry_args)
+            self.assertFalse(retry.exists());(failed/'config/portable.json').unlink()
+            interrupted_before=snap.scan(failed,snap.LOCKS)
+            restarted=migration.restart_candidate(*retry_args)
+            self.assertEqual(restarted['status'],'CANDIDATE_RESTARTED')
+            self.assertTrue(restarted['interrupted_preserved'])
+            self.assertFalse(restarted['execution_authorized'])
+            self.assertEqual(snap.scan(failed,snap.LOCKS),interrupted_before)
+            self.assertEqual(migration.verify_prepared(*args[:-1],retry),verified)
+            self.assertEqual(snap.scan(root,snap.LOCKS),baseline)
+            with self.assertRaises(ValueError):migration.restart_candidate(*retry_args)
             if native:
                 # The candidate is installed at its permanent test path. Never
                 # move a populated venv; interpreter and receipt bind that path.
