@@ -49,7 +49,7 @@ def fetch_wheels(profile, folder, root):
     if profile!='review':
         backend='cpu' if profile=='cpu' else 'cu130'
         get(['--no-deps','--index-url','https://download.pytorch.org/whl/'+backend,'torch==2.13.0+'+backend]); torch=list(folder.glob('torch-*.whl')); need(len(torch)==1,'Torch wheel cardinality')
-        req+=['numpy==2.3.5','PyMuPDF==1.26.7',str(torch[0])]
+        req+=['filelock==4.3.3','numpy==2.3.5','PyMuPDF==1.26.7',str(torch[0])]
     get(['--index-url','https://pypi.org/simple',*req])
 
 
