@@ -126,6 +126,35 @@ class OperationsTests(unittest.TestCase):
         with patch('vrs_operations.os.name','nt'),patch('vrs_operations.atomic_json',side_effect=PermissionError('persistent')),patch('vrs_operations.time.monotonic',side_effect=[0,4]):
             with self.assertRaises(PermissionError):write_session(p,value)
 
+    def test_bounded_session_read_retry(self):
+        from vrs_operations import read_session
+        p=self.root/'session-fixture.json'
+        value={'state':'STOPPED'}
+        with patch('vrs_operations.os.name','nt'),patch('vrs_operations.c.load',side_effect=[PermissionError('sharing violation'),value]) as read,patch('vrs_operations.time.sleep') as sleep:
+            self.assertEqual(read_session(p),value)
+            self.assertEqual(read.call_count,2);sleep.assert_called_once_with(.05)
+        with patch('vrs_operations.os.name','nt'),patch('vrs_operations.c.load',side_effect=PermissionError('persistent')) as read,patch('vrs_operations.time.monotonic',side_effect=[0,4]),patch('vrs_operations.time.sleep') as sleep:
+            with self.assertRaises(PermissionError):read_session(p)
+            read.assert_called_once_with(p);sleep.assert_not_called()
+        for platform,error in [('posix',PermissionError('denied')),('nt',ValueError('invalid session')),('nt',FileNotFoundError('missing'))]:
+            with self.subTest(platform=platform,error=type(error).__name__),patch('vrs_operations.os.name',platform),patch('vrs_operations.c.load',side_effect=error) as read,patch('vrs_operations.time.sleep') as sleep:
+                with self.assertRaises(type(error)):read_session(p)
+                read.assert_called_once_with(p);sleep.assert_not_called()
+
+    def test_session_reader_does_not_infer_stopped_from_failed_read(self):
+        import psutil
+        from vrs_desktop_api import atomic_json
+        from vrs_operations import BASE
+        p=self.root/BASE/'session.json'
+        value=dict(id='c'*32,pid=os.getpid(),created=psutil.Process().create_time(),state='STOPPED',limits=self.api.settings_ops())
+        atomic_json(p,value)
+        with patch('vrs_operations.read_session',side_effect=PermissionError('persistent')),patch('vrs_operations.liveness') as observe:
+            with self.assertRaises(PermissionError):self.api.session()
+            observe.assert_not_called()
+        with patch('vrs_operations.read_session',return_value=value) as read,patch('vrs_operations.liveness',return_value=('ACTIVE',None)):
+            self.assertEqual(self.api.session()['state'],'STOP_REQUESTED')
+            read.assert_called_once_with(p)
+
     def test_resource_ceiling_pauses_and_resume(self):
         run=self.f.app.register(self.f.m); self.api.save_ops(dict(cpu_threads=1,ram_mib=1,disk_mib=0))
         try:
