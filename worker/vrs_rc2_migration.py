@@ -161,12 +161,55 @@ def prepare(snapshot,approved,bundle,bundle_sha,target_sha,out):
     return report
 
 
+def restart_candidate(snapshot,approved,bundle,bundle_sha,target_sha,interrupted,destination):
+    """Create a fresh candidate after interrupted setup, preserving the old one.
+
+    No deletion, rename, repair or execution of the interrupted runtime. Refuse
+    completed installations and any changed retained data. The original RC1
+    must still match the approved snapshot. Caller must close unmanaged writers.
+    """
+    import vrs_rc_snapshot as snap
+    import vrs_source_update as source
+    from vrs_portable import local,load
+    snapshot,manifest,new,subset,report=migration_plan(snapshot,approved,bundle,bundle_sha,target_sha)
+    interrupted=snap.existing_directory(interrupted)
+    app=candidate_app(snapshot,interrupted,report)
+    original=snap.existing_directory(Path(load(local(snapshot/'payload','config/portable.json'))['root']))
+    need(not interrupted.is_relative_to(original) and not original.is_relative_to(interrupted),'Interrupted candidate must be separate from original')
+    destination=snap.destination(destination,snapshot)
+    for existing in (interrupted,original):
+        need(not destination.is_relative_to(existing) and not existing.is_relative_to(destination),'Restart destination must be separate')
+    expected=expected_inventory(new,subset)
+    with snap.stopped(original),snap.stopped(app):
+        need(snap.scan(original,snap.LOCKS)==manifest['inventory'],'original changed since snapshot')
+        need(snap.preflight(original)==manifest['ledger_logical_sha256'],'original ledger mismatch')
+        need(not local(app,'config/portable.json').exists(),'Completed installation requires separate rollback policy')
+        actual=snap.scan(app,snap.LOCKS)
+        need(all(actual['files'].get(n)==v for n,v in expected['files'].items()),'interrupted candidate retained bytes changed')
+        need(set(expected['dirs'])<=set(actual['dirs']),'interrupted candidate retained directory missing')
+        need(source.installed(app)[0]==new,'target source verification failed')
+        need(snap.preflight(app)==manifest['ledger_logical_sha256'],'candidate ledger mismatch')
+        # Never silently discard new files outside known setup-generated paths.
+        # They may contain post-migration research or private operator changes.
+        generated={'config/bootstrap-origin.json',f"config/install-{report['profile']}.json",'workspace/auto-setup.lock'}
+        trees=GENERATED_TREES+('temp','cache/pip','cache/hf','cache/torch','cache/xdg','cache/cuda','cache/matplotlib','cache/triton','cache/inductor','cache/numba','cache/uv')
+        def allowed(n):
+            return n in generated or any(n==p or n.startswith(p+'/') for p in trees)
+        need(all(allowed(n) for n in actual['files'].keys()-expected['files'].keys()),'Unexpected interrupted candidate files; preserve for manual review')
+        # The new destination is independent; prepare performs its own verified
+        # copy and removes only its own incomplete output on handled failure.
+        result=prepare(snapshot,approved,bundle,bundle_sha,target_sha,destination)
+        need(snap.scan(app,snap.LOCKS)==actual,'Interrupted candidate changed during restart')
+        need(snap.scan(original,snap.LOCKS)==manifest['inventory'],'Original changed during restart')
+    return dict(result,status='CANDIDATE_RESTARTED',interrupted_preserved=True)
+
+
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('snapshot',type=Path);p.add_argument('bundle',type=Path);p.add_argument('destination',type=Path);p.add_argument('--snapshot-sha256',required=True);p.add_argument('--bundle-sha256',required=True);p.add_argument('--target-sha256',required=True);p.add_argument('--private-local',required=True,action='store_true');modes=p.add_mutually_exclusive_group();modes.add_argument('--verify-prepared',action='store_true');modes.add_argument('--verify-original',action='store_true');modes.add_argument('--verify-installed',action='store_true');p.add_argument('--installed-plan-sha256');a=p.parse_args()
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('snapshot',type=Path);p.add_argument('bundle',type=Path);p.add_argument('destination',type=Path);p.add_argument('--snapshot-sha256',required=True);p.add_argument('--bundle-sha256',required=True);p.add_argument('--target-sha256',required=True);p.add_argument('--private-local',required=True,action='store_true');modes=p.add_mutually_exclusive_group();modes.add_argument('--verify-prepared',action='store_true');modes.add_argument('--verify-original',action='store_true');modes.add_argument('--verify-installed',action='store_true');modes.add_argument('--restart-candidate',type=Path,metavar='INTERRUPTED');p.add_argument('--installed-plan-sha256');a=p.parse_args()
     action=verify_original if a.verify_original else verify_prepared if a.verify_prepared else prepare
     if a.verify_installed != bool(a.installed_plan_sha256):p.error('--installed-plan-sha256 is required only with --verify-installed')
     args=(a.snapshot,a.snapshot_sha256,a.bundle,a.bundle_sha256,a.target_sha256,a.destination)
-    result=verify_installed(*args,a.installed_plan_sha256) if a.verify_installed else action(*args)
+    result=restart_candidate(*args[:-1],a.restart_candidate,args[-1]) if a.restart_candidate else verify_installed(*args,a.installed_plan_sha256) if a.verify_installed else action(*args)
     print(json.dumps(result,sort_keys=True))
 
 if __name__=='__main__':main()
