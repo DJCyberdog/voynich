@@ -179,6 +179,13 @@ def prepare(snapshot,approved,bundle,bundle_sha,target_sha,out):
     snapshot,manifest,new,subset,report=migration_plan(snapshot,approved,bundle,bundle_sha,target_sha)
     out=snap.destination(out,snapshot)
     payload=local(snapshot,'payload')
+    # Never create a candidate inside the live RC1 tree (including caches).
+    # The snapshot receipt identifies the original even when it is offline.
+    from vrs_portable import load
+    original=Path(load(local(payload,'config/portable.json'))['root'])
+    need(original.is_absolute(),'original installed root must be absolute')
+    original=original.resolve()
+    need(not out.is_relative_to(original) and not original.is_relative_to(out),'Candidate destination must be separate from original')
     need(shutil.disk_usage(out.parent).free>=subset['bytes']+sum(map(len,new.values()))+1024**2,'insufficient candidate storage')
     snap.private_directory(out)
     try:
