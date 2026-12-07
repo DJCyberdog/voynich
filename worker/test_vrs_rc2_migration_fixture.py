@@ -84,6 +84,11 @@ finally:
             snapshot=home/'snapshot';approved=snap.snapshot(root,snapshot)['manifest_sha256']
             baseline=snap.scan(root,snap.LOCKS)
             target=hashlib.sha256(new[source.MANIFEST]).hexdigest()
+            nested=root/'workspace'/'nested-candidate'
+            with self.assertRaisesRegex(ValueError,'Candidate destination must be separate from original'):
+                migration.prepare(snapshot,approved,archive,digest(archive),target,nested)
+            self.assertFalse(nested.exists())
+            self.assertEqual(snap.scan(root,snap.LOCKS),baseline)
             out=home/'candidate';report=migration.prepare(snapshot,approved,archive,digest(archive),target,out)
             self.assertEqual(report['status'],'CANDIDATE_PREPARED');self.assertFalse(report['execution_authorized']);self.assertTrue(report['setup_required'])
             self.assertEqual(source.installed(out/'app')[0],new)
