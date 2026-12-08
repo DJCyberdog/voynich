@@ -99,6 +99,17 @@ def verify_prepared(snapshot,approved,bundle,bundle_sha,target_sha,out):
     return dict(report,status='CANDIDATE_VERIFIED')
 
 
+def verify_generated_additions(actual,expected,profile,installed=False):
+    """Reject unclassified additions without modifying candidate data."""
+    generated={'config/bootstrap-origin.json',f'config/install-{profile}.json','workspace/auto-setup.lock'}
+    if installed:
+        generated.add('config/portable.json')
+    trees=GENERATED_TREES+('temp','cache/pip','cache/hf','cache/torch','cache/xdg','cache/cuda','cache/matplotlib','cache/triton','cache/inductor','cache/numba','cache/uv')
+    def allowed(n):
+        return n in generated or any(n==p or n.startswith(p+'/') for p in trees)
+    need(all(allowed(n) for n in actual['files'].keys()-expected['files'].keys()),'Unexpected candidate files; preserve for manual review')
+
+
 def installed_locked(app,manifest,new,subset,report,plan_sha):
     """Validate installed state with the caller holding the stopped-app locks."""
     import vrs_rc_snapshot as snap
@@ -115,6 +126,7 @@ def installed_locked(app,manifest,new,subset,report,plan_sha):
     actual=snap.scan(app,snap.LOCKS)
     need(all(actual['files'].get(n)==v for n,v in expected['files'].items()),'installed candidate retained bytes changed')
     need(set(expected['dirs'])<=set(actual['dirs']),'installed candidate retained directory missing')
+    verify_generated_additions(actual,expected,profile,installed=True)
     need(source.installed(app)[0]==new,'target source verification failed')
     need(snap.preflight(app)==manifest['ledger_logical_sha256'],'candidate ledger mismatch')
     return actual
@@ -230,11 +242,7 @@ def restart_candidate(snapshot,approved,bundle,bundle_sha,target_sha,interrupted
         need(snap.preflight(app)==manifest['ledger_logical_sha256'],'candidate ledger mismatch')
         # Never silently discard new files outside known setup-generated paths.
         # They may contain post-migration research or private operator changes.
-        generated={'config/bootstrap-origin.json',f"config/install-{report['profile']}.json",'workspace/auto-setup.lock'}
-        trees=GENERATED_TREES+('temp','cache/pip','cache/hf','cache/torch','cache/xdg','cache/cuda','cache/matplotlib','cache/triton','cache/inductor','cache/numba','cache/uv')
-        def allowed(n):
-            return n in generated or any(n==p or n.startswith(p+'/') for p in trees)
-        need(all(allowed(n) for n in actual['files'].keys()-expected['files'].keys()),'Unexpected interrupted candidate files; preserve for manual review')
+        verify_generated_additions(actual,expected,report['profile'])
         # The new destination is independent; prepare performs its own verified
         # copy and removes only its own incomplete output on handled failure.
         result=prepare(snapshot,approved,bundle,bundle_sha,target_sha,destination)
