@@ -213,7 +213,7 @@
     "vrs_rc1_catalog.py": "db19c8e17aa6ecb03f4cbd64fa11136cf6305c63",
     "vrs_rc1_intake.py": "e5645305733b88f3f143398563765d9149ec9c1a",
     "vrs_rc1_trial.py": "4f13824a345af62093362fb1a6496b03def3ee5d",
-    "vrs_rc2_migration.py": "ba0945e45898e4e3657f61976b29cdb09d105730",
+    "vrs_rc2_migration.py": "4e46747636cfcda49432cffcff45eab1dd87ce7f",
     "vrs_rc2_patch_acceptance.py": "bcb7c674f25f4c0690be1faef456967f2c64c0cd",
     "vrs_rc_cross_version.py": "f5c918a75e46715483fca52451c92d0f378cfd62",
     "vrs_rc_preflight.py": "e09c4f77e4b7455a8e7bb01a9bc1f2d16372c119",
