@@ -175,9 +175,11 @@ finally:
                 migration.restart_candidate(*retry_args)
             self.assertFalse(retry.exists());private.write_bytes(saved)
             unexpected=failed/'workspace/new-research.json';unexpected.write_bytes(b'new research')
-            with self.assertRaisesRegex(ValueError,'Unexpected interrupted candidate files'):
+            with self.assertRaisesRegex(ValueError,'Unexpected candidate files; preserve for manual review'):
                 migration.restart_candidate(*retry_args)
-            self.assertFalse(retry.exists());unexpected.unlink()
+            self.assertFalse(retry.exists())
+            self.assertEqual(unexpected.read_bytes(),b'new research')
+            unexpected.unlink()
             portable.save(failed/'config/portable.json',dict(schema=1))
             with self.assertRaisesRegex(ValueError,'Completed installation'):
                 migration.restart_candidate(*retry_args)
@@ -237,6 +239,11 @@ finally:
                 with self.assertRaisesRegex(ValueError,'retained bytes changed'):
                     migration.verify_installed(*args,state['sha256'])
                 changed.write_bytes(original_bytes)
+                unexpected=app/'workspace/new-research.json';unexpected.write_bytes(b'new research')
+                with self.assertRaisesRegex(ValueError,'Unexpected candidate files; preserve for manual review'):
+                    migration.verify_installed(*args,state['sha256'])
+                self.assertEqual(unexpected.read_bytes(),b'new research')
+                unexpected.unlink()
                 self.assertEqual(migration.verify_installed(*args,state['sha256']),installed)
                 handoff=migration.verify_handoff(*args,state['sha256'])
                 self.assertEqual(handoff['status'],'HANDOFF_STATE_VERIFIED')
