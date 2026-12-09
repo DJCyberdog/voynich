@@ -198,6 +198,31 @@ def active(root):
     p=local(root,'config/portable.json'); need(p.exists(),'Run Setup first'); s=load(p); need(s['profile'] in PROFILES and s['root']==str(root) and exe(root,s['profile']).is_file(),'Environment moved or missing; run Repair'); return s
 
 
+def require_migration_handoff(root):
+    """Managed launch gate; read-only, not a sandbox or execution approval."""
+    root=Path(root).resolve(strict=True)
+    marker=local(root,'config/rc2-handoff.json')
+    outer=local(root.parent,'candidate.json') if root.name=='app' else None
+    if not marker.exists() and (outer is None or not outer.exists()):return
+    need(outer is not None and outer.is_file() and marker.is_file(),'Migration receipt missing')
+    need(marker.stat().st_nlink==outer.stat().st_nlink==1,'Migration receipt link refused')
+    need(marker.stat().st_size==outer.stat().st_size and marker.stat().st_size<=2*1024**2 and digest(marker)==digest(outer),'Migration receipt mismatch')
+    report=load(marker)
+    need(type(report) is dict and report.get('schema')==1 and report.get('status')=='CANDIDATE_PREPARED' and report.get('execution_authorized') is False,'Invalid migration receipt')
+    for key in ('original_receipt_sha256','target_manifest_sha256','snapshot_sha256','bundle_sha256'):
+        need(isinstance(report.get(key),str) and HEX.fullmatch(report[key]),'Invalid migration receipt digest')
+    need(digest(local(root,'portable_sources.json'))==report['target_manifest_sha256'],'Migration target manifest changed')
+    need(isinstance(report.get('original_root'),str),'Invalid original root')
+    original=Path(report['original_root'])
+    need(original.is_absolute() and original.is_dir(),'Original installation unavailable; managed launch refused')
+    for path in (original,*original.parents):
+        st=path.lstat();need(not stat.S_ISLNK(st.st_mode) and not getattr(st,'st_file_attributes',0)&1024,'Original path link refused')
+    need(str(original.resolve(strict=True))==report['original_root'] and not root.is_relative_to(original) and not original.is_relative_to(root),'Invalid original root')
+    retired=local(original,'config/portable.rc1-retired.json')
+    need(not local(original,'config/portable.json').exists() and retired.is_file(),'Original RC1 receipt must be retired before managed launch')
+    need(retired.stat().st_nlink==1 and digest(retired)==report['original_receipt_sha256'],'Retired RC1 receipt mismatch')
+
+
 def invoke(root,args,slots=(),**kw):
     env=environment(root)
     if slots:
@@ -292,6 +317,10 @@ def worker_stopped(root):
 def main():
     p=argparse.ArgumentParser(description=__doc__); p.add_argument('action',choices=('probe','setup','repair','update','start','stop','diagnostics','logs','repository','collaboration','learning','modules','secret-set','secret-delete')); p.add_argument('--root',type=Path,default=Path(__file__).resolve().parent); p.add_argument('--profile',choices=('auto',*PROFILES),default='auto'); p.add_argument('--ui',choices=('auto','tk','qt'),default='auto'); p.add_argument('--plan'); p.add_argument('--approve'); p.add_argument('--online',action='store_true'); p.add_argument('--source',type=Path); p.add_argument('--recover-source',action='store_true'); p.add_argument('--slot',action='append',default=[]); a,extra=p.parse_known_args(); need(not extra or a.action in ('repository','collaboration','learning','modules') and extra[0]=='--','Unexpected arguments'); extra=extra[1:]; root=a.root.resolve(strict=True)
     need(a.ui=='auto' or a.action=='start','UI option requires start')
+    if a.action in ('start','repository','collaboration','learning','modules'):
+        try:require_migration_handoff(root)
+        except (ValueError,OSError,TypeError,KeyError) as e:
+            print('VRS migration handoff refused: '+str(e),file=sys.stderr);return 1
     environment(root)
     from vrs_portable_logs import event, export
     event(root,'setup' if a.action in ('setup','repair','update') else 'application','INFO','COMMAND_START',action=a.action)
@@ -328,12 +357,16 @@ def main():
             module={'repository':'github','collaboration':'security','learning':'learning','modules':'modules'}[a.action]
             need(not a.slot or a.action in ('repository','collaboration') and all(x.startswith('VRS_GITHUB_TOKEN_' if a.action=='repository' else 'VRS_REVIEW_KEY_') for x in a.slot),'Credential scope refused')
             event(root,module,'INFO','MODULE_START',action=a.action)
-            with exclusive(root):invoke(root,[vp,'-s',local(root,names[a.action]),root,*extra],slots=a.slot)
+            with exclusive(root):
+                require_migration_handoff(root)
+                invoke(root,[vp,'-s',local(root,names[a.action]),root,*extra],slots=a.slot)
             event(root,module,'INFO','MODULE_OK',action=a.action)
         else:
             s=active(root); vp=exe(root,s['profile'])
             if a.action=='start':
-                with exclusive(root):invoke(root,[vp,'-s',local(root,'vrs_portable_ui.py'),root,a.action,a.ui])
+                with exclusive(root):
+                    require_migration_handoff(root)
+                    invoke(root,[vp,'-s',local(root,'vrs_portable_ui.py'),root,a.action,a.ui])
             else:invoke(root,[vp,'-s',local(root,'vrs_portable_ui.py'),root,a.action])
         event(root,'application','INFO','COMMAND_OK',action=a.action)
     except Exception as e:
