@@ -375,6 +375,43 @@ finally:
                     with self.assertRaises(ValueError):migration.restore_original_path(*rollback_args)
                 finally:
                     if not root.exists():offline.rename(root)
+                # Re-enter the cutover, then simulate productive private-state
+                # changes. This is not a real RC2 scientific processing run.
+                migration.original_launch_receipt(*transition)
+                changed=app/'workspace/review.json'
+                changed.write_bytes(b'new post-activation research')
+                added=app/'workspace/new-research.json'
+                added.write_bytes(b'new independent evidence')
+                with self.assertRaisesRegex(ValueError,'retained bytes changed'):
+                    migration.original_launch_receipt(*transition,reinstate=True)
+                self.assertFalse(old_receipt.exists())
+                used=home/'used-candidate-snapshot'
+                used_approved=snap.snapshot(app,used)['manifest_sha256']
+                used_args=(*args,state['sha256'],None)
+                def rollback(approval=used_approved):
+                    return migration.original_launch_receipt(*used_args,reinstate=True,used_snapshot=used,used_approved=approval)
+                with self.assertRaisesRegex(ValueError,'Snapshot manifest approval mismatch'):
+                    rollback('0'*64)
+                self.assertFalse(old_receipt.exists())
+                changed.write_bytes(b'newer unsaved snapshot state')
+                with self.assertRaisesRegex(ValueError,'Used candidate changed since approved snapshot'):
+                    rollback()
+                self.assertFalse(old_receipt.exists())
+                changed.write_bytes(b'new post-activation research')
+                with portable.exclusive(app):
+                    with self.assertRaisesRegex(ValueError,'Portable launcher busy'):rollback()
+                used_result=rollback()
+                self.assertEqual(used_result['status'],'ORIGINAL_REINSTATED_USED_CANDIDATE_PRESERVED')
+                self.assertFalse(used_result['research_merged'])
+                self.assertFalse(used_result['execution_authorized'])
+                self.assertEqual(used_result['used_candidate_snapshot_sha256'],used_approved)
+                self.assertEqual(snap.scan(root,snap.LOCKS),baseline)
+                self.assertEqual(snap.scan(app,snap.LOCKS),snap.verify(used,used_approved)['inventory'])
+                self.assertEqual(changed.read_bytes(),b'new post-activation research')
+                self.assertEqual(added.read_bytes(),b'new independent evidence')
+                self.assertEqual((used/'payload/workspace/review.json').read_bytes(),changed.read_bytes())
+                self.assertEqual((used/'payload/workspace/new-research.json').read_bytes(),added.read_bytes())
+                with self.assertRaisesRegex(ValueError,'must be retired'):portable.require_migration_handoff(app)
             print(json.dumps(dict(status='PASS',counts=report['counts'],empty_sqlite_ledger_preserved=not historical,historical_rc1_review_ledger_preserved=historical,decision_revisions=2 if historical else 0,original_verified=True,separate_rollback_rehearsed=True,native_installation=native,installed_profile=profile if native else None,activation=False)),flush=True)
 
 if __name__=='__main__':unittest.main()
