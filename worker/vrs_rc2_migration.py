@@ -300,13 +300,64 @@ def restore_original_path(snapshot,approved,bundle,bundle_sha,target_sha,out,pla
                 runtime_execution_verified=False,setup_required=False)
 
 
+def original_launch_receipt(snapshot,approved,bundle,bundle_sha,target_sha,out,plan_sha,inventory_sha,*,reinstate=False):
+    """Retire/reinstate the old managed launcher receipt, not the old runtime.
+
+    Both roots must be quiescent, including unmanaged processes. Only the exact
+    original receipt is renamed. This does not block explicit setup or direct
+    entry points, nor does it authorize candidate execution or merge research.
+    """
+    import vrs_rc_snapshot as snap
+    from vrs_portable import local,load,HEX,active
+    need(os.name=='nt','Launch receipt transition requires native Windows')
+    need(isinstance(inventory_sha,str) and HEX.fullmatch(inventory_sha),'Exact candidate inventory digest required')
+    snapshot,manifest,new,subset,report=migration_plan(snapshot,approved,bundle,bundle_sha,target_sha)
+    out=snap.existing_directory(out)
+    app=candidate_app(snapshot,out,report)
+    old_state=load(local(snapshot/'payload','config/portable.json'))
+    root=snap.existing_directory(Path(old_state['root']))
+    need(str(root)==old_state['root'],'original installed root mismatch')
+    for other in (snapshot,out):
+        need(not root.is_relative_to(other) and not other.is_relative_to(root),'Original and candidate paths must be separate')
+    live='config/portable.json';retired='config/portable.rc1-retired.json'
+    baseline=manifest['inventory']
+    need(retired.casefold() not in {n.casefold() for n in (*baseline['files'],*baseline['dirs'])},'Reserved retired receipt path collision')
+    retired_inventory=dict(baseline,files=dict(baseline['files']))
+    retired_inventory['files'][retired]=retired_inventory['files'].pop(live)
+    before,after=(retired_inventory,baseline) if reinstate else (baseline,retired_inventory)
+    src,dst=(retired,live) if reinstate else (live,retired)
+    with snap.stopped(root),snap.stopped(app):
+        need(snap.scan(root,snap.LOCKS)==before,'Original launch receipt state or inventory mismatch')
+        need(snap.preflight(root)==manifest['ledger_logical_sha256'],'original ledger mismatch')
+        actual=installed_locked(app,manifest,new,subset,report,plan_sha)
+        need(hashlib.sha256(snap.encode(actual)).hexdigest()==inventory_sha,'candidate changed since approved handoff')
+        if not reinstate:need(active(root)==old_state,'original installed receipt mismatch')
+        need(snap.verify(snapshot,approved)==manifest,'snapshot changed')
+        need(snap.scan(root,snap.LOCKS)==before,'original changed during receipt transition')
+        need(snap.scan(app,snap.LOCKS)==actual,'candidate changed during receipt transition')
+        source_path=local(root,src);destination_path=local(root,dst)
+        need(source_path.is_file() and not destination_path.exists(),'Launch receipt transition collision')
+        # A Windows rename within config is non-replacing. The existing receipt
+        # itself is the durable state; no intermediate journal or copied receipt.
+        source_path.rename(destination_path)
+        need(snap.scan(root,snap.LOCKS)==after,'Original receipt transition inventory mismatch')
+        need(snap.preflight(root)==manifest['ledger_logical_sha256'],'original ledger mismatch')
+        need(snap.scan(app,snap.LOCKS)==actual,'candidate changed during receipt transition')
+        if reinstate:need(active(root)==old_state,'reinstated original receipt mismatch')
+        else:need(not local(root,live).exists(),'Original launch receipt still present')
+    return dict(report,status='ORIGINAL_LAUNCH_RECEIPT_REINSTATED' if reinstate else 'ORIGINAL_LAUNCH_RECEIPT_RETIRED',
+                original_root=str(root),candidate_root=str(app),candidate_inventory_sha256=inventory_sha,
+                original_managed_receipt_present=reinstate,runtime_execution_verified=False,
+                setup_required=False,locks_released=True)
+
+
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('snapshot',type=Path);p.add_argument('bundle',type=Path);p.add_argument('destination',type=Path);p.add_argument('--snapshot-sha256',required=True);p.add_argument('--bundle-sha256',required=True);p.add_argument('--target-sha256',required=True);p.add_argument('--private-local',required=True,action='store_true');modes=p.add_mutually_exclusive_group();modes.add_argument('--verify-prepared',action='store_true');modes.add_argument('--verify-original',action='store_true');modes.add_argument('--verify-installed',action='store_true');modes.add_argument('--verify-handoff',action='store_true');modes.add_argument('--restart-candidate',type=Path,metavar='INTERRUPTED');modes.add_argument('--restore-original-from',type=Path,metavar='CANDIDATE');p.add_argument('--candidate-inventory-sha256');p.add_argument('--installed-plan-sha256');a=p.parse_args()
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('snapshot',type=Path);p.add_argument('bundle',type=Path);p.add_argument('destination',type=Path);p.add_argument('--snapshot-sha256',required=True);p.add_argument('--bundle-sha256',required=True);p.add_argument('--target-sha256',required=True);p.add_argument('--private-local',required=True,action='store_true');modes=p.add_mutually_exclusive_group();modes.add_argument('--verify-prepared',action='store_true');modes.add_argument('--verify-original',action='store_true');modes.add_argument('--verify-installed',action='store_true');modes.add_argument('--verify-handoff',action='store_true');modes.add_argument('--restart-candidate',type=Path,metavar='INTERRUPTED');modes.add_argument('--restore-original-from',type=Path,metavar='CANDIDATE');modes.add_argument('--retire-original',action='store_true');modes.add_argument('--reinstate-original',action='store_true');p.add_argument('--candidate-inventory-sha256');p.add_argument('--installed-plan-sha256');a=p.parse_args()
     action=verify_original if a.verify_original else verify_prepared if a.verify_prepared else prepare
-    if bool(a.verify_installed or a.verify_handoff or a.restore_original_from) != bool(a.installed_plan_sha256):p.error('--installed-plan-sha256 is required only for installed verification, handoff or original-path restoration')
-    if bool(a.restore_original_from)!=bool(a.candidate_inventory_sha256):p.error('--candidate-inventory-sha256 is required only with --restore-original-from')
+    if bool(a.verify_installed or a.verify_handoff or a.restore_original_from or a.retire_original or a.reinstate_original) != bool(a.installed_plan_sha256):p.error('--installed-plan-sha256 is required only for installed verification, handoff or original-path restoration')
+    if bool(a.restore_original_from or a.retire_original or a.reinstate_original)!=bool(a.candidate_inventory_sha256):p.error('--candidate-inventory-sha256 is required only with restore or receipt transition')
     args=(a.snapshot,a.snapshot_sha256,a.bundle,a.bundle_sha256,a.target_sha256,a.destination)
-    result=restore_original_path(*args[:-1],a.restore_original_from,a.installed_plan_sha256,a.candidate_inventory_sha256,args[-1]) if a.restore_original_from else restart_candidate(*args[:-1],a.restart_candidate,args[-1]) if a.restart_candidate else verify_handoff(*args,a.installed_plan_sha256) if a.verify_handoff else verify_installed(*args,a.installed_plan_sha256) if a.verify_installed else action(*args)
+    result=original_launch_receipt(*args,a.installed_plan_sha256,a.candidate_inventory_sha256,reinstate=a.reinstate_original) if (a.retire_original or a.reinstate_original) else restore_original_path(*args[:-1],a.restore_original_from,a.installed_plan_sha256,a.candidate_inventory_sha256,args[-1]) if a.restore_original_from else restart_candidate(*args[:-1],a.restart_candidate,args[-1]) if a.restart_candidate else verify_handoff(*args,a.installed_plan_sha256) if a.verify_handoff else verify_installed(*args,a.installed_plan_sha256) if a.verify_installed else action(*args)
     print(json.dumps(result,sort_keys=True))
 
 if __name__=='__main__':main()
