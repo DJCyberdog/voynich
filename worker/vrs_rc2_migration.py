@@ -29,7 +29,10 @@ def layout(inventory,old_sources,new_sources,profile):
     need(not any(n.casefold().startswith('config/install-') and n.casefold().endswith('.json') and n.casefold() not in generated for n in files),'multiple install plans require explicit migration')
     need(not any(n.casefold() in ('workspace/source-update/journal.json','workspace/source-update/rc2-receipt.json') for n in files),'pending or prior RC2 source transaction')
     reserved='config/rc2-handoff.json'
-    need(not any(n.casefold()==reserved or n.casefold().startswith(reserved+'/') for n in set(files)|set(dirs)|old|new),'Reserved migration receipt path collision')
+    def reserved_path(n):
+        n=n.casefold()
+        return n==reserved or n.startswith(reserved+'/') or n.startswith('config/portable.rc1-retired')
+    need(not any(reserved_path(n) for n in set(files)|set(dirs)|old|new),'Reserved migration receipt path collision')
     excluded={n for n in files if n in old or n.casefold() in generated or tree(n)}
     kept={n:v for n,v in files.items() if n not in excluded}
     kept_dirs=[n for n in dirs if not tree(n)]
@@ -334,7 +337,8 @@ def original_launch_receipt(snapshot,approved,bundle,bundle_sha,target_sha,out,p
         used_snapshot=snap.existing_directory(used_snapshot)
         for other in (root,snapshot,out):
             need(not used_snapshot.is_relative_to(other) and not other.is_relative_to(used_snapshot),'Used-candidate snapshot must be separate')
-    live='config/portable.json';retired='config/portable.rc1-retired.json'
+    from vrs_portable import retired_receipt_name
+    live='config/portable.json';retired=retired_receipt_name(app)
     baseline=manifest['inventory']
     need(retired.casefold() not in {n.casefold() for n in (*baseline['files'],*baseline['dirs'])},'Reserved retired receipt path collision')
     retired_inventory=dict(baseline,files=dict(baseline['files']))
