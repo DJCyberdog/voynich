@@ -275,6 +275,46 @@ finally:
                 self.assertEqual(snap.scan(root,snap.LOCKS),baseline)
                 self.assertEqual(snap.verify(snapshot,approved)['inventory'],baseline)
                 self.assertEqual(snap.scan(restored),baseline)
+                # Rehearse exact old-path restoration with a simulated offline
+                # RC1 installation. Do not move the installed RC2 venv.
+                rollback_args=(*args,state['sha256'],handoff['candidate_inventory_sha256'],root)
+                with self.assertRaises(ValueError):migration.restore_original_path(*rollback_args)
+                self.assertEqual(snap.scan(root,snap.LOCKS),baseline)
+                offline=home/'offline-rc1'
+                root.rename(offline)
+                try:
+                    with self.assertRaisesRegex(ValueError,'original installed root mismatch'):
+                        migration.restore_original_path(*rollback_args[:-1],home/'wrong-restore-root')
+                    self.assertFalse((home/'wrong-restore-root').exists())
+                    with self.assertRaisesRegex(ValueError,'candidate changed since approved handoff'):
+                        migration.restore_original_path(*rollback_args[:-2],'0'*64,root)
+                    self.assertFalse(root.exists())
+                    changed=app/'workspace/review.json';saved=changed.read_bytes()
+                    changed.write_bytes(b'new review after handoff')
+                    with self.assertRaisesRegex(ValueError,'retained bytes changed'):
+                        migration.restore_original_path(*rollback_args)
+                    self.assertFalse(root.exists());changed.write_bytes(saved)
+                    # A generated-file change is also rejected by the full
+                    # handoff fingerprint, even though its path is allowed.
+                    extra=app/'temp'/'changed-after-handoff'
+                    extra.write_bytes(b'new bytes')
+                    with self.assertRaisesRegex(ValueError,'candidate changed since approved handoff'):
+                        migration.restore_original_path(*rollback_args)
+                    self.assertFalse(root.exists());extra.unlink()
+                    result=migration.restore_original_path(*rollback_args)
+                    self.assertEqual(result['status'],'ORIGINAL_PATH_RESTORED')
+                    self.assertTrue(result['candidate_preserved'])
+                    self.assertFalse(result['execution_authorized'])
+                    self.assertFalse(result['runtime_execution_verified'])
+                    self.assertEqual(snap.scan(root),baseline)
+                    self.assertEqual(snap.scan(offline,snap.LOCKS),baseline)
+                    self.assertEqual(source.installed(root)[0],old)
+                    self.assertEqual(snap.preflight(root),logical)
+                    self.assertEqual(portable.active(root)['root'],str(root))
+                    self.assertEqual(migration.verify_handoff(*args,state['sha256']),handoff)
+                    with self.assertRaises(ValueError):migration.restore_original_path(*rollback_args)
+                finally:
+                    if not root.exists():offline.rename(root)
             print(json.dumps(dict(status='PASS',counts=report['counts'],empty_sqlite_ledger_preserved=not historical,historical_rc1_review_ledger_preserved=historical,decision_revisions=2 if historical else 0,original_verified=True,separate_rollback_rehearsed=True,native_installation=native,installed_profile=profile if native else None,activation=False)),flush=True)
 
 if __name__=='__main__':unittest.main()
