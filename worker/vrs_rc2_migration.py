@@ -28,6 +28,8 @@ def layout(inventory,old_sources,new_sources,profile):
     need(not any(tree(n) or n.casefold() in generated for n in old|new),'managed source in generated state')
     need(not any(n.casefold().startswith('config/install-') and n.casefold().endswith('.json') and n.casefold() not in generated for n in files),'multiple install plans require explicit migration')
     need(not any(n.casefold() in ('workspace/source-update/journal.json','workspace/source-update/rc2-receipt.json') for n in files),'pending or prior RC2 source transaction')
+    reserved='config/rc2-handoff.json'
+    need(not any(n.casefold()==reserved or n.casefold().startswith(reserved+'/') for n in set(files)|set(dirs)|old|new),'Reserved migration receipt path collision')
     excluded={n for n in files if n in old or n.casefold() in generated or tree(n)}
     kept={n:v for n,v in files.items() if n not in excluded}
     kept_dirs=[n for n in dirs if not tree(n)]
@@ -56,25 +58,27 @@ def migration_plan(snapshot,approved,bundle,bundle_sha,target_sha):
     profile=state['profile'];rel=f'config/install-{profile}.json'
     need(state['plan']==rel and digest(local(payload,rel))==state['sha256'],'old plan receipt mismatch')
     subset,counts=layout(manifest['inventory'],old,new,profile)
-    report=dict(schema=1,status='CANDIDATE_PREPARED',profile=profile,snapshot_sha256=approved,target_manifest_sha256=target_sha,bundle_sha256=bundle_sha,ledger_logical_sha256=manifest['ledger_logical_sha256'],counts=counts,execution_authorized=False,setup_required=True,activation_performed=False)
+    need(isinstance(state['root'],str) and Path(state['root']).is_absolute(),'original installed root must be absolute')
+    report=dict(schema=1,status='CANDIDATE_PREPARED',original_root=state['root'],original_receipt_sha256=digest(local(payload,'config/portable.json')),profile=profile,snapshot_sha256=approved,target_manifest_sha256=target_sha,bundle_sha256=bundle_sha,ledger_logical_sha256=manifest['ledger_logical_sha256'],counts=counts,execution_authorized=False,setup_required=True,activation_performed=False)
     return snapshot,manifest,new,subset,report
 
 
-def expected_inventory(new,subset):
+def expected_inventory(new,subset,report):
+    import vrs_rc_snapshot as snap
     expected_files=dict(subset['files'])
     expected_dirs=set(subset['dirs'])
-    for name,data in new.items():
+    for name,data in {**new,'config/rc2-handoff.json':snap.encode(report)}.items():
         expected_files[name]={'bytes':len(data),'sha256':hashlib.sha256(data).hexdigest()}
         expected_dirs.update(str(p) for p in PurePosixPath(name).parents if str(p)!='.')
     return dict(files=expected_files,dirs=sorted(expected_dirs),bytes=sum(v['bytes'] for v in expected_files.values()))
 
 
-def verify_app(app,manifest,new,subset):
+def verify_app(app,manifest,new,subset,report):
     """Verify every file and directory of the stopped, pre-setup candidate."""
     import vrs_rc_snapshot as snap
     import vrs_source_update as source
     app=snap.existing_directory(app)
-    expected=expected_inventory(new,subset)
+    expected=expected_inventory(new,subset,report)
     need(snap.scan(app)==expected,'prepared candidate inventory mismatch')
     need(source.installed(app)[0]==new,'target source verification failed')
     need(snap.preflight(app)==manifest['ledger_logical_sha256'],'candidate ledger mismatch')
@@ -96,7 +100,7 @@ def verify_prepared(snapshot,approved,bundle,bundle_sha,target_sha,out):
     """Read-only pre-setup gate; no runtime installation or activation authority."""
     import vrs_rc_snapshot as snap
     snapshot,manifest,new,subset,report=migration_plan(snapshot,approved,bundle,bundle_sha,target_sha)
-    verify_app(candidate_app(snapshot,out,report),manifest,new,subset)
+    verify_app(candidate_app(snapshot,out,report),manifest,new,subset,report)
     need(snap.verify(snapshot,approved)==manifest,'snapshot changed')
     return dict(report,status='CANDIDATE_VERIFIED')
 
@@ -118,7 +122,7 @@ def installed_locked(app,manifest,new,subset,report,plan_sha):
     import vrs_source_update as source
     from vrs_portable import active,plan,local,load,HEX
     need(isinstance(plan_sha,str) and HEX.fullmatch(plan_sha),'Exact installed plan digest required')
-    expected=expected_inventory(new,subset)
+    expected=expected_inventory(new,subset,report)
     profile=report['profile'];rel=f'config/install-{profile}.json'
     state=active(app)
     need(state==dict(schema=1,profile=profile,root=str(app),plan=rel,sha256=plan_sha),'installed migration receipt mismatch')
@@ -206,7 +210,8 @@ def prepare(snapshot,approved,bundle,bundle_sha,target_sha,out):
         partial=out/'.partial';snap.copy_tree(payload,partial,subset)
         for name,data in sorted(new.items()):
             p=local(partial,name);p.parent.mkdir(parents=True,exist_ok=True);snap.write_new(p,data)
-        verify_app(partial,manifest,new,subset)
+        marker=local(partial,'config/rc2-handoff.json');marker.parent.mkdir(parents=True,exist_ok=True);snap.write_new(marker,snap.encode(report))
+        verify_app(partial,manifest,new,subset,report)
         need(snap.verify(snapshot,approved)==manifest,'snapshot changed')
         partial.rename(out/'app');snap.write_new(out/'candidate.json',snap.encode(report))
     except BaseException:
@@ -232,7 +237,7 @@ def restart_candidate(snapshot,approved,bundle,bundle_sha,target_sha,interrupted
     destination=snap.destination(destination,snapshot)
     for existing in (interrupted,original):
         need(not destination.is_relative_to(existing) and not existing.is_relative_to(destination),'Restart destination must be separate')
-    expected=expected_inventory(new,subset)
+    expected=expected_inventory(new,subset,report)
     with snap.stopped(original),snap.stopped(app):
         need(snap.scan(original,snap.LOCKS)==manifest['inventory'],'original changed since snapshot')
         need(snap.preflight(original)==manifest['ledger_logical_sha256'],'original ledger mismatch')
