@@ -102,6 +102,14 @@ finally:
             self.assertFalse(verified['activation_performed'])
             app=out/'app'
             receipt=out/'candidate.json';raw=receipt.read_bytes()
+            marker=app/'config/rc2-handoff.json'
+            self.assertEqual(marker.read_bytes(),raw)
+            with self.assertRaisesRegex(ValueError,'must be retired'):portable.require_migration_handoff(app)
+            marker.unlink()
+            with self.assertRaisesRegex(ValueError,'Migration receipt missing'):portable.require_migration_handoff(app)
+            marker.write_bytes(raw+b' ')
+            with self.assertRaisesRegex(ValueError,'Migration receipt mismatch'):portable.require_migration_handoff(app)
+            marker.write_bytes(raw)
             receipt.write_bytes(raw+b' ')
             with self.assertRaisesRegex(ValueError,'receipt mismatch'):
                 migration.verify_prepared(*args)
@@ -295,6 +303,15 @@ finally:
                 self.assertEqual(retired_receipt.read_bytes(),old_bytes)
                 with self.assertRaisesRegex(ValueError,'Run Setup first'):portable.active(root)
                 self.assertEqual(portable.active(app),state)
+                portable.require_migration_handoff(app)
+                # Invoke the actual launcher with a blocked candidate before
+                # reinstatement below; never open a desktop in this fixture.
+                retired_receipt.write_bytes(old_bytes+b' ')
+                with self.assertRaisesRegex(ValueError,'Retired RC1 receipt mismatch'):portable.require_migration_handoff(app)
+                retired_receipt.write_bytes(old_bytes)
+                old_receipt.write_bytes(old_bytes)
+                with self.assertRaisesRegex(ValueError,'must be retired'):portable.require_migration_handoff(app)
+                old_receipt.unlink()
                 with self.assertRaisesRegex(ValueError,'inventory mismatch'):
                     migration.original_launch_receipt(*transition)
                 # Refuse to reinstate RC1 after any candidate drift.
@@ -307,6 +324,12 @@ finally:
                 changed.write_bytes(saved)
                 restored_receipt=migration.original_launch_receipt(*transition,reinstate=True)
                 self.assertEqual(restored_receipt['status'],'ORIGINAL_LAUNCH_RECEIPT_REINSTATED')
+                before_blocked=snap.scan(app,snap.LOCKS)
+                for action in ('start','repository','collaboration','learning','modules'):
+                    blocked=subprocess.run([str(app/'bootstrap/python.exe'),'-I','-B',str(app/'vrs_portable.py'),action],cwd=app,capture_output=True,text=True,timeout=60)
+                    self.assertNotEqual(blocked.returncode,0)
+                    self.assertIn('VRS migration handoff refused:',blocked.stderr)
+                self.assertEqual(snap.scan(app,snap.LOCKS),before_blocked)
                 self.assertTrue(restored_receipt['original_managed_receipt_present'])
                 self.assertEqual(old_receipt.read_bytes(),old_bytes)
                 self.assertFalse(retired_receipt.exists())
