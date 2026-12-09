@@ -2,7 +2,9 @@
 import argparse
 import hashlib
 import json
+import os
 import shutil
+import tempfile
 from pathlib import Path, PurePosixPath
 
 
@@ -251,12 +253,60 @@ def restart_candidate(snapshot,approved,bundle,bundle_sha,target_sha,interrupted
     return dict(result,status='CANDIDATE_RESTARTED',interrupted_preserved=True)
 
 
+def restore_original_path(snapshot,approved,bundle,bundle_sha,target_sha,out,plan_sha,inventory_sha,destination):
+    """Restore RC1 at its exact old Windows path, without replacing an existing root.
+
+    Only for a stopped, unchanged installed candidate and an explicitly approved
+    handoff inventory. Never delete or relocate an installed environment.
+    The operator must close unmanaged processes and keep the destination parent
+    quiescent. No launch, post-activation research merge or security approval.
+    """
+    import vrs_rc_snapshot as snap
+    import vrs_source_update as source
+    from vrs_portable import local,load,HEX,active
+    need(os.name=='nt','Original-path restoration requires native Windows')
+    need(isinstance(inventory_sha,str) and HEX.fullmatch(inventory_sha),'Exact candidate inventory digest required')
+    snapshot,manifest,new,subset,report=migration_plan(snapshot,approved,bundle,bundle_sha,target_sha)
+    out=snap.existing_directory(out)
+    app=candidate_app(snapshot,out,report)
+    payload=local(snapshot,'payload')
+    old_state=load(local(payload,'config/portable.json'))
+    root=snap.destination(destination,snapshot)
+    need(str(root)==old_state['root'],'original installed root mismatch')
+    need(not root.is_relative_to(out) and not out.is_relative_to(root),'Restore destination must be separate from candidate')
+    old,_=source.installed(payload)
+    with snap.stopped(app):
+        actual=installed_locked(app,manifest,new,subset,report,plan_sha)
+        need(hashlib.sha256(snap.encode(actual)).hexdigest()==inventory_sha,'candidate changed since approved handoff')
+        # A same-volume staging tree is never an accepted app. Windows rename
+        # refuses an existing target; do not use replace or remove the target.
+        with tempfile.TemporaryDirectory(dir=root.parent,prefix='.vrs-rc1-restore-') as tmp:
+            stage=Path(tmp)/'app'
+            snap.copy_tree(payload,stage,manifest['inventory'])
+            need(source.installed(stage)[0]==old,'restored source mismatch')
+            need(snap.preflight(stage)==manifest['ledger_logical_sha256'],'restored ledger mismatch')
+            need(snap.verify(snapshot,approved)==manifest,'snapshot changed')
+            need(snap.scan(app,snap.LOCKS)==actual,'candidate changed during restore')
+            need(not root.exists(),'Original restore destination already exists')
+            stage.rename(root)
+        # If any final check fails, leave the published root for inspection.
+        # Never delete a restored installation on error.
+        need(snap.scan(root)==manifest['inventory'],'restored original inventory mismatch')
+        need(snap.preflight(root)==manifest['ledger_logical_sha256'],'restored original ledger mismatch')
+        need(active(root)==old_state,'restored original receipt mismatch')
+        need(snap.scan(app,snap.LOCKS)==actual,'candidate changed during restore')
+    return dict(report,status='ORIGINAL_PATH_RESTORED',original_root=str(root),
+                candidate_preserved=True,candidate_inventory_sha256=inventory_sha,
+                runtime_execution_verified=False,setup_required=False)
+
+
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('snapshot',type=Path);p.add_argument('bundle',type=Path);p.add_argument('destination',type=Path);p.add_argument('--snapshot-sha256',required=True);p.add_argument('--bundle-sha256',required=True);p.add_argument('--target-sha256',required=True);p.add_argument('--private-local',required=True,action='store_true');modes=p.add_mutually_exclusive_group();modes.add_argument('--verify-prepared',action='store_true');modes.add_argument('--verify-original',action='store_true');modes.add_argument('--verify-installed',action='store_true');modes.add_argument('--verify-handoff',action='store_true');modes.add_argument('--restart-candidate',type=Path,metavar='INTERRUPTED');p.add_argument('--installed-plan-sha256');a=p.parse_args()
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('snapshot',type=Path);p.add_argument('bundle',type=Path);p.add_argument('destination',type=Path);p.add_argument('--snapshot-sha256',required=True);p.add_argument('--bundle-sha256',required=True);p.add_argument('--target-sha256',required=True);p.add_argument('--private-local',required=True,action='store_true');modes=p.add_mutually_exclusive_group();modes.add_argument('--verify-prepared',action='store_true');modes.add_argument('--verify-original',action='store_true');modes.add_argument('--verify-installed',action='store_true');modes.add_argument('--verify-handoff',action='store_true');modes.add_argument('--restart-candidate',type=Path,metavar='INTERRUPTED');modes.add_argument('--restore-original-from',type=Path,metavar='CANDIDATE');p.add_argument('--candidate-inventory-sha256');p.add_argument('--installed-plan-sha256');a=p.parse_args()
     action=verify_original if a.verify_original else verify_prepared if a.verify_prepared else prepare
-    if (a.verify_installed or a.verify_handoff) != bool(a.installed_plan_sha256):p.error('--installed-plan-sha256 is required only with --verify-installed or --verify-handoff')
+    if bool(a.verify_installed or a.verify_handoff or a.restore_original_from) != bool(a.installed_plan_sha256):p.error('--installed-plan-sha256 is required only for installed verification, handoff or original-path restoration')
+    if bool(a.restore_original_from)!=bool(a.candidate_inventory_sha256):p.error('--candidate-inventory-sha256 is required only with --restore-original-from')
     args=(a.snapshot,a.snapshot_sha256,a.bundle,a.bundle_sha256,a.target_sha256,a.destination)
-    result=restart_candidate(*args[:-1],a.restart_candidate,args[-1]) if a.restart_candidate else verify_handoff(*args,a.installed_plan_sha256) if a.verify_handoff else verify_installed(*args,a.installed_plan_sha256) if a.verify_installed else action(*args)
+    result=restore_original_path(*args[:-1],a.restore_original_from,a.installed_plan_sha256,a.candidate_inventory_sha256,args[-1]) if a.restore_original_from else restart_candidate(*args[:-1],a.restart_candidate,args[-1]) if a.restart_candidate else verify_handoff(*args,a.installed_plan_sha256) if a.verify_handoff else verify_installed(*args,a.installed_plan_sha256) if a.verify_installed else action(*args)
     print(json.dumps(result,sort_keys=True))
 
 if __name__=='__main__':main()
