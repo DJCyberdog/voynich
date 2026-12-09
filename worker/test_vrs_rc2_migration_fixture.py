@@ -286,7 +286,7 @@ finally:
                 # Cutover rehearsal: retire only the original launcher receipt.
                 transition=(*args,state['sha256'],handoff['candidate_inventory_sha256'])
                 old_receipt=root/'config/portable.json'
-                retired_receipt=root/'config/portable.rc1-retired.json'
+                retired_receipt=root/portable.retired_receipt_name(app)
                 old_bytes=old_receipt.read_bytes()
                 with self.assertRaisesRegex(ValueError,'candidate changed since approved handoff'):
                     migration.original_launch_receipt(*transition[:-1],'0'*64)
@@ -304,6 +304,10 @@ finally:
                 with self.assertRaisesRegex(ValueError,'Run Setup first'):portable.active(root)
                 self.assertEqual(portable.active(app),state)
                 portable.require_migration_handoff(app)
+                # The independently prepared restart candidate must not inherit
+                # the active candidate's cutover, even with identical receipts.
+                self.assertNotEqual(portable.retired_receipt_name(retry/'app'),portable.retired_receipt_name(app))
+                with self.assertRaisesRegex(ValueError,'must be retired'):portable.require_migration_handoff(retry/'app')
                 # Invoke the actual launcher with a blocked candidate before
                 # reinstatement below; never open a desktop in this fixture.
                 retired_receipt.write_bytes(old_bytes+b' ')
@@ -380,9 +384,17 @@ finally:
                     with self.assertRaises(ValueError):migration.restore_original_path(*rollback_args)
                 finally:
                     if not root.exists():offline.rename(root)
-                # Re-enter the cutover, then simulate productive private-state
-                # changes. This is not a real RC2 scientific processing run.
+                # Re-enter cutover, then run a real managed read-only command
+                # through the installed bootstrap and venv, not a mock.
                 migration.original_launch_receipt(*transition)
+                env=os.environ.copy();env.pop('PYTHONHOME',None);env.pop('PYTHONPATH',None)
+                launched=subprocess.run([str(app/'bootstrap/python.exe'),'-E','-s','-B',str(app/'vrs_portable.py'),'modules','--','list'],cwd=app,env=env,capture_output=True,text=True,timeout=120,check=True)
+                catalog=json.loads(launched.stdout)
+                from vrs_modules import SPECS,descriptor
+                self.assertEqual(catalog,[descriptor(n) for n in SPECS])
+                # Retain actual managed launcher logs in the used snapshot.
+                self.assertTrue(list((app/'logs').glob('application-*.jsonl')))
+                # Simulated private-state changes, not scientific processing.
                 changed=app/'workspace/review.json'
                 changed.write_bytes(b'new post-activation research')
                 added=app/'workspace/new-research.json'
@@ -417,6 +429,6 @@ finally:
                 self.assertEqual((used/'payload/workspace/review.json').read_bytes(),changed.read_bytes())
                 self.assertEqual((used/'payload/workspace/new-research.json').read_bytes(),added.read_bytes())
                 with self.assertRaisesRegex(ValueError,'must be retired'):portable.require_migration_handoff(app)
-            print(json.dumps(dict(status='PASS',counts=report['counts'],empty_sqlite_ledger_preserved=not historical,historical_rc1_review_ledger_preserved=historical,decision_revisions=2 if historical else 0,original_verified=True,separate_rollback_rehearsed=True,native_installation=native,installed_profile=profile if native else None,activation=False)),flush=True)
+            print(json.dumps(dict(status='PASS',counts=report['counts'],empty_sqlite_ledger_preserved=not historical,historical_rc1_review_ledger_preserved=historical,decision_revisions=2 if historical else 0,original_verified=True,separate_rollback_rehearsed=True,native_installation=native,installed_profile=profile if native else None,activation=False,managed_module_list_executed=native,unique_candidate_cutover=native)),flush=True)
 
 if __name__=='__main__':unittest.main()
