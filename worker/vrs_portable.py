@@ -198,6 +198,12 @@ def active(root):
     p=local(root,'config/portable.json'); need(p.exists(),'Run Setup first'); s=load(p); need(s['profile'] in PROFILES and s['root']==str(root) and exe(root,s['profile']).is_file(),'Environment moved or missing; run Repair'); return s
 
 
+def retired_receipt_name(candidate_root):
+    """One exact permanent candidate path can use the retired RC1 receipt."""
+    root=Path(candidate_root).resolve(strict=True)
+    return 'config/portable.rc1-retired-'+hashlib.sha256(str(root).encode('utf-8')).hexdigest()+'.json'
+
+
 def require_migration_handoff(root):
     """Managed launch gate; read-only, not a sandbox or execution approval."""
     root=Path(root).resolve(strict=True)
@@ -218,7 +224,7 @@ def require_migration_handoff(root):
     for path in (original,*original.parents):
         st=path.lstat();need(not stat.S_ISLNK(st.st_mode) and not getattr(st,'st_file_attributes',0)&1024,'Original path link refused')
     need(str(original.resolve(strict=True))==report['original_root'] and not root.is_relative_to(original) and not original.is_relative_to(root),'Invalid original root')
-    retired=local(original,'config/portable.rc1-retired.json')
+    retired=local(original,retired_receipt_name(root))
     need(not local(original,'config/portable.json').exists() and retired.is_file(),'Original RC1 receipt must be retired before managed launch')
     need(retired.stat().st_nlink==1 and digest(retired)==report['original_receipt_sha256'],'Retired RC1 receipt mismatch')
 
