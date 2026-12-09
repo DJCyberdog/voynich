@@ -148,7 +148,7 @@
     "test_vrs_process.py": "b43f6a7939440631b215ea22b8d8e5090f175a06",
     "test_vrs_rc1_intake.py": "4d0743da5684718623e84c1a6ffd703aeb356bbd",
     "test_vrs_rc1_trial.py": "08a0e1c05a7cd9a2a3914e16c4d05797a08b6e98",
-    "test_vrs_rc2_migration_fixture.py": "8975e7d27973bc178b3608151b4cd53d089ef820",
+    "test_vrs_rc2_migration_fixture.py": "2e92d651347502dbf76e3fb1324f2564a67c8872",
     "test_vrs_rc_preflight.py": "89747daf194e11ea24895f6e4ae994ebe475a069",
     "test_vrs_rc_snapshot.py": "8a80f2e2f1409ca94a447cdc60e42c23d3ff8f2f",
     "test_vrs_region_evidence.py": "528694166e06f571f112a45d0a95138c473b7226",

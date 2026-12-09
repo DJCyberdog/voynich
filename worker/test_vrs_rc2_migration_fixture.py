@@ -326,7 +326,12 @@ finally:
                 self.assertEqual(restored_receipt['status'],'ORIGINAL_LAUNCH_RECEIPT_REINSTATED')
                 before_blocked=snap.scan(app,snap.LOCKS)
                 for action in ('start','repository','collaboration','learning','modules'):
-                    blocked=subprocess.run([str(app/'bootstrap/python.exe'),'-I','-B',str(app/'vrs_portable.py'),action],cwd=app,capture_output=True,text=True,timeout=60)
+                    self.assertTrue((app/'vrs_process.py').is_file())
+                    # Match Start.bat/VRS.bat: ignore environment and user site,
+                    # but retain the trusted script directory for sibling imports.
+                    env=os.environ.copy()
+                    env.pop('PYTHONHOME',None);env.pop('PYTHONPATH',None)
+                    blocked=subprocess.run([str(app/'bootstrap/python.exe'),'-E','-s','-B',str(app/'vrs_portable.py'),action],cwd=app,env=env,capture_output=True,text=True,timeout=60)
                     self.assertNotEqual(blocked.returncode,0)
                     self.assertIn('VRS migration handoff refused:',blocked.stderr)
                 self.assertEqual(snap.scan(app,snap.LOCKS),before_blocked)
