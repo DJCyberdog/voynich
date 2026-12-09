@@ -275,6 +275,43 @@ finally:
                 self.assertEqual(snap.scan(root,snap.LOCKS),baseline)
                 self.assertEqual(snap.verify(snapshot,approved)['inventory'],baseline)
                 self.assertEqual(snap.scan(restored),baseline)
+                # Cutover rehearsal: retire only the original launcher receipt.
+                transition=(*args,state['sha256'],handoff['candidate_inventory_sha256'])
+                old_receipt=root/'config/portable.json'
+                retired_receipt=root/'config/portable.rc1-retired.json'
+                old_bytes=old_receipt.read_bytes()
+                with self.assertRaisesRegex(ValueError,'candidate changed since approved handoff'):
+                    migration.original_launch_receipt(*transition[:-1],'0'*64)
+                self.assertEqual(old_receipt.read_bytes(),old_bytes)
+                self.assertFalse(retired_receipt.exists())
+                with portable.exclusive(root):
+                    with self.assertRaisesRegex(ValueError,'Portable launcher busy'):
+                        migration.original_launch_receipt(*transition)
+                retired=migration.original_launch_receipt(*transition)
+                self.assertEqual(retired['status'],'ORIGINAL_LAUNCH_RECEIPT_RETIRED')
+                self.assertFalse(retired['execution_authorized'])
+                self.assertFalse(retired['activation_performed'])
+                self.assertFalse(old_receipt.exists())
+                self.assertEqual(retired_receipt.read_bytes(),old_bytes)
+                with self.assertRaisesRegex(ValueError,'Run Setup first'):portable.active(root)
+                self.assertEqual(portable.active(app),state)
+                with self.assertRaisesRegex(ValueError,'inventory mismatch'):
+                    migration.original_launch_receipt(*transition)
+                # Refuse to reinstate RC1 after any candidate drift.
+                changed=app/'workspace/review.json';saved=changed.read_bytes()
+                changed.write_bytes(b'new post-handoff decision')
+                with self.assertRaisesRegex(ValueError,'retained bytes changed'):
+                    migration.original_launch_receipt(*transition,reinstate=True)
+                self.assertFalse(old_receipt.exists())
+                self.assertEqual(retired_receipt.read_bytes(),old_bytes)
+                changed.write_bytes(saved)
+                restored_receipt=migration.original_launch_receipt(*transition,reinstate=True)
+                self.assertEqual(restored_receipt['status'],'ORIGINAL_LAUNCH_RECEIPT_REINSTATED')
+                self.assertTrue(restored_receipt['original_managed_receipt_present'])
+                self.assertEqual(old_receipt.read_bytes(),old_bytes)
+                self.assertFalse(retired_receipt.exists())
+                self.assertEqual(snap.scan(root,snap.LOCKS),baseline)
+                self.assertEqual(migration.verify_handoff(*args,state['sha256']),handoff)
                 # Rehearse exact old-path restoration with a simulated offline
                 # RC1 installation. Do not move the installed RC2 venv.
                 rollback_args=(*args,state['sha256'],handoff['candidate_inventory_sha256'],root)
