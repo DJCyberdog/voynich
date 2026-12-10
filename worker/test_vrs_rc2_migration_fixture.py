@@ -388,7 +388,9 @@ finally:
                 # through the installed bootstrap and venv, not a mock.
                 migration.original_launch_receipt(*transition)
                 env=os.environ.copy();env.pop('PYTHONHOME',None);env.pop('PYTHONPATH',None)
-                launched=subprocess.run([str(app/'bootstrap/python.exe'),'-E','-s','-B',str(app/'vrs_portable.py'),'modules','--','list'],cwd=app,env=env,capture_output=True,text=True,timeout=120,check=True)
+                launched=subprocess.run([str(app/'bootstrap/python.exe'),'-E','-s','-B',str(app/'vrs_portable.py'),'modules','--','list'],cwd=app,env=env,capture_output=True,text=True,timeout=120,check=False)
+                self.assertEqual(launched.returncode,0,
+                    f'Migrated managed launcher failed: stdout={launched.stdout[-4000:]!r}; stderr={launched.stderr[-4000:]!r}')
                 catalog=json.loads(launched.stdout)
                 from vrs_modules import SPECS,descriptor
                 self.assertEqual(catalog,[descriptor(n) for n in SPECS])
