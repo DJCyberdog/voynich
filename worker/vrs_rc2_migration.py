@@ -117,6 +117,11 @@ def verify_generated_additions(actual,expected,profile,installed=False):
     def allowed(n):
         return n in generated or any(n==p or n.startswith(p+'/') for p in trees)
     need(all(allowed(n) for n in actual['files'].keys()-expected['files'].keys()),'Unexpected candidate files; preserve for manual review')
+    # Directory names are inventory entries too, including empty directories.
+    # Permit only generated trees and structural ancestors of generated paths.
+    def allowed_dir(n):
+        return any(n==p or n.startswith(p+'/') for p in trees) or any(p.startswith(n+'/') for p in (*trees,*generated))
+    need(all(allowed_dir(n) for n in set(actual['dirs'])-set(expected['dirs'])),'Unexpected candidate directories; preserve for manual review')
 
 
 def installed_locked(app,manifest,new,subset,report,plan_sha):
