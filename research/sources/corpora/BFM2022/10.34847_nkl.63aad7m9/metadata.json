@@ -1,0 +1,206 @@
+{
+  "version": 2,
+  "collectionsIds": [
+    "10.34847/nkl.1279lie9",
+    "10.34847/nkl.93ee3ts1"
+  ],
+  "files": [
+    {
+      "name": "philomena.xml",
+      "extension": "xml",
+      "size": "75758",
+      "mime_type": "application/tei+xml",
+      "sha1": "46c605f8c7b336269a9d8799025aa8d21317861e",
+      "embargoed": "2022-11-07T00:00:00+00:00",
+      "description": null,
+      "humanReadableEmbargoedDelay": [],
+      "puid": "fmt/1476",
+      "format": "TEI P5 - Single Text File"
+    }
+  ],
+  "lastModerator": null,
+  "lastModerationDate": null,
+  "moderationRequester": null,
+  "lastModerationRequestDate": null,
+  "relations": [],
+  "status": "published",
+  "fileEmbargoed": false,
+  "uri": "https://doi.org/10.34847/nkl.63aad7m9",
+  "identifier": "10.34847/nkl.63aad7m9",
+  "metas": [
+    {
+      "value": "Philomena",
+      "lang": null,
+      "typeUri": null,
+      "propertyUri": "http://nakala.fr/terms#title"
+    },
+    {
+      "value": "1167-01-01",
+      "lang": null,
+      "typeUri": null,
+      "propertyUri": "http://nakala.fr/terms#created"
+    },
+    {
+      "value": "etalab-2.0",
+      "lang": null,
+      "typeUri": null,
+      "propertyUri": "http://nakala.fr/terms#license"
+    },
+    {
+      "value": "http://purl.org/coar/resource_type/c_18cf",
+      "lang": null,
+      "typeUri": "http://purl.org/dc/terms/URI",
+      "propertyUri": "http://nakala.fr/terms#type"
+    },
+    {
+      "value": "anonyme",
+      "lang": null,
+      "typeUri": null,
+      "propertyUri": "http://purl.org/dc/terms/creator"
+    },
+    {
+      "value": "Texte en français médiéval. Date de composition : 1165-1170 (1165 - 1170), domaine : littéraire, genre : récit bref, forme : vers",
+      "lang": null,
+      "typeUri": null,
+      "propertyUri": "http://purl.org/dc/terms/description"
+    },
+    {
+      "value": "Projet BFM, ENS de Lyon / UMR 5317 IHRIM, 15, parvis René Descartes - 69342 Lyon BP7000 Cedex 07 - Tél : 04 37 37 63 10 - Mèl : bfm@ens-lyon.fr - http://bfm.ens-lyon.fr",
+      "lang": null,
+      "typeUri": null,
+      "propertyUri": "http://purl.org/dc/terms/publisher"
+    },
+    {
+      "value": "scannage et océrisation : Fleur Rodde",
+      "lang": null,
+      "typeUri": null,
+      "propertyUri": "http://purl.org/dc/terms/contributor"
+    },
+    {
+      "value": "Relecture et balisage XML-TEI : Laura Hostrenko",
+      "lang": null,
+      "typeUri": null,
+      "propertyUri": "http://purl.org/dc/terms/contributor"
+    },
+    {
+      "value": "Responsable scientifique du projet : Céline Barbance-Guillot",
+      "lang": null,
+      "typeUri": null,
+      "propertyUri": "http://purl.org/dc/terms/contributor"
+    },
+    {
+      "value": "Responsable du traitement numérique : Alexei Lavrentiev",
+      "lang": null,
+      "typeUri": null,
+      "propertyUri": "http://purl.org/dc/terms/contributor"
+    },
+    {
+      "value": "Éditeur(s) scientifique(s) : Emmanuèle Baumgartner",
+      "lang": null,
+      "typeUri": null,
+      "propertyUri": "http://purl.org/dc/terms/contributor"
+    },
+    {
+      "value": "révision de tout le texte : Amandine Mussou",
+      "lang": null,
+      "typeUri": null,
+      "propertyUri": "http://purl.org/dc/terms/contributor"
+    },
+    {
+      "value": "text/xml",
+      "lang": null,
+      "typeUri": null,
+      "propertyUri": "http://purl.org/dc/terms/format"
+    },
+    {
+      "value": "fro",
+      "lang": null,
+      "typeUri": "http://purl.org/dc/terms/RFC5646",
+      "propertyUri": "http://purl.org/dc/terms/language"
+    },
+    {
+      "value": "Suppléments numériques (balisage XML-TEI, métadonnées, annotations linguistiques) : Sous licence Etalab https://www.etalab.gouv.fr/licence-ouverte-open-licence",
+      "lang": null,
+      "typeUri": null,
+      "propertyUri": "http://purl.org/dc/terms/rights"
+    },
+    {
+      "value": "Texte : Domaine public",
+      "lang": null,
+      "typeUri": null,
+      "propertyUri": "http://purl.org/dc/terms/rights"
+    },
+    {
+      "value": "2022-11-04",
+      "lang": null,
+      "typeUri": null,
+      "propertyUri": "http://purl.org/dc/terms/available"
+    },
+    {
+      "value": "2022-01-30",
+      "lang": null,
+      "typeUri": null,
+      "propertyUri": "http://purl.org/dc/terms/modified"
+    },
+    {
+      "value": "[Dialecte de l'auteur] non défini",
+      "lang": null,
+      "typeUri": null,
+      "propertyUri": "http://purl.org/dc/terms/spatial"
+    },
+    {
+      "value": "Philomena, édité par Emmanuèle Baumgartner, Paris, 2000. Publié en ligne par la Base de français médiéval, http://catalog.bfm-corpus.org/philomena. Dernière révision le 2022-01-30.",
+      "lang": null,
+      "typeUri": null,
+      "propertyUri": "http://purl.org/dc/terms/bibliographicCitation"
+    },
+    {
+      "value": "Corps de texte : domaine public",
+      "lang": null,
+      "typeUri": null,
+      "propertyUri": "http://purl.org/dc/terms/rightsHolder"
+    },
+    {
+      "value": "Suppléments numériques (balisage XML-TEI, métadonnées, annotations linguistiques.) : Équipe de la BFM, ENS de Lyon, IHRIM UMR 5317",
+      "lang": null,
+      "typeUri": null,
+      "propertyUri": "http://purl.org/dc/terms/rightsHolder"
+    },
+    {
+      "value": {
+        "givenname": "",
+        "surname": "",
+        "orcid": null,
+        "authorId": "db76bac2-d143-4f90-b1fa-35331f15e06d",
+        "fullName": " "
+      },
+      "propertyUri": "http://nakala.fr/terms#creator"
+    }
+  ],
+  "creDate": "2022-11-07T16:11:08+00:00",
+  "depositor": {
+    "id": "d64121bb-b7d8-11eb-817d-5254008c9c26",
+    "name": "Alexey LAVRENTEV",
+    "type": "user",
+    "username": "alavrent",
+    "givenname": "Alexey",
+    "surname": "LAVRENTEV",
+    "photo": null,
+    "organisation": null
+  },
+  "owner": {
+    "id": "d64121bb-b7d8-11eb-817d-5254008c9c26",
+    "name": "Alexey LAVRENTEV",
+    "type": "user",
+    "username": "alavrent",
+    "givenname": "Alexey",
+    "surname": "LAVRENTEV",
+    "photo": null,
+    "organisation": null
+  },
+  "isDepositor": false,
+  "isOwner": false,
+  "isAdmin": false,
+  "isEditor": false,
+  "modDate": "2025-01-23T09:39:21+00:00"
+}

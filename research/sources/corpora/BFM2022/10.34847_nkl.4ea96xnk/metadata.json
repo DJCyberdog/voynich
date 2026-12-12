@@ -1,0 +1,237 @@
+{
+  "version": 3,
+  "collectionsIds": [
+    "10.34847/nkl.1279lie9",
+    "10.34847/nkl.93ee3ts1",
+    "10.34847/nkl.ea05m33f"
+  ],
+  "files": [
+    {
+      "name": "CoutHector1.xml",
+      "extension": "xml",
+      "size": "847192",
+      "mime_type": "application/tei+xml",
+      "sha1": "d982401f604ba5ad76bd64f38e0475b57b9890f2",
+      "embargoed": "2022-11-07T00:00:00+00:00",
+      "description": null,
+      "humanReadableEmbargoedDelay": [],
+      "puid": "fmt/1476",
+      "format": "TEI P5 - Single Text File"
+    }
+  ],
+  "lastModerator": null,
+  "lastModerationDate": null,
+  "moderationRequester": null,
+  "lastModerationRequestDate": null,
+  "relations": [],
+  "status": "published",
+  "fileEmbargoed": false,
+  "uri": "https://doi.org/10.34847/nkl.4ea96xnk",
+  "identifier": "10.34847/nkl.4ea96xnk",
+  "metas": [
+    {
+      "value": "Coutumier des forêts",
+      "lang": null,
+      "typeUri": null,
+      "propertyUri": "http://nakala.fr/terms#title"
+    },
+    {
+      "value": "1404-01-01",
+      "lang": null,
+      "typeUri": null,
+      "propertyUri": "http://nakala.fr/terms#created"
+    },
+    {
+      "value": "etalab-2.0",
+      "lang": null,
+      "typeUri": null,
+      "propertyUri": "http://nakala.fr/terms#license"
+    },
+    {
+      "value": "http://purl.org/coar/resource_type/c_18cf",
+      "lang": null,
+      "typeUri": "http://purl.org/dc/terms/URI",
+      "propertyUri": "http://nakala.fr/terms#type"
+    },
+    {
+      "value": "Hector de Chartres",
+      "lang": null,
+      "typeUri": null,
+      "propertyUri": "http://purl.org/dc/terms/creator"
+    },
+    {
+      "value": "Langue et littérature françaises médiévales",
+      "lang": null,
+      "typeUri": null,
+      "propertyUri": "http://purl.org/dc/terms/subject"
+    },
+    {
+      "value": "Texte en français médiéval. Date de composition : entre 1398 et 1409 (ou peu après) (1398 - 1409), domaine : juridique, genre : coutumier, forme : prose",
+      "lang": null,
+      "typeUri": null,
+      "propertyUri": "http://purl.org/dc/terms/description"
+    },
+    {
+      "value": "Projet BFM, ENS de Lyon / UMR 5317 IHRIM, 15, parvis René Descartes - 69342 Lyon BP7000 Cedex 07 - Tél : 04 37 37 63 10 - Mèl : bfm@ens-lyon.fr - http://bfm.ens-lyon.fr",
+      "lang": null,
+      "typeUri": null,
+      "propertyUri": "http://purl.org/dc/terms/publisher"
+    },
+    {
+      "value": "Responsable scientifique du projet : Céline Barbance-Guillot",
+      "lang": null,
+      "typeUri": null,
+      "propertyUri": "http://purl.org/dc/terms/contributor"
+    },
+    {
+      "value": "Responsable du traitement numérique : Alexei Lavrentiev",
+      "lang": null,
+      "typeUri": null,
+      "propertyUri": "http://purl.org/dc/terms/contributor"
+    },
+    {
+      "value": "Éditeur(s) scientifique(s) : Alain Roquelet",
+      "lang": null,
+      "typeUri": null,
+      "propertyUri": "http://purl.org/dc/terms/contributor"
+    },
+    {
+      "value": "conversion en XML et balisage automatique : Alexei Lavrentiev",
+      "lang": null,
+      "typeUri": null,
+      "propertyUri": "http://purl.org/dc/terms/contributor"
+    },
+    {
+      "value": "scannage et océrisation : Ekaterina Shcherbina",
+      "lang": null,
+      "typeUri": null,
+      "propertyUri": "http://purl.org/dc/terms/contributor"
+    },
+    {
+      "value": "relecture, normalisation Frantext : Gilles Souvay (ATILF)",
+      "lang": null,
+      "typeUri": null,
+      "propertyUri": "http://purl.org/dc/terms/contributor"
+    },
+    {
+      "value": "deuxième relecture et vérification du balisage : Marta Andronache",
+      "lang": null,
+      "typeUri": null,
+      "propertyUri": "http://purl.org/dc/terms/contributor"
+    },
+    {
+      "value": "relecture, normalisation Frantext : Matthieu Delabarre",
+      "lang": null,
+      "typeUri": null,
+      "propertyUri": "http://purl.org/dc/terms/contributor"
+    },
+    {
+      "value": "révision de tout le texte : Natalia Bercea",
+      "lang": null,
+      "typeUri": null,
+      "propertyUri": "http://purl.org/dc/terms/contributor"
+    },
+    {
+      "value": "text/xml",
+      "lang": null,
+      "typeUri": null,
+      "propertyUri": "http://purl.org/dc/terms/format"
+    },
+    {
+      "value": "fro",
+      "lang": null,
+      "typeUri": "http://purl.org/dc/terms/RFC5646",
+      "propertyUri": "http://purl.org/dc/terms/language"
+    },
+    {
+      "value": "Texte : Domaine public",
+      "lang": null,
+      "typeUri": null,
+      "propertyUri": "http://purl.org/dc/terms/rights"
+    },
+    {
+      "value": "Suppléments numériques (balisage XML-TEI, métadonnées, annotations linguistiques) : Sous licence Etalab https://www.etalab.gouv.fr/licence-ouverte-open-licence",
+      "lang": null,
+      "typeUri": null,
+      "propertyUri": "http://purl.org/dc/terms/rights"
+    },
+    {
+      "value": "1404-01-01",
+      "lang": null,
+      "typeUri": null,
+      "propertyUri": "http://purl.org/dc/terms/created"
+    },
+    {
+      "value": "2021-10-26",
+      "lang": null,
+      "typeUri": null,
+      "propertyUri": "http://purl.org/dc/terms/available"
+    },
+    {
+      "value": "2016-05-01",
+      "lang": null,
+      "typeUri": null,
+      "propertyUri": "http://purl.org/dc/terms/modified"
+    },
+    {
+      "value": "[Dialecte de l'auteur] normand",
+      "lang": null,
+      "typeUri": null,
+      "propertyUri": "http://purl.org/dc/terms/spatial"
+    },
+    {
+      "value": "Hector de Chartres, Coutumier des forêts, édité par Alain Roquelet, Rouen, 1984. Publié en ligne par la Base de français médiéval, http://catalog.bfm-corpus.org/CoutHector1. Dernière révision le 2016-05-01.",
+      "lang": null,
+      "typeUri": null,
+      "propertyUri": "http://purl.org/dc/terms/bibliographicCitation"
+    },
+    {
+      "value": "Corps de texte : domaine public",
+      "lang": null,
+      "typeUri": null,
+      "propertyUri": "http://purl.org/dc/terms/rightsHolder"
+    },
+    {
+      "value": "Suppléments numériques (balisage XML-TEI, métadonnées, annotations linguistiques.) : Équipe de la BFM, ENS de Lyon, IHRIM UMR 5317",
+      "lang": null,
+      "typeUri": null,
+      "propertyUri": "http://purl.org/dc/terms/rightsHolder"
+    },
+    {
+      "value": {
+        "givenname": "",
+        "surname": "Hector de Chartres",
+        "orcid": null,
+        "authorId": "3f1351c9-2356-4c41-8d66-6d14202395e9",
+        "fullName": " Hector de Chartres"
+      },
+      "propertyUri": "http://nakala.fr/terms#creator"
+    }
+  ],
+  "creDate": "2022-11-07T18:00:06+00:00",
+  "depositor": {
+    "id": "d64121bb-b7d8-11eb-817d-5254008c9c26",
+    "name": "Alexey LAVRENTEV",
+    "type": "user",
+    "username": "alavrent",
+    "givenname": "Alexey",
+    "surname": "LAVRENTEV",
+    "photo": null,
+    "organisation": null
+  },
+  "owner": {
+    "id": "d64121bb-b7d8-11eb-817d-5254008c9c26",
+    "name": "Alexey LAVRENTEV",
+    "type": "user",
+    "username": "alavrent",
+    "givenname": "Alexey",
+    "surname": "LAVRENTEV",
+    "photo": null,
+    "organisation": null
+  },
+  "isDepositor": false,
+  "isOwner": false,
+  "isAdmin": false,
+  "isEditor": false,
+  "modDate": "2025-04-18T10:23:26+00:00"
+}

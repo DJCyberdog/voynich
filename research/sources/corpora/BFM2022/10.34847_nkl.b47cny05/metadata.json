@@ -1,0 +1,237 @@
+{
+  "version": 3,
+  "collectionsIds": [
+    "10.34847/nkl.1279lie9",
+    "10.34847/nkl.93ee3ts1",
+    "10.34847/nkl.ea05m33f"
+  ],
+  "files": [
+    {
+      "name": "jouvencel1.xml",
+      "extension": "xml",
+      "size": "906310",
+      "mime_type": "application/tei+xml",
+      "sha1": "eefb613a4d983d2bef877a824895978fc7071509",
+      "embargoed": "2022-11-07T00:00:00+00:00",
+      "description": null,
+      "humanReadableEmbargoedDelay": [],
+      "puid": "fmt/1476",
+      "format": "TEI P5 - Single Text File"
+    }
+  ],
+  "lastModerator": null,
+  "lastModerationDate": null,
+  "moderationRequester": null,
+  "lastModerationRequestDate": null,
+  "relations": [],
+  "status": "published",
+  "fileEmbargoed": false,
+  "uri": "https://doi.org/10.34847/nkl.b47cny05",
+  "identifier": "10.34847/nkl.b47cny05",
+  "metas": [
+    {
+      "value": "Le Jouvencel",
+      "lang": null,
+      "typeUri": null,
+      "propertyUri": "http://nakala.fr/terms#title"
+    },
+    {
+      "value": "1461-01-01",
+      "lang": null,
+      "typeUri": null,
+      "propertyUri": "http://nakala.fr/terms#created"
+    },
+    {
+      "value": "etalab-2.0",
+      "lang": null,
+      "typeUri": null,
+      "propertyUri": "http://nakala.fr/terms#license"
+    },
+    {
+      "value": "http://purl.org/coar/resource_type/c_18cf",
+      "lang": null,
+      "typeUri": "http://purl.org/dc/terms/URI",
+      "propertyUri": "http://nakala.fr/terms#type"
+    },
+    {
+      "value": "Jean de Bueil",
+      "lang": null,
+      "typeUri": null,
+      "propertyUri": "http://purl.org/dc/terms/creator"
+    },
+    {
+      "value": "Langue et littérature françaises médiévales",
+      "lang": null,
+      "typeUri": null,
+      "propertyUri": "http://purl.org/dc/terms/subject"
+    },
+    {
+      "value": "Texte en français médiéval. Date de composition : 1461 (1461 - 1461), domaine : didactique, genre : roman, forme : prose",
+      "lang": null,
+      "typeUri": null,
+      "propertyUri": "http://purl.org/dc/terms/description"
+    },
+    {
+      "value": "Projet BFM, ENS de Lyon / UMR 5317 IHRIM, 15, parvis René Descartes - 69342 Lyon BP7000 Cedex 07 - Tél : 04 37 37 63 10 - Mèl : bfm@ens-lyon.fr - http://bfm.ens-lyon.fr",
+      "lang": null,
+      "typeUri": null,
+      "propertyUri": "http://purl.org/dc/terms/publisher"
+    },
+    {
+      "value": "Éditeur(s) scientifique(s) : Léon Lecestre",
+      "lang": null,
+      "typeUri": null,
+      "propertyUri": "http://purl.org/dc/terms/contributor"
+    },
+    {
+      "value": "adaptation du balisage aux normes BFM TEI P5 : Alexei Lavrentiev",
+      "lang": null,
+      "typeUri": null,
+      "propertyUri": "http://purl.org/dc/terms/contributor"
+    },
+    {
+      "value": "numérisation : ATILF",
+      "lang": null,
+      "typeUri": null,
+      "propertyUri": "http://purl.org/dc/terms/contributor"
+    },
+    {
+      "value": "rétroconversion automatique d'un texte du corpus FRANTEXT, base DMF, au format TEI P4 : Gilles Souvay (ATILF)",
+      "lang": null,
+      "typeUri": null,
+      "propertyUri": "http://purl.org/dc/terms/contributor"
+    },
+    {
+      "value": "balisage du discours direct : Lydie Danjean",
+      "lang": null,
+      "typeUri": null,
+      "propertyUri": "http://purl.org/dc/terms/contributor"
+    },
+    {
+      "value": "vérification de l'étiquetage morphosyntaxique et de la lemmatisation (partielle) : Naomi Kanaoka",
+      "lang": null,
+      "typeUri": null,
+      "propertyUri": "http://purl.org/dc/terms/contributor"
+    },
+    {
+      "value": "correction du balisage et validation finale : Yunna Menshova",
+      "lang": null,
+      "typeUri": null,
+      "propertyUri": "http://purl.org/dc/terms/contributor"
+    },
+    {
+      "value": "Responsable scientifique du projet : Céline Barbance-Guillot",
+      "lang": null,
+      "typeUri": null,
+      "propertyUri": "http://purl.org/dc/terms/contributor"
+    },
+    {
+      "value": "Responsable du traitement numérique : Alexei Lavrentiev",
+      "lang": null,
+      "typeUri": null,
+      "propertyUri": "http://purl.org/dc/terms/contributor"
+    },
+    {
+      "value": "text/xml",
+      "lang": null,
+      "typeUri": null,
+      "propertyUri": "http://purl.org/dc/terms/format"
+    },
+    {
+      "value": "fro",
+      "lang": null,
+      "typeUri": "http://purl.org/dc/terms/RFC5646",
+      "propertyUri": "http://purl.org/dc/terms/language"
+    },
+    {
+      "value": "Texte : Domaine public",
+      "lang": null,
+      "typeUri": null,
+      "propertyUri": "http://purl.org/dc/terms/rights"
+    },
+    {
+      "value": "Suppléments numériques (balisage XML-TEI, métadonnées, annotations linguistiques) : Sous licence Etalab https://www.etalab.gouv.fr/licence-ouverte-open-licence",
+      "lang": null,
+      "typeUri": null,
+      "propertyUri": "http://purl.org/dc/terms/rights"
+    },
+    {
+      "value": "1461-01-01",
+      "lang": null,
+      "typeUri": null,
+      "propertyUri": "http://purl.org/dc/terms/created"
+    },
+    {
+      "value": "2021-10-26",
+      "lang": null,
+      "typeUri": null,
+      "propertyUri": "http://purl.org/dc/terms/available"
+    },
+    {
+      "value": "2013-09-24",
+      "lang": null,
+      "typeUri": null,
+      "propertyUri": "http://purl.org/dc/terms/modified"
+    },
+    {
+      "value": "[Dialecte de l'auteur] non défini",
+      "lang": null,
+      "typeUri": null,
+      "propertyUri": "http://purl.org/dc/terms/spatial"
+    },
+    {
+      "value": "Jean de Bueil, Le Jouvencel, édité par Léon Lecestre, Paris, 1887. Publié en ligne par la Base de français médiéval, http://catalog.bfm-corpus.org/jouvencel1. Dernière révision le 2021-12-13.",
+      "lang": null,
+      "typeUri": null,
+      "propertyUri": "http://purl.org/dc/terms/bibliographicCitation"
+    },
+    {
+      "value": "Corps de texte : domaine public",
+      "lang": null,
+      "typeUri": null,
+      "propertyUri": "http://purl.org/dc/terms/rightsHolder"
+    },
+    {
+      "value": "Suppléments numériques (balisage XML-TEI, métadonnées, annotations linguistiques.) : Équipe de la BFM, ENS de Lyon, IHRIM UMR 5317",
+      "lang": null,
+      "typeUri": null,
+      "propertyUri": "http://purl.org/dc/terms/rightsHolder"
+    },
+    {
+      "value": {
+        "givenname": "",
+        "surname": "Jean de Bueil",
+        "orcid": null,
+        "authorId": "91d98ccd-5acb-4f9c-8fd5-8695564af78f",
+        "fullName": " Jean de Bueil"
+      },
+      "propertyUri": "http://nakala.fr/terms#creator"
+    }
+  ],
+  "creDate": "2022-11-07T18:00:13+00:00",
+  "depositor": {
+    "id": "d64121bb-b7d8-11eb-817d-5254008c9c26",
+    "name": "Alexey LAVRENTEV",
+    "type": "user",
+    "username": "alavrent",
+    "givenname": "Alexey",
+    "surname": "LAVRENTEV",
+    "photo": null,
+    "organisation": null
+  },
+  "owner": {
+    "id": "d64121bb-b7d8-11eb-817d-5254008c9c26",
+    "name": "Alexey LAVRENTEV",
+    "type": "user",
+    "username": "alavrent",
+    "givenname": "Alexey",
+    "surname": "LAVRENTEV",
+    "photo": null,
+    "organisation": null
+  },
+  "isDepositor": false,
+  "isOwner": false,
+  "isAdmin": false,
+  "isEditor": false,
+  "modDate": "2025-04-18T10:23:26+00:00"
+}

@@ -1,0 +1,219 @@
+{
+  "version": 3,
+  "collectionsIds": [
+    "10.34847/nkl.1279lie9",
+    "10.34847/nkl.93ee3ts1",
+    "10.34847/nkl.ea05m33f"
+  ],
+  "files": [
+    {
+      "name": "monstre.xml",
+      "extension": "xml",
+      "size": "488924",
+      "mime_type": "application/tei+xml",
+      "sha1": "e9226126dfa86c1f5c88efe8c78e8078512a444c",
+      "embargoed": "2022-11-07T00:00:00+00:00",
+      "description": null,
+      "humanReadableEmbargoedDelay": [],
+      "puid": "fmt/1476",
+      "format": "TEI P5 - Single Text File"
+    }
+  ],
+  "lastModerator": null,
+  "lastModerationDate": null,
+  "moderationRequester": null,
+  "lastModerationRequestDate": null,
+  "relations": [],
+  "status": "published",
+  "fileEmbargoed": false,
+  "uri": "https://doi.org/10.34847/nkl.53880se8",
+  "identifier": "10.34847/nkl.53880se8",
+  "metas": [
+    {
+      "value": "Chronique",
+      "lang": null,
+      "typeUri": null,
+      "propertyUri": "http://nakala.fr/terms#title"
+    },
+    {
+      "value": "1443-01-01",
+      "lang": null,
+      "typeUri": null,
+      "propertyUri": "http://nakala.fr/terms#created"
+    },
+    {
+      "value": "etalab-2.0",
+      "lang": null,
+      "typeUri": null,
+      "propertyUri": "http://nakala.fr/terms#license"
+    },
+    {
+      "value": "http://purl.org/coar/resource_type/c_18cf",
+      "lang": null,
+      "typeUri": "http://purl.org/dc/terms/URI",
+      "propertyUri": "http://nakala.fr/terms#type"
+    },
+    {
+      "value": "Enguerrand de Monstrelet",
+      "lang": null,
+      "typeUri": null,
+      "propertyUri": "http://purl.org/dc/terms/creator"
+    },
+    {
+      "value": "Langue et littérature françaises médiévales",
+      "lang": null,
+      "typeUri": null,
+      "propertyUri": "http://purl.org/dc/terms/subject"
+    },
+    {
+      "value": "Texte en français médiéval. Date de composition : 1441-1444 (1441 - 1444), domaine : historique, genre : chronique, forme : prose",
+      "lang": null,
+      "typeUri": null,
+      "propertyUri": "http://purl.org/dc/terms/description"
+    },
+    {
+      "value": "Projet BFM, ENS de Lyon / UMR 5317 IHRIM, 15, parvis René Descartes - 69342 Lyon BP7000 Cedex 07 - Tél : 04 37 37 63 10 - Mèl : bfm@ens-lyon.fr - http://bfm.ens-lyon.fr",
+      "lang": null,
+      "typeUri": null,
+      "propertyUri": "http://purl.org/dc/terms/publisher"
+    },
+    {
+      "value": "Responsable scientifique du projet : Céline Barbance-Guillot",
+      "lang": null,
+      "typeUri": null,
+      "propertyUri": "http://purl.org/dc/terms/contributor"
+    },
+    {
+      "value": "Responsable du traitement numérique : Alexei Lavrentiev",
+      "lang": null,
+      "typeUri": null,
+      "propertyUri": "http://purl.org/dc/terms/contributor"
+    },
+    {
+      "value": "Éditeur(s) scientifique(s) : Louis Douët d'Arcq",
+      "lang": null,
+      "typeUri": null,
+      "propertyUri": "http://purl.org/dc/terms/contributor"
+    },
+    {
+      "value": "adaptation du balisage aux normes BFM TEI P5 : Alexei Lavrentiev",
+      "lang": null,
+      "typeUri": null,
+      "propertyUri": "http://purl.org/dc/terms/contributor"
+    },
+    {
+      "value": "balisage du discours direct : Lydie Danjean",
+      "lang": null,
+      "typeUri": null,
+      "propertyUri": "http://purl.org/dc/terms/contributor"
+    },
+    {
+      "value": "révision de tout le texte : Marie-Claude de Crécy",
+      "lang": null,
+      "typeUri": null,
+      "propertyUri": "http://purl.org/dc/terms/contributor"
+    },
+    {
+      "value": "text/xml",
+      "lang": null,
+      "typeUri": null,
+      "propertyUri": "http://purl.org/dc/terms/format"
+    },
+    {
+      "value": "fro",
+      "lang": null,
+      "typeUri": "http://purl.org/dc/terms/RFC5646",
+      "propertyUri": "http://purl.org/dc/terms/language"
+    },
+    {
+      "value": "Texte : Domaine public",
+      "lang": null,
+      "typeUri": null,
+      "propertyUri": "http://purl.org/dc/terms/rights"
+    },
+    {
+      "value": "Suppléments numériques (balisage XML-TEI, métadonnées, annotations linguistiques) : Sous licence Etalab https://www.etalab.gouv.fr/licence-ouverte-open-licence",
+      "lang": null,
+      "typeUri": null,
+      "propertyUri": "http://purl.org/dc/terms/rights"
+    },
+    {
+      "value": "1443-01-01",
+      "lang": null,
+      "typeUri": null,
+      "propertyUri": "http://purl.org/dc/terms/created"
+    },
+    {
+      "value": "2021-10-26",
+      "lang": null,
+      "typeUri": null,
+      "propertyUri": "http://purl.org/dc/terms/available"
+    },
+    {
+      "value": "2012-09-29",
+      "lang": null,
+      "typeUri": null,
+      "propertyUri": "http://purl.org/dc/terms/modified"
+    },
+    {
+      "value": "[Dialecte de l'auteur] non défini",
+      "lang": null,
+      "typeUri": null,
+      "propertyUri": "http://purl.org/dc/terms/spatial"
+    },
+    {
+      "value": "Enguerrand de Monstrelet, Chronique, édité par Louis Douët d'Arcq, Paris, 1862. Publié en ligne par la Base de français médiéval, http://catalog.bfm-corpus.org/monstre. Dernière révision le 2012-09-29.",
+      "lang": null,
+      "typeUri": null,
+      "propertyUri": "http://purl.org/dc/terms/bibliographicCitation"
+    },
+    {
+      "value": "Corps de texte : domaine public",
+      "lang": null,
+      "typeUri": null,
+      "propertyUri": "http://purl.org/dc/terms/rightsHolder"
+    },
+    {
+      "value": "Suppléments numériques (balisage XML-TEI, métadonnées, annotations linguistiques.) : Équipe de la BFM, ENS de Lyon, IHRIM UMR 5317",
+      "lang": null,
+      "typeUri": null,
+      "propertyUri": "http://purl.org/dc/terms/rightsHolder"
+    },
+    {
+      "value": {
+        "givenname": "",
+        "surname": "Enguerrand de Monstrelet",
+        "orcid": null,
+        "authorId": "abf594d5-0647-4fb0-82bf-f93ce302e87f",
+        "fullName": " Enguerrand de Monstrelet"
+      },
+      "propertyUri": "http://nakala.fr/terms#creator"
+    }
+  ],
+  "creDate": "2022-11-07T18:00:16+00:00",
+  "depositor": {
+    "id": "d64121bb-b7d8-11eb-817d-5254008c9c26",
+    "name": "Alexey LAVRENTEV",
+    "type": "user",
+    "username": "alavrent",
+    "givenname": "Alexey",
+    "surname": "LAVRENTEV",
+    "photo": null,
+    "organisation": null
+  },
+  "owner": {
+    "id": "d64121bb-b7d8-11eb-817d-5254008c9c26",
+    "name": "Alexey LAVRENTEV",
+    "type": "user",
+    "username": "alavrent",
+    "givenname": "Alexey",
+    "surname": "LAVRENTEV",
+    "photo": null,
+    "organisation": null
+  },
+  "isDepositor": false,
+  "isOwner": false,
+  "isAdmin": false,
+  "isEditor": false,
+  "modDate": "2025-04-18T10:23:26+00:00"
+}

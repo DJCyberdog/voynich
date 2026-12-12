@@ -1,0 +1,225 @@
+{
+  "version": 3,
+  "collectionsIds": [
+    "10.34847/nkl.1279lie9",
+    "10.34847/nkl.93ee3ts1",
+    "10.34847/nkl.ea05m33f"
+  ],
+  "files": [
+    {
+      "name": "BlondNesle.xml",
+      "extension": "xml",
+      "size": "108631",
+      "mime_type": "application/tei+xml",
+      "sha1": "554735bd385a5cddb7d1c9089e818a138ab9bbe9",
+      "embargoed": "2022-11-07T00:00:00+00:00",
+      "description": null,
+      "humanReadableEmbargoedDelay": [],
+      "puid": "fmt/1476",
+      "format": "TEI P5 - Single Text File"
+    }
+  ],
+  "lastModerator": null,
+  "lastModerationDate": null,
+  "moderationRequester": null,
+  "lastModerationRequestDate": null,
+  "relations": [],
+  "status": "published",
+  "fileEmbargoed": false,
+  "uri": "https://doi.org/10.34847/nkl.e1733451",
+  "identifier": "10.34847/nkl.e1733451",
+  "metas": [
+    {
+      "value": "Oeuvre lyrique",
+      "lang": null,
+      "typeUri": null,
+      "propertyUri": "http://nakala.fr/terms#title"
+    },
+    {
+      "value": "1190-01-01",
+      "lang": null,
+      "typeUri": null,
+      "propertyUri": "http://nakala.fr/terms#created"
+    },
+    {
+      "value": "etalab-2.0",
+      "lang": null,
+      "typeUri": null,
+      "propertyUri": "http://nakala.fr/terms#license"
+    },
+    {
+      "value": "http://purl.org/coar/resource_type/c_18cf",
+      "lang": null,
+      "typeUri": "http://purl.org/dc/terms/URI",
+      "propertyUri": "http://nakala.fr/terms#type"
+    },
+    {
+      "value": "Blondel de Nesle",
+      "lang": null,
+      "typeUri": null,
+      "propertyUri": "http://purl.org/dc/terms/creator"
+    },
+    {
+      "value": "Langue et littérature françaises médiévales",
+      "lang": null,
+      "typeUri": null,
+      "propertyUri": "http://purl.org/dc/terms/subject"
+    },
+    {
+      "value": "Texte en français médiéval. Date de composition : entre 1175 et 1200/1210 (1175 - 1210), domaine : littéraire, genre : lyrique, forme : vers",
+      "lang": null,
+      "typeUri": null,
+      "propertyUri": "http://purl.org/dc/terms/description"
+    },
+    {
+      "value": "Projet BFM, ENS de Lyon / UMR 5317 IHRIM, 15, parvis René Descartes - 69342 Lyon BP7000 Cedex 07 - Tél : 04 37 37 63 10 - Mèl : bfm@ens-lyon.fr - http://bfm.ens-lyon.fr",
+      "lang": null,
+      "typeUri": null,
+      "propertyUri": "http://purl.org/dc/terms/publisher"
+    },
+    {
+      "value": "Responsable scientifique du projet : Céline Barbance-Guillot",
+      "lang": null,
+      "typeUri": null,
+      "propertyUri": "http://purl.org/dc/terms/contributor"
+    },
+    {
+      "value": "Responsable du traitement numérique : Alexei Lavrentiev",
+      "lang": null,
+      "typeUri": null,
+      "propertyUri": "http://purl.org/dc/terms/contributor"
+    },
+    {
+      "value": "Éditeur(s) scientifique(s) : Yvan G. Lepage",
+      "lang": null,
+      "typeUri": null,
+      "propertyUri": "http://purl.org/dc/terms/contributor"
+    },
+    {
+      "value": "balisage du discours direct : Alexei Lavrentiev",
+      "lang": null,
+      "typeUri": null,
+      "propertyUri": "http://purl.org/dc/terms/contributor"
+    },
+    {
+      "value": "première relecture : Dana Sleiman",
+      "lang": null,
+      "typeUri": null,
+      "propertyUri": "http://purl.org/dc/terms/contributor"
+    },
+    {
+      "value": "deuxième relecture et vérification du balisage : Lauranne Bertrand",
+      "lang": null,
+      "typeUri": null,
+      "propertyUri": "http://purl.org/dc/terms/contributor"
+    },
+    {
+      "value": "océrisation : Marion Bohy-Bunel",
+      "lang": null,
+      "typeUri": null,
+      "propertyUri": "http://purl.org/dc/terms/contributor"
+    },
+    {
+      "value": "text/xml",
+      "lang": null,
+      "typeUri": null,
+      "propertyUri": "http://purl.org/dc/terms/format"
+    },
+    {
+      "value": "fro",
+      "lang": null,
+      "typeUri": "http://purl.org/dc/terms/RFC5646",
+      "propertyUri": "http://purl.org/dc/terms/language"
+    },
+    {
+      "value": "Texte : Domaine public",
+      "lang": null,
+      "typeUri": null,
+      "propertyUri": "http://purl.org/dc/terms/rights"
+    },
+    {
+      "value": "Suppléments numériques (balisage XML-TEI, métadonnées, annotations linguistiques) : Sous licence Etalab https://www.etalab.gouv.fr/licence-ouverte-open-licence",
+      "lang": null,
+      "typeUri": null,
+      "propertyUri": "http://purl.org/dc/terms/rights"
+    },
+    {
+      "value": "1190-01-01",
+      "lang": null,
+      "typeUri": null,
+      "propertyUri": "http://purl.org/dc/terms/created"
+    },
+    {
+      "value": "2021-10-26",
+      "lang": null,
+      "typeUri": null,
+      "propertyUri": "http://purl.org/dc/terms/available"
+    },
+    {
+      "value": "2013-05-15",
+      "lang": null,
+      "typeUri": null,
+      "propertyUri": "http://purl.org/dc/terms/modified"
+    },
+    {
+      "value": "[Dialecte de l'auteur] picard",
+      "lang": null,
+      "typeUri": null,
+      "propertyUri": "http://purl.org/dc/terms/spatial"
+    },
+    {
+      "value": "Blondel de Nesle, Oeuvre lyrique, édité par Yvan G. Lepage, Paris, 1994. Publié en ligne par la Base de français médiéval, http://catalog.bfm-corpus.org/BlondNesle. Dernière révision le 2013-05-15.",
+      "lang": null,
+      "typeUri": null,
+      "propertyUri": "http://purl.org/dc/terms/bibliographicCitation"
+    },
+    {
+      "value": "Corps de texte : domaine public",
+      "lang": null,
+      "typeUri": null,
+      "propertyUri": "http://purl.org/dc/terms/rightsHolder"
+    },
+    {
+      "value": "Suppléments numériques (balisage XML-TEI, métadonnées, annotations linguistiques.) : Équipe de la BFM, ENS de Lyon, IHRIM UMR 5317",
+      "lang": null,
+      "typeUri": null,
+      "propertyUri": "http://purl.org/dc/terms/rightsHolder"
+    },
+    {
+      "value": {
+        "givenname": "",
+        "surname": "Blondel de Nesle",
+        "orcid": null,
+        "authorId": "d6f6ece3-1db6-449b-a7ae-ab4553511308",
+        "fullName": " Blondel de Nesle"
+      },
+      "propertyUri": "http://nakala.fr/terms#creator"
+    }
+  ],
+  "creDate": "2022-11-07T18:00:00+00:00",
+  "depositor": {
+    "id": "d64121bb-b7d8-11eb-817d-5254008c9c26",
+    "name": "Alexey LAVRENTEV",
+    "type": "user",
+    "username": "alavrent",
+    "givenname": "Alexey",
+    "surname": "LAVRENTEV",
+    "photo": null,
+    "organisation": null
+  },
+  "owner": {
+    "id": "d64121bb-b7d8-11eb-817d-5254008c9c26",
+    "name": "Alexey LAVRENTEV",
+    "type": "user",
+    "username": "alavrent",
+    "givenname": "Alexey",
+    "surname": "LAVRENTEV",
+    "photo": null,
+    "organisation": null
+  },
+  "isDepositor": false,
+  "isOwner": false,
+  "isAdmin": false,
+  "isEditor": false,
+  "modDate": "2025-04-18T10:23:26+00:00"
+}

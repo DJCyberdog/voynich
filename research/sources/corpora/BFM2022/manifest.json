@@ -1,0 +1,3514 @@
+{
+  "collection": "10.34847/nkl.93ee3ts1",
+  "complete": true,
+  "list_only": false,
+  "datasets": [
+    {
+      "identifier": "10.34847/nkl.422d4qq6",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.422d4qq6",
+          "name": "mirsnicjuif.xml",
+          "path": "5280c1a1931dffeb3b56ae3e0b8f45b436f9a957_mirsnicjuif.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.422d4qq6/5280c1a1931dffeb3b56ae3e0b8f45b436f9a957",
+          "bytes": 124120,
+          "sha1": "5280c1a1931dffeb3b56ae3e0b8f45b436f9a957",
+          "sha256": "987d79a59fb9f1b1aff4f5c47ca66b306c4bcb48d7954bbfb4f9655b37ef637e"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.953cu90o",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.953cu90o",
+          "name": "bestiaire.xml",
+          "path": "a108a9f68db4567552a547a7d90f6350b9baffa1_bestiaire.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.953cu90o/a108a9f68db4567552a547a7d90f6350b9baffa1",
+          "bytes": 292556,
+          "sha1": "a108a9f68db4567552a547a7d90f6350b9baffa1",
+          "sha256": "4b8ba2fddc6ce2bd05ecad432c797e872d0337ce607a29fbf478ae45c7df5fca"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.af360929",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.af360929",
+          "name": "fauvel.xml",
+          "path": "28c1828ab72796a818a0bec22ee254f746b6577d_fauvel.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.af360929/28c1828ab72796a818a0bec22ee254f746b6577d",
+          "bytes": 572608,
+          "sha1": "28c1828ab72796a818a0bec22ee254f746b6577d",
+          "sha256": "278a1386411e87260ccada1f87c2b75f7a72799c2195dc2d04c269d7b661f22a"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.9bcc76f7",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.9bcc76f7",
+          "name": "trot.xml",
+          "path": "f768794cd1b489ae35072d555c73ba777a8aa739_trot.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.9bcc76f7/f768794cd1b489ae35072d555c73ba777a8aa739",
+          "bytes": 21083,
+          "sha1": "f768794cd1b489ae35072d555c73ba777a8aa739",
+          "sha256": "df6fc134be8dc9c1111ba6341d42c87fabbaa47efc12a471d1cc7ba893b402c3"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.751a1469",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.751a1469",
+          "name": "VidPierrePetit.xml",
+          "path": "bc660c939c8f190deb1948a2762bbb372a362f7a_VidPierrePetit.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.751a1469/bc660c939c8f190deb1948a2762bbb372a362f7a",
+          "bytes": 15653,
+          "sha1": "bc660c939c8f190deb1948a2762bbb372a362f7a",
+          "sha256": "2d3b0cf8afcb90490fa91e0e85602dd2abdbfb1fd790a7f335c4b197e2a70c9a"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.0dbd4j6v",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.0dbd4j6v",
+          "name": "vergy.xml",
+          "path": "47d615d6d42173113de2337f2761ff4cfc97ecf6_vergy.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.0dbd4j6v/47d615d6d42173113de2337f2761ff4cfc97ecf6",
+          "bytes": 118756,
+          "sha1": "47d615d6d42173113de2337f2761ff4cfc97ecf6",
+          "sha256": "8e2c7c5957970f3416da7a07f27c93df7e63e85afd77f90571e20142cd346b5a"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.2f99gszy",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.2f99gszy",
+          "name": "villehardouin2.xml",
+          "path": "c62f96a05ccaf7ad10670207d65b7fe7519d7684_villehardouin2.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.2f99gszy/c62f96a05ccaf7ad10670207d65b7fe7519d7684",
+          "bytes": 479249,
+          "sha1": "c62f96a05ccaf7ad10670207d65b7fe7519d7684",
+          "sha256": "e1d05abf86b1b2a16fa1562efad6b95f921347660d1bccefbb154da733d9dcdf"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.bfb79265",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.bfb79265",
+          "name": "villehardouin1.xml",
+          "path": "6fe67c4d27cca666e01aaa7a24a68f72ab020980_villehardouin1.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.bfb79265/6fe67c4d27cca666e01aaa7a24a68f72ab020980",
+          "bytes": 311353,
+          "sha1": "6fe67c4d27cca666e01aaa7a24a68f72ab020980",
+          "sha256": "993c588d95c9623693230205bfbd073988de4231e165c49cfddffc6c3e226744"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.dff6u8rs",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.dff6u8rs",
+          "name": "YvainKu.xml",
+          "path": "a070cb2394e3f5fc4a7e69a285f6a3922e2d3516_YvainKu.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.dff6u8rs/a070cb2394e3f5fc4a7e69a285f6a3922e2d3516",
+          "bytes": 5101867,
+          "sha1": "a070cb2394e3f5fc4a7e69a285f6a3922e2d3516",
+          "sha256": "69fbfb3993e18ae284105cc8ec0dd1bb4c5e21e2e987c2e5ff9501444c5862c1"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.648457te",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.648457te",
+          "name": "tyolet.xml",
+          "path": "1174640e848bb39a8b57e57a96ff0e920f6d1938_tyolet.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.648457te/1174640e848bb39a8b57e57a96ff0e920f6d1938",
+          "bytes": 38845,
+          "sha1": "1174640e848bb39a8b57e57a96ff0e920f6d1938",
+          "sha256": "b3d612a32707e3d381a4d416efd8ec605fb973100675b6918f8312f39b4c8319"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.6ae5qr5c",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.6ae5qr5c",
+          "name": "tydorel.xml",
+          "path": "3002138dbe03810288eee037c003237999a1f521_tydorel.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.6ae5qr5c/3002138dbe03810288eee037c003237999a1f521",
+          "bytes": 29399,
+          "sha1": "3002138dbe03810288eee037c003237999a1f521",
+          "sha256": "4bc42c7885835ad1d8345dd897f0c7015a1f767bb814de81cdd438065e9d5126"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.d4029n9w",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.d4029n9w",
+          "name": "ursins.xml",
+          "path": "9f78c9f07b785258b84929da1893d6ae22abc518_ursins.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.d4029n9w/9f78c9f07b785258b84929da1893d6ae22abc518",
+          "bytes": 21901,
+          "sha1": "9f78c9f07b785258b84929da1893d6ae22abc518",
+          "sha256": "87848324d6342cabcbad410de4de33c268187cfa9f9afe9bbb136352a13860d8"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.7dfa18ky",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.7dfa18ky",
+          "name": "thebes2.xml",
+          "path": "4b6edd502671e8dbe40aa960a20ed076b906f063_thebes2.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.7dfa18ky/4b6edd502671e8dbe40aa960a20ed076b906f063",
+          "bytes": 515997,
+          "sha1": "4b6edd502671e8dbe40aa960a20ed076b906f063",
+          "sha256": "8d02f1dfe64f70d3c01b128b3171e6db6106ebb765307aa70e2f6878bce8fbc1"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.f30ao7o6",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.f30ao7o6",
+          "name": "thebes1.xml",
+          "path": "089a010b19d09e5d536d1bd29fd74a5d633b482e_thebes1.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.f30ao7o6/089a010b19d09e5d536d1bd29fd74a5d633b482e",
+          "bytes": 739172,
+          "sha1": "089a010b19d09e5d536d1bd29fd74a5d633b482e",
+          "sha256": "0300a4e639a1b27ac1356e5eb872e24bbccec8e7cc2231a8829c715922d2d9ad"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.9c0aglfv",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.9c0aglfv",
+          "name": "thomas.xml",
+          "path": "dec00a4c39aed5bdf608a75f8458400e6d659756_thomas.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.9c0aglfv/dec00a4c39aed5bdf608a75f8458400e6d659756",
+          "bytes": 367285,
+          "sha1": "dec00a4c39aed5bdf608a75f8458400e6d659756",
+          "sha256": "1a294ac292f7eb27e94cf8acb94dab9e87f1561822f0f14257e8f081c1db82b8"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.74d66vu0",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.74d66vu0",
+          "name": "theologie.xml",
+          "path": "19ded314e9747231258686fee319dfea4fc2471d_theologie.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.74d66vu0/19ded314e9747231258686fee319dfea4fc2471d",
+          "bytes": 246970,
+          "sha1": "19ded314e9747231258686fee319dfea4fc2471d",
+          "sha256": "e78a05f9f4757a2ca982be983a51c80c6a557c8837bf9ef96ddf6e3ea61a78fb"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.dc8984n7",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.dc8984n7",
+          "name": "tdechamp.xml",
+          "path": "ed01d4eb4012e20b95fe27ef23c4cef366a76259_tdechamp.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.dc8984n7/ed01d4eb4012e20b95fe27ef23c4cef366a76259",
+          "bytes": 181096,
+          "sha1": "ed01d4eb4012e20b95fe27ef23c4cef366a76259",
+          "sha256": "62d4997562c871eb43c30fad7e9aa9b2f0947bc570f5e6af0bdd79d8528479f5"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.ceacjov7",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.ceacjov7",
+          "name": "tringant.xml",
+          "path": "a27ebc43c5341ebf7a2e40331ad29fccf9f2aad7_tringant.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.ceacjov7/a27ebc43c5341ebf7a2e40331ad29fccf9f2aad7",
+          "bytes": 64358,
+          "sha1": "a27ebc43c5341ebf7a2e40331ad29fccf9f2aad7",
+          "sha256": "f68d960c9a0197cc3dd5ad2d448cb2e818b7654d4757f03b008053b443c4952c"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.f57b23q4",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.f57b23q4",
+          "name": "strasbBfm.xml",
+          "path": "e0536f7f8410fde651354d1a840ff141bc067be2_strasbBfm.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.f57b23q4/e0536f7f8410fde651354d1a840ff141bc067be2",
+          "bytes": 13304,
+          "sha1": "e0536f7f8410fde651354d1a840ff141bc067be2",
+          "sha256": "f0604bc91c0a53ba724d9831fd58d04941c87fc9293649bb64d27f9e93a23e86"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.dbdb12yj",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.dbdb12yj",
+          "name": "slethgier.xml",
+          "path": "f605b4a9f462515ac6672adb0373b2c344bd1816_slethgier.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.dbdb12yj/f605b4a9f462515ac6672adb0373b2c344bd1816",
+          "bytes": 174430,
+          "sha1": "f605b4a9f462515ac6672adb0373b2c344bd1816",
+          "sha256": "8be643fcb041cf71e5fb2da4ac386a5b5222e01a3dd798e0c08e8db2b1cd44a5"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.9aadsffn",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.9aadsffn",
+          "name": "SGenPr5.xml",
+          "path": "df5972643d67d13ba369c60546367fec557503de_SGenPr5.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.9aadsffn/df5972643d67d13ba369c60546367fec557503de",
+          "bytes": 18995,
+          "sha1": "df5972643d67d13ba369c60546367fec557503de",
+          "sha256": "dbdef386413321ffff77bc7d4c8cfca7cef0466b26f64155531a11d11cf5c206"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.8b237bwt",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.8b237bwt",
+          "name": "SLambert.xml",
+          "path": "08bb46467d3e510dcc3d47b30da9860c755151b8_SLambert.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.8b237bwt/08bb46467d3e510dcc3d47b30da9860c755151b8",
+          "bytes": 42262,
+          "sha1": "08bb46467d3e510dcc3d47b30da9860c755151b8",
+          "sha256": "863f3e00ed148b9951247f8f9e93fcc29b0673740b6325645ee1971303449acc"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.9eeaco4j",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.9eeaco4j",
+          "name": "SGenPr1.xml",
+          "path": "dd4826609f647e253dc717e602c8078be3efd654_SGenPr1.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.9eeaco4j/dd4826609f647e253dc717e602c8078be3efd654",
+          "bytes": 2295960,
+          "sha1": "dd4826609f647e253dc717e602c8078be3efd654",
+          "sha256": "38e3118b2cf6391dddb1da406a8b3eac7039ac5ffe0a6b9570b3f87c042c3939"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.1e41e350",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.1e41e350",
+          "name": "SEustPr1.xml",
+          "path": "a0a15411aea6e0b07179a91f6d485e97f23b011a_SEustPr1.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.1e41e350/a0a15411aea6e0b07179a91f6d485e97f23b011a",
+          "bytes": 843020,
+          "sha1": "a0a15411aea6e0b07179a91f6d485e97f23b011a",
+          "sha256": "d7f491ad44d74c7a28d056d4ed2015e202a9b8d905c2002a5f30380e03f1c66c"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.afe49t0o",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.afe49t0o",
+          "name": "SGenPr2.xml",
+          "path": "ed341383b72ab47931537c4aefed43ac2a458a5b_SGenPr2.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.afe49t0o/ed341383b72ab47931537c4aefed43ac2a458a5b",
+          "bytes": 85915,
+          "sha1": "ed341383b72ab47931537c4aefed43ac2a458a5b",
+          "sha256": "37dc07fce215b7caa00b7cb4c0027ee18f0118ed2645d627fa87a08f06b80b77"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.f87ara6z",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.f87ara6z",
+          "name": "SGenPr4.xml",
+          "path": "1eadd76152a3ff65560784168841453465cee3b5_SGenPr4.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.f87ara6z/1eadd76152a3ff65560784168841453465cee3b5",
+          "bytes": 18859,
+          "sha1": "1eadd76152a3ff65560784168841453465cee3b5",
+          "sha256": "2da6dd5e95f4d758fdc0d6bab67d41ce5156e91556fdc154da023d7dd04f63a3"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.9bc22j5d",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.9bc22j5d",
+          "name": "SGenPr3.xml",
+          "path": "7f745f1c8661f92bfbdce5744546ee1c6ffa9edf_SGenPr3.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.9bc22j5d/7f745f1c8661f92bfbdce5744546ee1c6ffa9edf",
+          "bytes": 12416,
+          "sha1": "7f745f1c8661f92bfbdce5744546ee1c6ffa9edf",
+          "sha256": "f41fe757db0b12178357be3b0d5f3229e53facf54ba03f02ec5a950ca73d51b1"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.ba45x88s",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.ba45x88s",
+          "name": "SermMadn.xml",
+          "path": "86ae2a1d24c66519539c57931b5251d8fa65cab5_SermMadn.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.ba45x88s/86ae2a1d24c66519539c57931b5251d8fa65cab5",
+          "bytes": 43647,
+          "sha1": "86ae2a1d24c66519539c57931b5251d8fa65cab5",
+          "sha256": "f960c0148f9053a733498676a7c8d41b778e6cdcab3eb1b0d6f98a2b07937ef6"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.afa2z894",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.afa2z894",
+          "name": "SBernCant.xml",
+          "path": "a4fa1bab76dc3d310790ac8201ca2d4f01f2ba53_SBernCant.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.afa2z894/a4fa1bab76dc3d310790ac8201ca2d4f01f2ba53",
+          "bytes": 684869,
+          "sha1": "a4fa1bab76dc3d310790ac8201ca2d4f01f2ba53",
+          "sha256": "9f7bc2f5df7a0d44289b198018a4fa53c94c63f8952391bcfb5f2b4840e17b2d"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.b535yzo2",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.b535yzo2",
+          "name": "SBath4.xml",
+          "path": "a13b1049f75be59c3d68d560080894040c8f365d_SBath4.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.b535yzo2/a13b1049f75be59c3d68d560080894040c8f365d",
+          "bytes": 12142,
+          "sha1": "a13b1049f75be59c3d68d560080894040c8f365d",
+          "sha256": "1d51f9349b68d1ad2b311946ddcb5a408f463e00a93722920c9666659328c0e4"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.eedfj70s",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.eedfj70s",
+          "name": "SBath3.xml",
+          "path": "72637b8b56e9fc82d1bd95ab48a6426abcab5343_SBath3.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.eedfj70s/72637b8b56e9fc82d1bd95ab48a6426abcab5343",
+          "bytes": 14632,
+          "sha1": "72637b8b56e9fc82d1bd95ab48a6426abcab5343",
+          "sha256": "ae667d9b21628112241ffa47c3c893cbdcb4d4f906d985e4f78b26e73c59b535"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.f0df59um",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.f0df59um",
+          "name": "SBernAn.xml",
+          "path": "619741fda32d5778f3b0d8f3e49d13c3cee5ea9a_SBernAn.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.f0df59um/619741fda32d5778f3b0d8f3e49d13c3cee5ea9a",
+          "bytes": 1478085,
+          "sha1": "619741fda32d5778f3b0d8f3e49d13c3cee5ea9a",
+          "sha256": "01d128fe916a0b2aa546ab0b3c3d987be55285be5613b006b41677f3c629e58c"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.7af4r7nv",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.7af4r7nv",
+          "name": "SBath2.xml",
+          "path": "6f2f54ff1117d121dfa88459e7478f39721e827f_SBath2.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.7af4r7nv/6f2f54ff1117d121dfa88459e7478f39721e827f",
+          "bytes": 82698,
+          "sha1": "6f2f54ff1117d121dfa88459e7478f39721e827f",
+          "sha256": "ad5ca53eb09e7975835b37d79902062d120297c6aa0e331157feb7bbf5fec326"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.7589rtfi",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.7589rtfi",
+          "name": "SBath1.xml",
+          "path": "6f857a435d146258bbddd28c7a5c342e40fe4c5e_SBath1.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.7589rtfi/6f857a435d146258bbddd28c7a5c342e40fe4c5e",
+          "bytes": 1124359,
+          "sha1": "6f857a435d146258bbddd28c7a5c342e40fe4c5e",
+          "sha256": "6c2ff9ed17c5b89851ff7564e1c78b90f17f2c5a8bd846dc48d0b0ec6ebac2dc"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.837c3143",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.837c3143",
+          "name": "SAgnesDob.xml",
+          "path": "3dbdbf3a94a75af704eb29253a37187229035adb_SAgnesDob.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.837c3143/3dbdbf3a94a75af704eb29253a37187229035adb",
+          "bytes": 39749,
+          "sha1": "3dbdbf3a94a75af704eb29253a37187229035adb",
+          "sha256": "da3b42ec20c2e6b4d1223365589d08dc32569afc0f68fe9002f28b53b5d6e285"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.5443624a",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.5443624a",
+          "name": "RutebZ.xml",
+          "path": "6f5e9bf91b5f26997c2eef1c949e435128414aae_RutebZ.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.5443624a/6f5e9bf91b5f26997c2eef1c949e435128414aae",
+          "bytes": 226069,
+          "sha1": "6f5e9bf91b5f26997c2eef1c949e435128414aae",
+          "sha256": "e7a4cfedc6e361fc3b8ce5bbd1ab622a119935f7099a985ac6e98d84bf0f37be"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.9c5d327b",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.9c5d327b",
+          "name": "sarrasin.xml",
+          "path": "517fa4fb381d501f017d9a539991403efa199333_sarrasin.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.9c5d327b/517fa4fb381d501f017d9a539991403efa199333",
+          "bytes": 22104,
+          "sha1": "517fa4fb381d501f017d9a539991403efa199333",
+          "sha256": "1f035edeb3700b6c64f1aabade580defecae28d60d93a383412b7e98f530d951"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.42e06nx5",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.42e06nx5",
+          "name": "rosel.xml",
+          "path": "f12da50d3b7d9989c34ab1635f0ea52467783816_rosel.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.42e06nx5/f12da50d3b7d9989c34ab1635f0ea52467783816",
+          "bytes": 2010445,
+          "sha1": "f12da50d3b7d9989c34ab1635f0ea52467783816",
+          "sha256": "d3523288dddb5a2c6ccd6f3c807fdd002384f118ccc83cc964dc6fecf807d1be"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.289fbm08",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.289fbm08",
+          "name": "roland.xml",
+          "path": "3883e7874e028abeab7ccf21b82700d5153c6b70_roland.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.289fbm08/3883e7874e028abeab7ccf21b82700d5153c6b70",
+          "bytes": 2950992,
+          "sha1": "3883e7874e028abeab7ccf21b82700d5153c6b70",
+          "sha256": "4357bb374260640e8bb7a98e3ece8e4e6b6386a899d3714e347843c91da7d176"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.4fbf96c2",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.4fbf96c2",
+          "name": "rosem2.xml",
+          "path": "3b59c531f4c05b90f44f485dfa77583e137d795b_rosem2.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.4fbf96c2/3b59c531f4c05b90f44f485dfa77583e137d795b",
+          "bytes": 2455720,
+          "sha1": "3b59c531f4c05b90f44f485dfa77583e137d795b",
+          "sha256": "3e59a3401cf12b00a7883bd38d108b2659314a612028d7c15cb0175658f76a4e"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.ac79n6xq",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.ac79n6xq",
+          "name": "rosem1.xml",
+          "path": "e611a08b629a1a74e575f3d10e605d34c8823608_rosem1.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.ac79n6xq/e611a08b629a1a74e575f3d10e605d34c8823608",
+          "bytes": 474826,
+          "sha1": "e611a08b629a1a74e575f3d10e605d34c8823608",
+          "sha256": "9a41f20e0cfac98428bcf96a417322512e12477c53a99cf945227a7dc62d440f"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.49fefla8",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.49fefla8",
+          "name": "rosem3.xml",
+          "path": "8acaebc78deeb8ef61f4522c9f5cccf462cabe51_rosem3.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.49fefla8/8acaebc78deeb8ef61f4522c9f5cccf462cabe51",
+          "bytes": 561259,
+          "sha1": "8acaebc78deeb8ef61f4522c9f5cccf462cabe51",
+          "sha256": "6ca7b88b59bc7684ee6fe3e7837fab4f555840c18ac92905f473ec13645a89dc"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.0af1k30s",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.0af1k30s",
+          "name": "renart11.xml",
+          "path": "ba39b968e4bcf7e58a6f596f153a13d3f2986276_renart11.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.0af1k30s/ba39b968e4bcf7e58a6f596f153a13d3f2986276",
+          "bytes": 176757,
+          "sha1": "ba39b968e4bcf7e58a6f596f153a13d3f2986276",
+          "sha256": "5884c25d2ae465b9a0785a83b2068d6b6ed6fd18a650aa77385f1f250e2a45c2"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.ed664i29",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.ed664i29",
+          "name": "renart10.xml",
+          "path": "72420dcf372bcd5533064dedbfcaf00743191bb5_renart10.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.ed664i29/72420dcf372bcd5533064dedbfcaf00743191bb5",
+          "bytes": 255034,
+          "sha1": "72420dcf372bcd5533064dedbfcaf00743191bb5",
+          "sha256": "851d7cdd805e2eb1bc39da4348b012ce9dd8e782968c1f5ccb3e70cf91328e8a"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.6b388id9",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.6b388id9",
+          "name": "regcrim1.xml",
+          "path": "2723d3dc2f8a114809c2c9bc162ed0dee96999b5_regcrim1.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.6b388id9/2723d3dc2f8a114809c2c9bc162ed0dee96999b5",
+          "bytes": 2035142,
+          "sha1": "2723d3dc2f8a114809c2c9bc162ed0dee96999b5",
+          "sha256": "6121d75c7a2e97c31388853c336fb4ec63058c5d86522e5d16ad88b450dc33ab"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.4c0539z6",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.4c0539z6",
+          "name": "ressource.xml",
+          "path": "0c144096244b79a1219d3237df5cac105aa8dabb_ressource.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.4c0539z6/0c144096244b79a1219d3237df5cac105aa8dabb",
+          "bytes": 114271,
+          "sha1": "0c144096244b79a1219d3237df5cac105aa8dabb",
+          "sha256": "9bae630ec8ebf7c32d285822107028aa4002ad50e6aa712bba91d077c4644cfc"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.92630s0p",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.92630s0p",
+          "name": "regcrim2.xml",
+          "path": "cb4fee6b6995c920d66e5ab2a4dcb5b024247680_regcrim2.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.92630s0p/cb4fee6b6995c920d66e5ab2a4dcb5b024247680",
+          "bytes": 1071181,
+          "sha1": "cb4fee6b6995c920d66e5ab2a4dcb5b024247680",
+          "sha256": "739646df42274e13fded3ca042148a797523110b188ff44348e725be8512fccb"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.1d7av3je",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.1d7av3je",
+          "name": "QJoyesKa.xml",
+          "path": "dfe3c003daec51a9c4e040ab62db52225f429071_QJoyesKa.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.1d7av3je/dfe3c003daec51a9c4e040ab62db52225f429071",
+          "bytes": 1650011,
+          "sha1": "dfe3c003daec51a9c4e040ab62db52225f429071",
+          "sha256": "886e26775ea395ea22b1122895bd4271e5e2dbd757a473659de64611a9b3dbcf"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.dfb27v81",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.dfb27v81",
+          "name": "qgraal_cm.xml",
+          "path": "51b0ea60de6610ad02eb15c5a6ae9c9edbad6dd2_qgraal_cm.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.dfb27v81/51b0ea60de6610ad02eb15c5a6ae9c9edbad6dd2",
+          "bytes": 6553526,
+          "sha1": "51b0ea60de6610ad02eb15c5a6ae9c9edbad6dd2",
+          "sha256": "4a6cee573d7115bc71076b9b71c5da713a862d5bc609483f2aeb4f85501afb86"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.3cf826l8",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.3cf826l8",
+          "name": "qlr.xml",
+          "path": "955a7c8b5f1833dd538d6951fcd90c2a823b6eda_qlr.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.3cf826l8/955a7c8b5f1833dd538d6951fcd90c2a823b6eda",
+          "bytes": 3408448,
+          "sha1": "955a7c8b5f1833dd538d6951fcd90c2a823b6eda",
+          "sha256": "75e26d1f1cf625974a17e2e2529a24dbdb4bfe76d0f283204e0afbfe7c8cb431"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.b71e8eus",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.b71e8eus",
+          "name": "quenouilles2.xml",
+          "path": "e3e0c89a273e49758aadcb3778ab508000fc157f_quenouilles2.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.b71e8eus/e3e0c89a273e49758aadcb3778ab508000fc157f",
+          "bytes": 103825,
+          "sha1": "e3e0c89a273e49758aadcb3778ab508000fc157f",
+          "sha256": "88cd02c5fc783a24c8ae666b07d583d1835d4618725aa8b07eb8e68e194e393b"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.cedcus2w",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.cedcus2w",
+          "name": "quadrilogue.xml",
+          "path": "6ead79f95b3adc33ebd9147c79d49b339e69a58a_quadrilogue.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.cedcus2w/6ead79f95b3adc33ebd9147c79d49b339e69a58a",
+          "bytes": 122842,
+          "sha1": "6ead79f95b3adc33ebd9147c79d49b339e69a58a",
+          "sha256": "61a18e8b8580ece94a67ca52cb7934b7fc17e46490e817ec95fd5f18c3c7fea8"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.aa6b61y9",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.aa6b61y9",
+          "name": "quenouilles1.xml",
+          "path": "953c1b129fba1852a0684e9bfecdf2c7e4046d3b_quenouilles1.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.aa6b61y9/953c1b129fba1852a0684e9bfecdf2c7e4046d3b",
+          "bytes": 58930,
+          "sha1": "953c1b129fba1852a0684e9bfecdf2c7e4046d3b",
+          "sha256": "b9456b1b59da22ee91ca80b5a482bed931eaf22169a081bcce4377bbe4ef999c"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.558cd5pt",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.558cd5pt",
+          "name": "PercevalKu.xml",
+          "path": "4e75cd7ee4361fd9ee4aed58abdba2aaf5cb25fe_PercevalKu.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.558cd5pt/4e75cd7ee4361fd9ee4aed58abdba2aaf5cb25fe",
+          "bytes": 7652510,
+          "sha1": "4e75cd7ee4361fd9ee4aed58abdba2aaf5cb25fe",
+          "sha256": "71273ba1ef1034c5e8d9bd4e1ae41834cbdca7fe6640ae0bc403e9bbf1670273"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.3f0e8ioj",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.3f0e8ioj",
+          "name": "passpal.xml",
+          "path": "0975470749eb3e91b210a15412e9e9e8e8de57aa_passpal.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.3f0e8ioj/0975470749eb3e91b210a15412e9e9e8e8de57aa",
+          "bytes": 384943,
+          "sha1": "0975470749eb3e91b210a15412e9e9e8e8de57aa",
+          "sha256": "9b55df3ae83890e07e6b106df5de4693a454ef6d25c3652abf8e74b1192a1e41"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.0abavpd9",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.0abavpd9",
+          "name": "PsOrne.xml",
+          "path": "6c35f95eaf22a0b5fafb5b681872ac0a62fe2eb7_PsOrne.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.0abavpd9/6c35f95eaf22a0b5fafb5b681872ac0a62fe2eb7",
+          "bytes": 13187,
+          "sha1": "6c35f95eaf22a0b5fafb5b681872ac0a62fe2eb7",
+          "sha256": "92d51402619622fa58fbf2ecce2bf496ebd55095b7d5938f9a31b4165ded40ba"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.afa206ms",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.afa206ms",
+          "name": "prov.xml",
+          "path": "9b2071b97b3f310be3894c406cd6fd7e5d38f5e0_prov.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.afa206ms/9b2071b97b3f310be3894c406cd6fd7e5d38f5e0",
+          "bytes": 270533,
+          "sha1": "9b2071b97b3f310be3894c406cd6fd7e5d38f5e0",
+          "sha256": "17f65588ab8cdb216a96b682a81962c3b43923da42bec20b94a2c79c73527c67"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.e4d2369t",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.e4d2369t",
+          "name": "plaidsmortemer.xml",
+          "path": "9a438b7987591728f02baf40324ea087f426429c_plaidsmortemer.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.e4d2369t/9a438b7987591728f02baf40324ea087f426429c",
+          "bytes": 95460,
+          "sha1": "9a438b7987591728f02baf40324ea087f426429c",
+          "sha256": "65c568b22caddf4df4acda3c8306d82784c0fc167cfb4dd622371b3b9a18c2af"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.c9c81ul5",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.c9c81ul5",
+          "name": "ProvSerlo.xml",
+          "path": "9bc68535a6f8be130da82f9d84775676c2a4a748_ProvSerlo.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.c9c81ul5/9bc68535a6f8be130da82f9d84775676c2a4a748",
+          "bytes": 19791,
+          "sha1": "9bc68535a6f8be130da82f9d84775676c2a4a748",
+          "sha256": "7854a640bb19eb64f807b0d3cbb1f6c55e4d752f5ff0a66c6b51bec00bf1ff41"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.2c72p8d6",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.2c72p8d6",
+          "name": "passbonnes.xml",
+          "path": "adcca5bf8348b88d50cf347045bb210ac9b33c21_passbonnes.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.2c72p8d6/adcca5bf8348b88d50cf347045bb210ac9b33c21",
+          "bytes": 127885,
+          "sha1": "adcca5bf8348b88d50cf347045bb210ac9b33c21",
+          "sha256": "789de9c12693922b3121e71fbf54e170442d2b49fe26b3881c2d59fda8c8cd62"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.cec351oi",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.cec351oi",
+          "name": "oxfps.xml",
+          "path": "95588b4a1c9ee44b2fb216905bde5ee6fa23570a_oxfps.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.cec351oi/95588b4a1c9ee44b2fb216905bde5ee6fa23570a",
+          "bytes": 317569,
+          "sha1": "95588b4a1c9ee44b2fb216905bde5ee6fa23570a",
+          "sha256": "3b00cacb1b9236e99944c880010b0f48cfbd6894443ea242d8c0d7a83b04ee10"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.7b11q6yo",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.7b11q6yo",
+          "name": "moree.xml",
+          "path": "99ebda89335c86ea334cf2faf512e238b9305fd6_moree.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.7b11q6yo/99ebda89335c86ea334cf2faf512e238b9305fd6",
+          "bytes": 4661415,
+          "sha1": "99ebda89335c86ea334cf2faf512e238b9305fd6",
+          "sha256": "35e5714c77287acaf7a96230e9379f155b255a2ea0fb9b06433702b51c91d4a9"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.37a2q4iu",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.37a2q4iu",
+          "name": "passion.xml",
+          "path": "9f0814880bfecc3f25fda6e50451c6533bc95a61_passion.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.37a2q4iu/9f0814880bfecc3f25fda6e50451c6533bc95a61",
+          "bytes": 359887,
+          "sha1": "9f0814880bfecc3f25fda6e50451c6533bc95a61",
+          "sha256": "16b765ee2ccfcef6111e0b36021f1152a3ea89f66e61911f570b30f24317abf0"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.03afsboc",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.03afsboc",
+          "name": "nabaret.xml",
+          "path": "a3d8560ca71e887d81beac20b6478400063bbb9b_nabaret.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.03afsboc/a3d8560ca71e887d81beac20b6478400063bbb9b",
+          "bytes": 10055,
+          "sha1": "a3d8560ca71e887d81beac20b6478400063bbb9b",
+          "sha256": "61d3709c4c762162b68c7b40b8f805b0a9a6728678c93561fbbf8f882833e9f4"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.32fd0ho5",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.32fd0ho5",
+          "name": "MirNDOrl.xml",
+          "path": "0b1045a046f3ac37e34ca95ed1484fb01596014c_MirNDOrl.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.32fd0ho5/0b1045a046f3ac37e34ca95ed1484fb01596014c",
+          "bytes": 43129,
+          "sha1": "0b1045a046f3ac37e34ca95ed1484fb01596014c",
+          "sha256": "34a8a671380e1630b8c2d8a53e76b65ac81e2a525b60e30cf556c79933692cb3"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.aa50v9q6",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.aa50v9q6",
+          "name": "MirNDChartr.xml",
+          "path": "37a0a65743cd8d788797f0b214a576f452557a79_MirNDChartr.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.aa50v9q6/37a0a65743cd8d788797f0b214a576f452557a79",
+          "bytes": 317753,
+          "sha1": "37a0a65743cd8d788797f0b214a576f452557a79",
+          "sha256": "e02d73b63c1e88643cf6a4a56c70d7de39c041575e4e7fa83d05cd2796e6b866"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.e4375465",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.e4375465",
+          "name": "menreims.xml",
+          "path": "75c24af298dc6ee528ac72bc84ae716e7fbd0e9e_menreims.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.e4375465/75c24af298dc6ee528ac72bc84ae716e7fbd0e9e",
+          "bytes": 266225,
+          "sha1": "75c24af298dc6ee528ac72bc84ae716e7fbd0e9e",
+          "sha256": "923c47cd7a1c4d8789770d47339c71834d2124365f40434dcebcc625a01fe35e"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.7015yg08",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.7015yg08",
+          "name": "menagier.xml",
+          "path": "8b453511d549c13b3647dc7f864dec012c05447c_menagier.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.7015yg08/8b453511d549c13b3647dc7f864dec012c05447c",
+          "bytes": 666876,
+          "sha1": "8b453511d549c13b3647dc7f864dec012c05447c",
+          "sha256": "d2d6a009e4bdca77ed584b974ab6d930db788220762bb75cf00c19140050c189"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.53880se8",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.53880se8",
+          "name": "monstre.xml",
+          "path": "e9226126dfa86c1f5c88efe8c78e8078512a444c_monstre.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.53880se8/e9226126dfa86c1f5c88efe8c78e8078512a444c",
+          "bytes": 488924,
+          "sha1": "e9226126dfa86c1f5c88efe8c78e8078512a444c",
+          "sha256": "e5da060970cde64f21c3cb4b17228ce3cbcba0876979cf1d1e3f422fbed9d468"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.24d97ixm",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.24d97ixm",
+          "name": "mf.xml",
+          "path": "bf271d1f1636b55892a04827eee60d56685603cd_mf.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.24d97ixm/bf271d1f1636b55892a04827eee60d56685603cd",
+          "bytes": 257284,
+          "sha1": "bf271d1f1636b55892a04827eee60d56685603cd",
+          "sha256": "2324fa53e9cae5003e89b9c271d779f38c8072c2b988fec6e1c400d4054370ee"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.83044d4b",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.83044d4b",
+          "name": "maniere1396.xml",
+          "path": "8135b2f82da2c1d2d682c2249ac1ba7523a1def8_maniere1396.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.83044d4b/8135b2f82da2c1d2d682c2249ac1ba7523a1def8",
+          "bytes": 1417367,
+          "sha1": "8135b2f82da2c1d2d682c2249ac1ba7523a1def8",
+          "sha256": "7cea0f941ca66e94227f72add559953ddec1b4e2412046094ae32a6b0c4427c7"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.11cfomx6",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.11cfomx6",
+          "name": "magloire3.xml",
+          "path": "7f0a03e3eaa7e1ffb6bc53fcc48c771eba521a86_magloire3.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.11cfomx6/7f0a03e3eaa7e1ffb6bc53fcc48c771eba521a86",
+          "bytes": 201340,
+          "sha1": "7f0a03e3eaa7e1ffb6bc53fcc48c771eba521a86",
+          "sha256": "2a4261e10df0bdd60c94b57ed59402d60d99341709e7ee27f3bca4b18ea47484"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.7f23c940",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.7f23c940",
+          "name": "maniere1415.xml",
+          "path": "eab5430484f4df38551259be1bde42ea004b2fa7_maniere1415.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.7f23c940/eab5430484f4df38551259be1bde42ea004b2fa7",
+          "bytes": 302563,
+          "sha1": "eab5430484f4df38551259be1bde42ea004b2fa7",
+          "sha256": "a3c049f47fea4c4470bd55043cb35201dc241e12a101a0ddde79aa410c91e954"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.bcb2o7tt",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.bcb2o7tt",
+          "name": "maniere1399.xml",
+          "path": "6701d9bc388b7ff17d66fb7739652e957594ecc8_maniere1399.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.bcb2o7tt/6701d9bc388b7ff17d66fb7739652e957594ecc8",
+          "bytes": 506981,
+          "sha1": "6701d9bc388b7ff17d66fb7739652e957594ecc8",
+          "sha256": "88c8e58ec05bdf62227133e4fbcb7f0d650cf1a7f27a4ee4b97810d8b5c73d44"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.2f683c5s",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.2f683c5s",
+          "name": "melion.xml",
+          "path": "ed192e853e4bfa73ce6ee83198fbb05159845723_melion.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.2f683c5s/ed192e853e4bfa73ce6ee83198fbb05159845723",
+          "bytes": 33933,
+          "sha1": "ed192e853e4bfa73ce6ee83198fbb05159845723",
+          "sha256": "a821d34e98b417ad5109390642db5251456371ec6675b7e09befea065ec868e7"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.34af7q17",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.34af7q17",
+          "name": "melusine.xml",
+          "path": "e8938ee89225b6e20e4bac11f582d637480c5fce_melusine.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.34af7q17/e8938ee89225b6e20e4bac11f582d637480c5fce",
+          "bytes": 765650,
+          "sha1": "e8938ee89225b6e20e4bac11f582d637480c5fce",
+          "sha256": "f72986a9615e7d4fb572dd98c3a4e0afda69a41c48d1bfafb044a49d60fa1a49"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.17a57o47",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.17a57o47",
+          "name": "Lapidfp.xml",
+          "path": "e920ed60000ba7090e191c0fc52463f26370611b_Lapidfp.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.17a57o47/e920ed60000ba7090e191c0fc52463f26370611b",
+          "bytes": 276416,
+          "sha1": "e920ed60000ba7090e191c0fc52463f26370611b",
+          "sha256": "a2406f56a35953ff5677faedf8230e1d3add38d75a98ad9c69d240cdad86c877"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.f4fby86r",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.f4fby86r",
+          "name": "Lapidal.xml",
+          "path": "fde6daf7bb905d191b64c8fcfa44c113b289d939_Lapidal.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.f4fby86r/fde6daf7bb905d191b64c8fcfa44c113b289d939",
+          "bytes": 94269,
+          "sha1": "fde6daf7bb905d191b64c8fcfa44c113b289d939",
+          "sha256": "08e3797be4534f3eb4bdc9b8abf443dcdd645d4c0386c47b34d21b3f5425ae73"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.29bdm1f6",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.29bdm1f6",
+          "name": "jouvencel2.xml",
+          "path": "34d53780c795cf7f09b185a1f3eff85e0e65a086_jouvencel2.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.29bdm1f6/34d53780c795cf7f09b185a1f3eff85e0e65a086",
+          "bytes": 1225621,
+          "sha1": "34d53780c795cf7f09b185a1f3eff85e0e65a086",
+          "sha256": "eb169234dd7e3e34b94b7ee311c8711bcd6e11a9c0306e5a38118a2731b8252c"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.add73700",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.add73700",
+          "name": "lecheor.xml",
+          "path": "fed27c19d433e0748457013505f00b3402460ff9_lecheor.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.add73700/fed27c19d433e0748457013505f00b3402460ff9",
+          "bytes": 13351,
+          "sha1": "fed27c19d433e0748457013505f00b3402460ff9",
+          "sha256": "c73551ced02fd6761632a0317dfcb0f37aaf2b70e49f3ae44cf93fdaaff76bce"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.37b089er",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.37b089er",
+          "name": "Juise.xml",
+          "path": "3558d7599aefc50a7a23b4d2a3a086f4cd2806d0_Juise.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.37b089er/3558d7599aefc50a7a23b4d2a3a086f4cd2806d0",
+          "bytes": 38898,
+          "sha1": "3558d7599aefc50a7a23b4d2a3a086f4cd2806d0",
+          "sha256": "03126457b7b1d884957b4e05935447f7f516ada735fab25765cd9b2dd3bda8ef"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.faeebcnf",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.faeebcnf",
+          "name": "jonas.xml",
+          "path": "6eb81c68afa92fda247200502b1bf97b486b9dd1_jonas.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.faeebcnf/6eb81c68afa92fda247200502b1bf97b486b9dd1",
+          "bytes": 38715,
+          "sha1": "6eb81c68afa92fda247200502b1bf97b486b9dd1",
+          "sha256": "50ce822e27f9bba3206d165f9cdafc8743d8024e89507ac4db176f32b3662c06"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.4ec9qmgu",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.4ec9qmgu",
+          "name": "jehpar.xml",
+          "path": "3bf72853fa2b9dfaeaa88a42eb72a9de84bdf36f_jehpar.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.4ec9qmgu/3bf72853fa2b9dfaeaa88a42eb72a9de84bdf36f",
+          "bytes": 1357831,
+          "sha1": "3bf72853fa2b9dfaeaa88a42eb72a9de84bdf36f",
+          "sha256": "728c64689e8bb336d5da1e09a40dcb6a9f44a354b40b299d6adfd5bd1f2d69ca"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.28eb61ym",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.28eb61ym",
+          "name": "JAntInv.xml",
+          "path": "3e47a31a47aa02f13510261cb817475e2aaeb7ef_JAntInv.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.28eb61ym/3e47a31a47aa02f13510261cb817475e2aaeb7ef",
+          "bytes": 2487536,
+          "sha1": "3e47a31a47aa02f13510261cb817475e2aaeb7ef",
+          "sha256": "dcff10abb802bd94dc5108ae0fe4c61db8a016f94eda577831ae828dd7805a3e"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.a95a31c0",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.a95a31c0",
+          "name": "ImMondePrK.xml",
+          "path": "d2fa30ee4f550f59d71f43401314f8f471e66d81_ImMondePrK.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.a95a31c0/d2fa30ee4f550f59d71f43401314f8f471e66d81",
+          "bytes": 2202122,
+          "sha1": "d2fa30ee4f550f59d71f43401314f8f471e66d81",
+          "sha256": "602dfa726a2847cd3cf9756ed570c563339cd66285bafd506383e1d5d5beb3ff"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.b47cny05",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.b47cny05",
+          "name": "jouvencel1.xml",
+          "path": "eefb613a4d983d2bef877a824895978fc7071509_jouvencel1.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.b47cny05/eefb613a4d983d2bef877a824895978fc7071509",
+          "bytes": 906310,
+          "sha1": "eefb613a4d983d2bef877a824895978fc7071509",
+          "sha256": "4e72b4e0452fd8a1bedd5f013c68afc38c2e3c0a2b4408c9f859423308bf3167"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.abb18883",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.abb18883",
+          "name": "JAntRect.xml",
+          "path": "5f4a1acd91b9812749b8d821f16db56033ecbc37_JAntRect.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.abb18883/5f4a1acd91b9812749b8d821f16db56033ecbc37",
+          "bytes": 2412181,
+          "sha1": "5f4a1acd91b9812749b8d821f16db56033ecbc37",
+          "sha256": "b2f98769aa1c360c78cf51d1b98adb9fae43059ec30759924a42e77bf6636ff2"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.f4bf60v0",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.f4bf60v0",
+          "name": "GuillMachLyonH.xml",
+          "path": "6eaa6a1d2c4e568fe2fea4369b2caac2aba9074b_GuillMachLyonH.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.f4bf60v0/6eaa6a1d2c4e568fe2fea4369b2caac2aba9074b",
+          "bytes": 108678,
+          "sha1": "6eaa6a1d2c4e568fe2fea4369b2caac2aba9074b",
+          "sha256": "46b09072968b26eb457a2cd2d08c1242af90b81c79b79b0653a81bc0553b14f5"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.9cafuiw9",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.9cafuiw9",
+          "name": "GuillMachFortuneH.xml",
+          "path": "c7ad713790d44dbba8af2e3c512d9bcd127cda35_GuillMachFortuneH.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.9cafuiw9/c7ad713790d44dbba8af2e3c512d9bcd127cda35",
+          "bytes": 202039,
+          "sha1": "c7ad713790d44dbba8af2e3c512d9bcd127cda35",
+          "sha256": "c2312dcb3775d38e544e02260459edbcd505be798effa933aa3c3aed4179bfd4"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.e15d3n43",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.e15d3n43",
+          "name": "guingamor.xml",
+          "path": "d31e4e05086efd91cd5f9f8b197f24ec55c5ed4f_guingamor.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.e15d3n43/d31e4e05086efd91cd5f9f8b197f24ec55c5ed4f",
+          "bytes": 37866,
+          "sha1": "d31e4e05086efd91cd5f9f8b197f24ec55c5ed4f",
+          "sha256": "5e3d1bb2f4f847a0656f209bc8ec396e89bbd1fe6d359365098e85b720f01f82"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.2c8fz0ry",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.2c8fz0ry",
+          "name": "GuillMachPlourH.xml",
+          "path": "7d4a62f9ca98578c07cf983927edc608e6525e47_GuillMachPlourH.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.2c8fz0ry/7d4a62f9ca98578c07cf983927edc608e6525e47",
+          "bytes": 16023,
+          "sha1": "7d4a62f9ca98578c07cf983927edc608e6525e47",
+          "sha256": "752912d1060a0d876331428e055bd0025f59073141a9803bd35dff7646f99298"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.eda527iv",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.eda527iv",
+          "name": "guill1.xml",
+          "path": "97d0f169e279363ae1a57d29679d099492b0210c_guill1.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.eda527iv/97d0f169e279363ae1a57d29679d099492b0210c",
+          "bytes": 520076,
+          "sha1": "97d0f169e279363ae1a57d29679d099492b0210c",
+          "sha256": "559440e4a2ec5d80785278ad867dfa15c9f5a3d9305dc47a651e72bc780e2478"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.3764kli3",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.3764kli3",
+          "name": "hlanc.xml",
+          "path": "e435381ea513136e01474fb96398ee78d3bf0bbb_hlanc.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.3764kli3/e435381ea513136e01474fb96398ee78d3bf0bbb",
+          "bytes": 456603,
+          "sha1": "e435381ea513136e01474fb96398ee78d3bf0bbb",
+          "sha256": "b01dd26690768dd82fba6ff23955ed07cc89e24389b9346bca10ee29762a36a9"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.39bec375",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.39bec375",
+          "name": "grchron9.xml",
+          "path": "e350c7dc2607dffe24f125741f9b421a7982e423_grchron9.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.39bec375/e350c7dc2607dffe24f125741f9b421a7982e423",
+          "bytes": 623254,
+          "sha1": "e350c7dc2607dffe24f125741f9b421a7982e423",
+          "sha256": "040c4aa7e36669a8a2e5f4eb95087a26c208e91ddf73d241efc29a4ce39f1227"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.4865r68a",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.4865r68a",
+          "name": "grchron1.xml",
+          "path": "553c4d0a985ecd31745b0c8166d4e211ba27f543_grchron1.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.4865r68a/553c4d0a985ecd31745b0c8166d4e211ba27f543",
+          "bytes": 871508,
+          "sha1": "553c4d0a985ecd31745b0c8166d4e211ba27f543",
+          "sha256": "7c185afb346e4a39fac5380c31202a9455c8e7800e73d9fa35a583c0595b8fbb"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.1503sv9a",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.1503sv9a",
+          "name": "graelent.xml",
+          "path": "fa4585b2461f79e63fa4f79c66eb8521c7a6b147_graelent.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.1503sv9a/fa4585b2461f79e63fa4f79c66eb8521c7a6b147",
+          "bytes": 40395,
+          "sha1": "fa4585b2461f79e63fa4f79c66eb8521c7a6b147",
+          "sha256": "1986c4bad0d5af6ef423c00b1ea36c9f148d7dc621e726fe80034b7cabacf17a"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.6a8d0n5f",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.6a8d0n5f",
+          "name": "gormont.xml",
+          "path": "72062b36d6258a8b9b535a564a0be93f5f12e6ab_gormont.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.6a8d0n5f/72062b36d6258a8b9b535a564a0be93f5f12e6ab",
+          "bytes": 90641,
+          "sha1": "72062b36d6258a8b9b535a564a0be93f5f12e6ab",
+          "sha256": "d2c7b3095964b7bb3fe849ce431914ebc58cf027df318355747a27ed503373f2"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.3cc47izc",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.3cc47izc",
+          "name": "grchron_j2c5.xml",
+          "path": "0ec9a1f4ce257f22f1d78e5dc8964f335d06ea3c_grchron_j2c5.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.3cc47izc/0ec9a1f4ce257f22f1d78e5dc8964f335d06ea3c",
+          "bytes": 85198,
+          "sha1": "0ec9a1f4ce257f22f1d78e5dc8964f335d06ea3c",
+          "sha256": "b573f0ea5b0a31169b37a718d577d5b2a914be73b43f44683981d4405d2059a7"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.ffcf0e15",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.ffcf0e15",
+          "name": "floire_jl.xml",
+          "path": "4bfa7150bd44c3197d928712b6426d14899f5255_floire_jl.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.ffcf0e15/4bfa7150bd44c3197d928712b6426d14899f5255",
+          "bytes": 384100,
+          "sha1": "4bfa7150bd44c3197d928712b6426d14899f5255",
+          "sha256": "d7689c49e6f59508b2388220799210d9275d32c3a7bcd1481272957f67dd494b"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.0faan7tq",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.0faan7tq",
+          "name": "Fantosme.xml",
+          "path": "acc4577495732c4534a6671a0f65acb6bc8dfe0a_Fantosme.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.0faan7tq/acc4577495732c4534a6671a0f65acb6bc8dfe0a",
+          "bytes": 276489,
+          "sha1": "acc4577495732c4534a6671a0f65acb6bc8dfe0a",
+          "sha256": "4c473e808c6d8653aa13ffa2d0aa45e937d826b8bd0b2ef657191b892d49bea0"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.540b76y4",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.540b76y4",
+          "name": "gcoin1.xml",
+          "path": "00e8daca5787d080cc1827fa8c2e4a4e67e1d6ad_gcoin1.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.540b76y4/00e8daca5787d080cc1827fa8c2e4a4e67e1d6ad",
+          "bytes": 990357,
+          "sha1": "00e8daca5787d080cc1827fa8c2e4a4e67e1d6ad",
+          "sha256": "fb13a4423cfe3f7e322a8a044613c14bea4f59a70265b6c9bc3d13b7338c7fa4"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.19bbm590",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.19bbm590",
+          "name": "fouke.xml",
+          "path": "b5139e4597deccb3060e71574c6d65728b59cca7_fouke.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.19bbm590/b5139e4597deccb3060e71574c6d65728b59cca7",
+          "bytes": 377147,
+          "sha1": "b5139e4597deccb3060e71574c6d65728b59cca7",
+          "sha256": "c6bd72293bf4a64799ee1a0522ac78884bc874193ea6223251ca042159f73aa8"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.19d8kke3",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.19d8kke3",
+          "name": "fournival.xml",
+          "path": "dea834abaf42c9c25be9025a6d12029ce1d9c663_fournival.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.19d8kke3/dea834abaf42c9c25be9025a6d12029ce1d9c663",
+          "bytes": 319178,
+          "sha1": "dea834abaf42c9c25be9025a6d12029ce1d9c663",
+          "sha256": "94a499d7f8ba26750f98136e36920a39ef8cc96a3f9e32ba6a1b7d78bcb9ac52"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.ea8b1104",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.ea8b1104",
+          "name": "EpMontDeu.xml",
+          "path": "220e1bfd2093ad33c90020953f9a915e899c1d6d_EpMontDeu.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.ea8b1104/220e1bfd2093ad33c90020953f9a915e899c1d6d",
+          "bytes": 181983,
+          "sha1": "220e1bfd2093ad33c90020953f9a915e899c1d6d",
+          "sha256": "e8bfe04cf1eafe7cd697a4829362de6142403bcb3562f94d633731940ae01baf"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.dbcc1dmo",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.dbcc1dmo",
+          "name": "eneas2.xml",
+          "path": "f80e849230536d7b9b949fdc088a5930943b2b57_eneas2.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.dbcc1dmo/f80e849230536d7b9b949fdc088a5930943b2b57",
+          "bytes": 768018,
+          "sha1": "f80e849230536d7b9b949fdc088a5930943b2b57",
+          "sha256": "22058b98e2447769e1eab8fd85ce6f86bc2880de8c42315b1f06e59a956503e6"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.d834xuuo",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.d834xuuo",
+          "name": "eulaliBfm.xml",
+          "path": "b43da9dd2528946f3c6f773cd60ca77c06f7d722_eulaliBfm.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.d834xuuo/b43da9dd2528946f3c6f773cd60ca77c06f7d722",
+          "bytes": 16363,
+          "sha1": "b43da9dd2528946f3c6f773cd60ca77c06f7d722",
+          "sha256": "9dbb2a261fe4e1ca2e7d204787c4e7705924f7efdc92bb7d0840544043c3ae6f"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.07af5m77",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.07af5m77",
+          "name": "ErecKu.xml",
+          "path": "0600f974e0b72a0bbb2232aedd7f05db4dacc93e_ErecKu.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.07af5m77/0600f974e0b72a0bbb2232aedd7f05db4dacc93e",
+          "bytes": 5603063,
+          "sha1": "0600f974e0b72a0bbb2232aedd7f05db4dacc93e",
+          "sha256": "4c6c3c5c12ede87f928797ade8b5204053835fb27b6fd9d78f4e7305f019b152"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.0269735z",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.0269735z",
+          "name": "eracle.xml",
+          "path": "d5f03b5cd49168d2d77a00cf87d45eed9025b9ee_eracle.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.0269735z/d5f03b5cd49168d2d77a00cf87d45eed9025b9ee",
+          "bytes": 766112,
+          "sha1": "d5f03b5cd49168d2d77a00cf87d45eed9025b9ee",
+          "sha256": "983b8268da46d1779328d3b8105d192e33cb7b0b17cdc48e3eb50e5d72ff8b8a"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.80faksz3",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.80faksz3",
+          "name": "espine.xml",
+          "path": "3fe5e5e044266431aa0195d0aed07aed1ca43e30_espine.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.80faksz3/3fe5e5e044266431aa0195d0aed07aed1ca43e30",
+          "bytes": 31378,
+          "sha1": "3fe5e5e044266431aa0195d0aed07aed1ca43e30",
+          "sha256": "78c374ec53ce0383a3f25653a270f28f7c33f0394e1d79e24388969bfe44582d"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.0c18j959",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.0c18j959",
+          "name": "edconfcambr.xml",
+          "path": "f359154bf4b9186faed0d634c732a3e4133d1c65_edconfcambr.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.0c18j959/f359154bf4b9186faed0d634c732a3e4133d1c65",
+          "bytes": 256167,
+          "sha1": "f359154bf4b9186faed0d634c732a3e4133d1c65",
+          "sha256": "2ad94e66e8a47d2e23661eb609c071768164ea73f0530bf2c76a3f4e1d2cc561"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.ec2553q4",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.ec2553q4",
+          "name": "doon.xml",
+          "path": "ed35079fef2dbdfc693c360ff3548bd26c4440e2_doon.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.ec2553q4/ed35079fef2dbdfc693c360ff3548bd26c4440e2",
+          "bytes": 20495,
+          "sha1": "ed35079fef2dbdfc693c360ff3548bd26c4440e2",
+          "sha256": "2c4d9a5dd072c1cffcc038f0435f75bd37e8003d54aa9a4a0b2932bc8d8c0dad"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.6f8aryxb",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.6f8aryxb",
+          "name": "DocSMichel_a.xml",
+          "path": "cc28222b28ed48d0ab7be57f1375d2145a934e28_DocSMichel_a.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.6f8aryxb/cc28222b28ed48d0ab7be57f1375d2145a934e28",
+          "bytes": 270535,
+          "sha1": "cc28222b28ed48d0ab7be57f1375d2145a934e28",
+          "sha256": "df6766c86666486eff8fd930f3f2b3a6fffea0587f11c4d24fddc8fd473ae53a"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.e2d7rwl6",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.e2d7rwl6",
+          "name": "dizsages.xml",
+          "path": "604f29d70e5c17069852213ee7ee9c1568ab9c96_dizsages.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.e2d7rwl6/604f29d70e5c17069852213ee7ee9c1568ab9c96",
+          "bytes": 76701,
+          "sha1": "604f29d70e5c17069852213ee7ee9c1568ab9c96",
+          "sha256": "4008f1c95766d1cc96f2b00a81c8d7b3e0816aab5fb3d2cb0f0bab4b7e460ffe"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.15041hh1",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.15041hh1",
+          "name": "eneas1.xml",
+          "path": "1b64b3efb0973b431b501698bae1e33484d030fa_eneas1.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.15041hh1/1b64b3efb0973b431b501698bae1e33484d030fa",
+          "bytes": 1919566,
+          "sha1": "1b64b3efb0973b431b501698bae1e33484d030fa",
+          "sha256": "69d1fa2a36e730150f8eba3ed564758325a25a0ed7073d2c50baebf730573f83"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.d44d4o6f",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.d44d4o6f",
+          "name": "dole.xml",
+          "path": "d1b4bf7a6d417fbacd68b5acfea5ed93684fa1fb_dole.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.d44d4o6f/d1b4bf7a6d417fbacd68b5acfea5ed93684fa1fb",
+          "bytes": 1958082,
+          "sha1": "d1b4bf7a6d417fbacd68b5acfea5ed93684fa1fb",
+          "sha256": "6a61e504cf46dd72dedd0d2f696993ad2c92ab42c4edf3639f68bd4143db9375"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.00008n3p",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.00008n3p",
+          "name": "dictier.xml",
+          "path": "36072d62a87c57ce6e6b605a95dfe9553e177b84_dictier.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.00008n3p/36072d62a87c57ce6e6b605a95dfe9553e177b84",
+          "bytes": 49308,
+          "sha1": "36072d62a87c57ce6e6b605a95dfe9553e177b84",
+          "sha256": "9e0c44c85aa6dedbb2a3f183a99b6d1d886a0f195d7875034d58d9b52d8998dd"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.dd17p18k",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.dd17p18k",
+          "name": "DialGreg2.xml",
+          "path": "76e34afffc6ac50ef0b091798fd92b5703dd1e1d_DialGreg2.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.dd17p18k/76e34afffc6ac50ef0b091798fd92b5703dd1e1d",
+          "bytes": 1990291,
+          "sha1": "76e34afffc6ac50ef0b091798fd92b5703dd1e1d",
+          "sha256": "2a0ccc92fbcaddee83b8f7df459575788b699355fc965be70ae62da2f2050b70"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.2eb455u4",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.2eb455u4",
+          "name": "DialAme.xml",
+          "path": "e9ce0c9957589c7d253ba534a72f51d3f0738435_DialAme.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.2eb455u4/e9ce0c9957589c7d253ba534a72f51d3f0738435",
+          "bytes": 255482,
+          "sha1": "e9ce0c9957589c7d253ba534a72f51d3f0738435",
+          "sha256": "f533eeee45ee7913975f4917db63c22cff7fd9d51c17e25919b6b293135feed2"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.f997i2cw",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.f997i2cw",
+          "name": "desire.xml",
+          "path": "d62e18ed9e46a699b63e38e16f3230a20ef7a990_desire.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.f997i2cw/d62e18ed9e46a699b63e38e16f3230a20ef7a990",
+          "bytes": 40802,
+          "sha1": "d62e18ed9e46a699b63e38e16f3230a20ef7a990",
+          "sha256": "9c77502ad87e05fa42f7ec204ada4c31663ad6e355cffc57e90ffb48f464804b"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.ab5bx81c",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.ab5bx81c",
+          "name": "DialGreg1.xml",
+          "path": "dcafc3b707d75503e66e0ec2bceb5f6f6ea5f8a7_DialGreg1.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.ab5bx81c/dcafc3b707d75503e66e0ec2bceb5f6f6ea5f8a7",
+          "bytes": 263485,
+          "sha1": "dcafc3b707d75503e66e0ec2bceb5f6f6ea5f8a7",
+          "sha256": "c8674b13634f18737b06c33abf781fbcc96380518b1ca026d211a78863225ed3"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.1d7di913",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.1d7di913",
+          "name": "coutpoit_a.xml",
+          "path": "664eacd8677e435e2583beba9b096a2a1a140ef5_coutpoit_a.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.1d7di913/664eacd8677e435e2583beba9b096a2a1a140ef5",
+          "bytes": 109543,
+          "sha1": "664eacd8677e435e2583beba9b096a2a1a140ef5",
+          "sha256": "81f109a98e310f29b80631fb63c06bebc78bf354f52714a56b3beb2e7dc3d8fb"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.4ea96xnk",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.4ea96xnk",
+          "name": "CoutHector1.xml",
+          "path": "d982401f604ba5ad76bd64f38e0475b57b9890f2_CoutHector1.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.4ea96xnk/d982401f604ba5ad76bd64f38e0475b57b9890f2",
+          "bytes": 847192,
+          "sha1": "d982401f604ba5ad76bd64f38e0475b57b9890f2",
+          "sha256": "43c8c2f57fd64e01de6d0cea4745aee27d18494d066fd395755613d4bac12fbb"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.7e6327z2",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.7e6327z2",
+          "name": "daudin.xml",
+          "path": "2e4c366352913c4b8466d3922fd9fb5c7c99cb73_daudin.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.7e6327z2/2e4c366352913c4b8466d3922fd9fb5c7c99cb73",
+          "bytes": 4532980,
+          "sha1": "2e4c366352913c4b8466d3922fd9fb5c7c99cb73",
+          "sha256": "d6c0f8ed3760b0a1d7a2398a8d5ec0b8b43b56402f93ce9a817f303b7af9e314"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.1dc28p00",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.1dc28p00",
+          "name": "CoutRoum.xml",
+          "path": "bcadb11c477e4797da5800818c3a68f5f77227e3_CoutRoum.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.1dc28p00/bcadb11c477e4797da5800818c3a68f5f77227e3",
+          "bytes": 18326,
+          "sha1": "bcadb11c477e4797da5800818c3a68f5f77227e3",
+          "sha256": "94c177a7f0b4965048a617e9d6b12fbbbfb0d1b2fcdf3e2c495e2950cd65c497"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.2b0fek68",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.2b0fek68",
+          "name": "DescrEngl.xml",
+          "path": "b6a0615fb3db4078827970d7bf3ee4d3380d8422_DescrEngl.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.2b0fek68/b6a0615fb3db4078827970d7bf3ee4d3380d8422",
+          "bytes": 165963,
+          "sha1": "b6a0615fb3db4078827970d7bf3ee4d3380d8422",
+          "sha256": "5ba67bd15a03588107afce851d762494dd78f831b050e77effe9770c595f138e"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.1fa520sn",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.1fa520sn",
+          "name": "conttyr_a.xml",
+          "path": "f922f4233a74a400c085cbdc5e2256fa5f3d6493_conttyr_a.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.1fa520sn/f922f4233a74a400c085cbdc5e2256fa5f3d6493",
+          "bytes": 140559,
+          "sha1": "f922f4233a74a400c085cbdc5e2256fa5f3d6493",
+          "sha256": "56167d99399b8a30919aed32edc3a2595b17de84a88536c6daadf559d68bfe9f"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.a10ct92c",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.a10ct92c",
+          "name": "commyn8.xml",
+          "path": "91d25a0a9dc7b40e58ec05588ef7f5a71758dcf9_commyn8.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.a10ct92c/91d25a0a9dc7b40e58ec05588ef7f5a71758dcf9",
+          "bytes": 579896,
+          "sha1": "91d25a0a9dc7b40e58ec05588ef7f5a71758dcf9",
+          "sha256": "d914c6f041e5ddec18250fe929319940a7f22e76715bb1c98cc5062fe46ea197"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.b31bd3oj",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.b31bd3oj",
+          "name": "commyn7.xml",
+          "path": "1600acda93c4113e7fa7548b368a701f333706a9_commyn7.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.b31bd3oj/1600acda93c4113e7fa7548b368a701f333706a9",
+          "bytes": 408088,
+          "sha1": "1600acda93c4113e7fa7548b368a701f333706a9",
+          "sha256": "20c8214c8a3343532b7b0552693b856da6e68730abae1b294c64cecd24dc9cf1"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.56dfrgf2",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.56dfrgf2",
+          "name": "commyn5.xml",
+          "path": "6b3b84e7060acfe166361c9eb915c06bea7ad2f6_commyn5.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.56dfrgf2/6b3b84e7060acfe166361c9eb915c06bea7ad2f6",
+          "bytes": 475843,
+          "sha1": "6b3b84e7060acfe166361c9eb915c06bea7ad2f6",
+          "sha256": "32ce5226f756f2ca191faba1a95e66830df5c5b21fc11ca3487809ae714e0f3e"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.fcdfas7p",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.fcdfas7p",
+          "name": "comput.xml",
+          "path": "8763bc92aaab6e8e45a63fbbf4e147fec0bdcc10_comput.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.fcdfas7p/8763bc92aaab6e8e45a63fbbf4e147fec0bdcc10",
+          "bytes": 918080,
+          "sha1": "8763bc92aaab6e8e45a63fbbf4e147fec0bdcc10",
+          "sha256": "5e2e016228247cc2703e1bbbf7dd66cc831715d604ed7b61fcebef09e297e043"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.2bffh5kx",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.2bffh5kx",
+          "name": "commyn6.xml",
+          "path": "bd01171884b65636dcb51b467e0fe0a78143e7a5_commyn6.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.2bffh5kx/bd01171884b65636dcb51b467e0fe0a78143e7a5",
+          "bytes": 371988,
+          "sha1": "bd01171884b65636dcb51b467e0fe0a78143e7a5",
+          "sha256": "c9fff5b9e651a64af1b6a3b77557130012035a62b9e209986ca98c18a5acba8b"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.abfaa9c1",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.abfaa9c1",
+          "name": "commyn3.xml",
+          "path": "f6f8f374c359bc96e906c1ac11713699d0a7e62e_commyn3.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.abfaa9c1/f6f8f374c359bc96e906c1ac11713699d0a7e62e",
+          "bytes": 321484,
+          "sha1": "f6f8f374c359bc96e906c1ac11713699d0a7e62e",
+          "sha256": "a607e5fb56b6be859b7fb809d9b4c1ee0a8a7364bb2aa5a002a4620d21dd971c"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.e0cbk77i",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.e0cbk77i",
+          "name": "commyn2.xml",
+          "path": "df6c962abd6db212ab3ef826a1b1478b4e074bb6_commyn2.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.e0cbk77i/df6c962abd6db212ab3ef826a1b1478b4e074bb6",
+          "bytes": 321542,
+          "sha1": "df6c962abd6db212ab3ef826a1b1478b4e074bb6",
+          "sha256": "5f933a9265f0bec4c2d79e105241b3bc2c5c9769b4425fc154ab9a6b5d39201c"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.689ej8cd",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.689ej8cd",
+          "name": "CommPsia1a.xml",
+          "path": "0d37cd831fed0a87715419f2c724bdcffb4d5de2_CommPsia1a.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.689ej8cd/0d37cd831fed0a87715419f2c724bdcffb4d5de2",
+          "bytes": 355906,
+          "sha1": "0d37cd831fed0a87715419f2c724bdcffb4d5de2",
+          "sha256": "072d1c3a3355b2094855b122c8302c339168c8faf6de2ce4c91034501b6ad705"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.fca5848n",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.fca5848n",
+          "name": "cobe.xml",
+          "path": "4fb7b5ab1fcda4a085c302b98ecc8160c0654ba4_cobe.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.fca5848n/4fb7b5ab1fcda4a085c302b98ecc8160c0654ba4",
+          "bytes": 58151,
+          "sha1": "4fb7b5ab1fcda4a085c302b98ecc8160c0654ba4",
+          "sha256": "a841c1b8899ba73936b6edf4dddf18b1d92e1c74b55314dd98bf2fd95c8f3d33"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.e1a31q5g",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.e1a31q5g",
+          "name": "commyn4.xml",
+          "path": "d29f6f291b47cac7c5ef82d3f15474170f167123_commyn4.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.e1a31q5g/d29f6f291b47cac7c5ef82d3f15474170f167123",
+          "bytes": 329710,
+          "sha1": "d29f6f291b47cac7c5ef82d3f15474170f167123",
+          "sha256": "da184186002748c2535bf1abba818e049c34501ad5572ba4be5f752e2f423154"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.f31fb17k",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.f31fb17k",
+          "name": "commyn1.xml",
+          "path": "4f8fb818db34b88bd1da29679cb685057b61b3f4_commyn1.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.f31fb17k/4f8fb818db34b88bd1da29679cb685057b61b3f4",
+          "bytes": 1173111,
+          "sha1": "4f8fb818db34b88bd1da29679cb685057b61b3f4",
+          "sha256": "fb3357189cd6897c37fb959b813a62a711211aedff05ba05ba63040f207caee8"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.a55aoth6",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.a55aoth6",
+          "name": "ChirAlbT.xml",
+          "path": "64e97d7c6218f65fce0e077b7242018ef7b66d8e_ChirAlbT.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.a55aoth6/64e97d7c6218f65fce0e077b7242018ef7b66d8e",
+          "bytes": 474030,
+          "sha1": "64e97d7c6218f65fce0e077b7242018ef7b66d8e",
+          "sha256": "ba3afd3afc6ed25e31c7fe3bc0f7cbba87413680b8bc8b210e4ef3b7d98f04cd"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.f7f963fz",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.f7f963fz",
+          "name": "chartes_hain13.xml",
+          "path": "f40ffc4f2abac6f918330d2ac63b66401e437118_chartes_hain13.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.f7f963fz/f40ffc4f2abac6f918330d2ac63b66401e437118",
+          "bytes": 1151707,
+          "sha1": "f40ffc4f2abac6f918330d2ac63b66401e437118",
+          "sha256": "480eb6780a33d430cc313b26b95956ca46a7c4c2cb9926c8c4ac8e6f2ee2980f"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.c47fw9b0",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.c47fw9b0",
+          "name": "clari.xml",
+          "path": "0ae0d7a9ceb57408e190a1a4fac1be4bb7462744_clari.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.c47fw9b0/0ae0d7a9ceb57408e190a1a4fac1be4bb7462744",
+          "bytes": 1803204,
+          "sha1": "0ae0d7a9ceb57408e190a1a4fac1be4bb7462744",
+          "sha256": "0a9f1363f008b18cc28a50693a4383eb10fe10f157f508d489b1cff7652b3157"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.ec7185r8",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.ec7185r8",
+          "name": "ChronSMichelBo.xml",
+          "path": "99816163e9d25f57d018ac16608b4e6a3d8f59e0_ChronSMichelBo.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.ec7185r8/99816163e9d25f57d018ac16608b4e6a3d8f59e0",
+          "bytes": 794336,
+          "sha1": "99816163e9d25f57d018ac16608b4e6a3d8f59e0",
+          "sha256": "1d1d92bdc451b11f5652507a23299dcc6a7fd4331c91530d5d0ba76659b7d20c"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.9382r8ds",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.9382r8ds",
+          "name": "chartes_aube13.xml",
+          "path": "387803280d82009ce75a4e0783cd57c0ba26d60a_chartes_aube13.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.9382r8ds/387803280d82009ce75a4e0783cd57c0ba26d60a",
+          "bytes": 38152,
+          "sha1": "387803280d82009ce75a4e0783cd57c0ba26d60a",
+          "sha256": "aa9a2521016da1dd3eef3793c8387dbf697438530c2e25f2e5635df61498c908"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.215df441",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.215df441",
+          "name": "CligesKu.xml",
+          "path": "ee5fda84962997e1e763f1237c845c3903237f43_CligesKu.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.215df441/ee5fda84962997e1e763f1237c845c3903237f43",
+          "bytes": 5557217,
+          "sha1": "ee5fda84962997e1e763f1237c845c3903237f43",
+          "sha256": "59f8e4c91b074eadc9ed6e2d0de4fabaafac5b62b8d0d44e0bd58cdb02779609"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.0e110prw",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.0e110prw",
+          "name": "cdo_peche.xml",
+          "path": "f364a13b14353998fa8b7770239c045b93c297fe_cdo_peche.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.0e110prw/f364a13b14353998fa8b7770239c045b93c297fe",
+          "bytes": 15967,
+          "sha1": "f364a13b14353998fa8b7770239c045b93c297fe",
+          "sha256": "48852712dee4c8d57742ab3787e5e5e8bbedb9d1c5b9542e464baf080bd239c9"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.8fbc8004",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.8fbc8004",
+          "name": "CharretteKu.xml",
+          "path": "4cf11e77d0d4ffa5f088aa314824113ee1c56333_CharretteKu.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.8fbc8004/4cf11e77d0d4ffa5f088aa314824113ee1c56333",
+          "bytes": 6194962,
+          "sha1": "4cf11e77d0d4ffa5f088aa314824113ee1c56333",
+          "sha256": "4af915511f0a135eaf6e9ff92e8e2bae7eacdaf5d1ef780b1de6fe00cca27be3"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.779ekp22",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.779ekp22",
+          "name": "ChaceOisiiT.xml",
+          "path": "4e4717302deefc01a5bf9d1041032c67db4aa3d3_ChaceOisiiT.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.779ekp22/4e4717302deefc01a5bf9d1041032c67db4aa3d3",
+          "bytes": 593033,
+          "sha1": "4e4717302deefc01a5bf9d1041032c67db4aa3d3",
+          "sha256": "0b629f98f0aca7f13c5914bbeb1971b674598bf713b69ecb7ba65c3c50df57d4"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.7c3a52x8",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.7c3a52x8",
+          "name": "cdo_rondeaux.xml",
+          "path": "56f1486ce96a26d22e1742ff3ada5ca2b311494b_cdo_rondeaux.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.7c3a52x8/56f1486ce96a26d22e1742ff3ada5ca2b311494b",
+          "bytes": 276057,
+          "sha1": "56f1486ce96a26d22e1742ff3ada5ca2b311494b",
+          "sha256": "24cef221cb2e756af61331d591e4170d835adf033c2d0fd3747ba56afc79a260"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.84b16zc5",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.84b16zc5",
+          "name": "cdo_retenue.xml",
+          "path": "a88c3a6c40a564a7ce7c29e1c42baa63250584c1_cdo_retenue.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.84b16zc5/a88c3a6c40a564a7ce7c29e1c42baa63250584c1",
+          "bytes": 33588,
+          "sha1": "a88c3a6c40a564a7ce7c29e1c42baa63250584c1",
+          "sha256": "4ad74d443f690d431afef498bd91b8dd748ba8bfe4c577995b1dab5a10502042"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.a8178r8j",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.a8178r8j",
+          "name": "cdo_songe.xml",
+          "path": "cd7a96d56487f81672162389491d14ec0049b799_cdo_songe.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.a8178r8j/cd7a96d56487f81672162389491d14ec0049b799",
+          "bytes": 35948,
+          "sha1": "cd7a96d56487f81672162389491d14ec0049b799",
+          "sha256": "6c5128ef8205d1955baaf9f5e3ceab88122e189c79475bbf5bb19481a0ba31cd"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.2f8f9g8w",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.2f8f9g8w",
+          "name": "brut2.xml",
+          "path": "99769328ab2b6dbc4073589cd3b1a4ec518eec75_brut2.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.2f8f9g8w/99769328ab2b6dbc4073589cd3b1a4ec518eec75",
+          "bytes": 1831166,
+          "sha1": "99769328ab2b6dbc4073589cd3b1a4ec518eec75",
+          "sha256": "a7d8170b808c63fdc771550d3850eda2d2c8da14f95928768974423dfbfdb913"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.c2868c3y",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.c2868c3y",
+          "name": "cdo_complaintes.xml",
+          "path": "4bd10d6e898769d8d9155dc855325951cbd59920_cdo_complaintes.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.c2868c3y/4bd10d6e898769d8d9155dc855325951cbd59920",
+          "bytes": 33515,
+          "sha1": "4bd10d6e898769d8d9155dc855325951cbd59920",
+          "sha256": "f41db0005daba0274665880026718af5b4ff1e9c3d2ce17dbe6f5c5d319ab9d2"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.2bfd2370",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.2bfd2370",
+          "name": "cambps.xml",
+          "path": "da62b4d782f0ea80d46d68f5fbe09263c6219021_cambps.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.2bfd2370/da62b4d782f0ea80d46d68f5fbe09263c6219021",
+          "bytes": 534019,
+          "sha1": "da62b4d782f0ea80d46d68f5fbe09263c6219021",
+          "sha256": "72a47627e2765a790541ffbd3a15e6c507a72fa828f722d744df68bfe31cc8cb"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.fadcnf3b",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.fadcnf3b",
+          "name": "BrutCist.xml",
+          "path": "b24a011e8cf9e45bc9ad130e21b9887c61159ba4_BrutCist.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.fadcnf3b/b24a011e8cf9e45bc9ad130e21b9887c61159ba4",
+          "bytes": 23443,
+          "sha1": "b24a011e8cf9e45bc9ad130e21b9887c61159ba4",
+          "sha256": "b40c9c00cc20ecc2744ebfbcf78f272a752740ab6414d28e9a506f1433a91175"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.dcb60bl8",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.dcb60bl8",
+          "name": "cdo_ballades.xml",
+          "path": "cfc321be8535c61164713f2c3f89819e15172ea4_cdo_ballades.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.dcb60bl8/cfc321be8535c61164713f2c3f89819e15172ea4",
+          "bytes": 194676,
+          "sha1": "cfc321be8535c61164713f2c3f89819e15172ea4",
+          "sha256": "0fea8fcf9c53ce7d02b7707814b96f59cfadbbfbd2888dacd67f2a903d383445"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.d378a4l2",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.d378a4l2",
+          "name": "Berin2.xml",
+          "path": "8db070cd321fc5786ad3e6f5c1ee08e416620cd5_Berin2.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.d378a4l2/8db070cd321fc5786ad3e6f5c1ee08e416620cd5",
+          "bytes": 270491,
+          "sha1": "8db070cd321fc5786ad3e6f5c1ee08e416620cd5",
+          "sha256": "45b1e0875b9e81ab9c2d055962911af2c5785e452f81ac037a10209b2fd5ec6e"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.df8c1c0k",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.df8c1c0k",
+          "name": "Berin1.xml",
+          "path": "2bbc7d6c42da7736baaddb3684a6b8de2d849361_Berin1.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.df8c1c0k/2bbc7d6c42da7736baaddb3684a6b8de2d849361",
+          "bytes": 634784,
+          "sha1": "2bbc7d6c42da7736baaddb3684a6b8de2d849361",
+          "sha256": "69a1b30f1ca4e84720d43cfe99e1af00e340a428b40b3b2e5dd3a9e4a54a5fa6"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.e5fc9s6e",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.e5fc9s6e",
+          "name": "bestam.xml",
+          "path": "f0a004343d321e43ec60445ac051ade456c02439_bestam.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.e5fc9s6e/f0a004343d321e43ec60445ac051ade456c02439",
+          "bytes": 191746,
+          "sha1": "f0a004343d321e43ec60445ac051ade456c02439",
+          "sha256": "2ad0d3b8ce4d8966aabbf4abb82a37264c99f23354d92bfae1e13b2635e25411"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.16beabfc",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.16beabfc",
+          "name": "beroul.xml",
+          "path": "1dc29f99f4c906f4080f12a56509925937637271_beroul.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.16beabfc/1dc29f99f4c906f4080f12a56509925937637271",
+          "bytes": 1556170,
+          "sha1": "1dc29f99f4c906f4080f12a56509925937637271",
+          "sha256": "b48717bf3e3f5ba6ee4763440d73e3a8d8dc31c74464ef1e7b8f2b8d0f08a438"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.e1733451",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.e1733451",
+          "name": "BlondNesle.xml",
+          "path": "554735bd385a5cddb7d1c9089e818a138ab9bbe9_BlondNesle.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.e1733451/554735bd385a5cddb7d1c9089e818a138ab9bbe9",
+          "bytes": 108631,
+          "sha1": "554735bd385a5cddb7d1c9089e818a138ab9bbe9",
+          "sha256": "9c6f7890aed1f7f3cee5de46f6eb91f54d5ca763e440ce35b0d300c7f3ae9b2f"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.ec8byys0",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.ec8byys0",
+          "name": "belinc.xml",
+          "path": "8566c0a2e1165a4a3b47d010fe0d9bace660df9c_belinc.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.ec8byys0/8566c0a2e1165a4a3b47d010fe0d9bace660df9c",
+          "bytes": 699490,
+          "sha1": "8566c0a2e1165a4a3b47d010fe0d9bace660df9c",
+          "sha256": "4ddd12030fac0095b9337ad4b08c69b08afc95522df6ce5cd9f1ee439588c43f"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.cd5dio5e",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.cd5dio5e",
+          "name": "becket.xml",
+          "path": "cd0e774276f80bfbc4c856b8570fbc731d14fe3c_becket.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.cd5dio5e/cd0e774276f80bfbc4c856b8570fbc731d14fe3c",
+          "bytes": 4058606,
+          "sha1": "cd0e774276f80bfbc4c856b8570fbc731d14fe3c",
+          "sha256": "e27a13f10aecb9dd149834bd05f9300f77c6a779852a918ef7449cc27b44aba3"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.c6ae1426",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.c6ae1426",
+          "name": "baye2.xml",
+          "path": "45989b2cd86152a8b532a4b63f1a6188636774ac_baye2.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.c6ae1426/45989b2cd86152a8b532a4b63f1a6188636774ac",
+          "bytes": 1011600,
+          "sha1": "45989b2cd86152a8b532a4b63f1a6188636774ac",
+          "sha256": "861c686890102ca583fc664b3189ab20e17dc901a2d0507f7ffaebb8adc81e39"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.4dee4d8b",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.4dee4d8b",
+          "name": "BenDuc1b.xml",
+          "path": "413e5375f0aef819c9f2bd05e44b95f758fc53ee_BenDuc1b.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.4dee4d8b/413e5375f0aef819c9f2bd05e44b95f758fc53ee",
+          "bytes": 207784,
+          "sha1": "413e5375f0aef819c9f2bd05e44b95f758fc53ee",
+          "sha256": "c0bbaf7bd2b93fa67bb7df92bc051bb7e9537573f64d09d91f19695bf80edcee"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.0394g32i",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.0394g32i",
+          "name": "beauma1.xml",
+          "path": "eddba64e1fec49bdc8663a59e7c63a49c97e6383_beauma1.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.0394g32i/eddba64e1fec49bdc8663a59e7c63a49c97e6383",
+          "bytes": 6711590,
+          "sha1": "eddba64e1fec49bdc8663a59e7c63a49c97e6383",
+          "sha256": "03b3793a9621f8668a65201b748b29127385877d2a6d39d90abd6574c6539034"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.a2a5koj5",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.a2a5koj5",
+          "name": "aucassin.xml",
+          "path": "7f16da3b0bf6dd67a5dca0f636ef566dbf9a1f7f_aucassin.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.a2a5koj5/7f16da3b0bf6dd67a5dca0f636ef566dbf9a1f7f",
+          "bytes": 1161617,
+          "sha1": "7f16da3b0bf6dd67a5dca0f636ef566dbf9a1f7f",
+          "sha256": "2a7d93c00633ed6eb4b4be11cfab9f0680b31f5090af90f36ea07e729e476f6b"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.2135yn36",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.2135yn36",
+          "name": "atrper.xml",
+          "path": "00c5728e729eefe9570455f8d42935e51a4142eb_atrper.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.2135yn36/00c5728e729eefe9570455f8d42935e51a4142eb",
+          "bytes": 790782,
+          "sha1": "00c5728e729eefe9570455f8d42935e51a4142eb",
+          "sha256": "3a3bf6ce774a4c80a885bc5677b905dbd7e716a6964dff5555ec4855a961f40b"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.d568g1d9",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.d568g1d9",
+          "name": "amiamil.xml",
+          "path": "306e1d86d43b1e014749ad5cb5a3f0a98581c12a_amiamil.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.d568g1d9/306e1d86d43b1e014749ad5cb5a3f0a98581c12a",
+          "bytes": 1459121,
+          "sha1": "306e1d86d43b1e014749ad5cb5a3f0a98581c12a",
+          "sha256": "465d4aecad54e392402144ba91a4afe847ff97c18b333d63b870da51a0e893b2"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.d3bd48f0",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.d3bd48f0",
+          "name": "baye1.xml",
+          "path": "9af65d46436eef89274fce6d800605cae0f661eb_baye1.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.d3bd48f0/9af65d46436eef89274fce6d800605cae0f661eb",
+          "bytes": 550994,
+          "sha1": "9af65d46436eef89274fce6d800605cae0f661eb",
+          "sha256": "95eaadf58d129fe75782105dc0c4e79e0c59395d7811cedd3f896dd05589a765"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.bbfc1k15",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.bbfc1k15",
+          "name": "anglure.xml",
+          "path": "b88c41f3b57ce09940449fe952b3ad353e6722d1_anglure.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.bbfc1k15/b88c41f3b57ce09940449fe952b3ad353e6722d1",
+          "bytes": 1175462,
+          "sha1": "b88c41f3b57ce09940449fe952b3ad353e6722d1",
+          "sha256": "e464a5df4e1ef650a38a6948c0a4c9449bee4bc6155e42708448c9adcc133655"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.7bbe37x6",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.7bbe37x6",
+          "name": "AlexisRaM.xml",
+          "path": "e06c6409b82b905ba38a353942d690afa12cb431_AlexisRaM.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.7bbe37x6/e06c6409b82b905ba38a353942d690afa12cb431",
+          "bytes": 971518,
+          "sha1": "e06c6409b82b905ba38a353942d690afa12cb431",
+          "sha256": "5f4ba2cd6ad6794bf80eaa717b0e2f18ee6d12ef0161433c1c99caf126a64c79"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.cd9ery9h",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.cd9ery9h",
+          "name": "adgar.xml",
+          "path": "728a63d2dc6c37ce34685574f0a354ee4ecf564b_adgar.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.cd9ery9h/728a63d2dc6c37ce34685574f0a354ee4ecf564b",
+          "bytes": 2936431,
+          "sha1": "728a63d2dc6c37ce34685574f0a354ee4ecf564b",
+          "sha256": "760b32d132c5405ac1aeec283964ea58ad06ac22d6e07aacae5888481980853b"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.846ers85",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.846ers85",
+          "name": "EpreuveJudic.xml",
+          "path": "dc10696d4b9902f2d20bc63aef3a54df7418fb65_EpreuveJudic.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.846ers85/dc10696d4b9902f2d20bc63aef3a54df7418fb65",
+          "bytes": 12030,
+          "sha1": "dc10696d4b9902f2d20bc63aef3a54df7418fb65",
+          "sha256": "77ca60d768d0d4e410a075ac035b730bd9e18ba8540d31fec4e43d652404d2c3"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.d5e4a0m1",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.d5e4a0m1",
+          "name": "louis11_248.xml",
+          "path": "eac9d640ecba7990eae31ca678e9f4d398830457_louis11_248.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.d5e4a0m1/eac9d640ecba7990eae31ca678e9f4d398830457",
+          "bytes": 101586,
+          "sha1": "eac9d640ecba7990eae31ca678e9f4d398830457",
+          "sha256": "6a79d410a3f55d654a6b7addff6f8aa8a0d42ae87b4b44e6fb9891266059fe03"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.9a81x8fq",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.9a81x8fq",
+          "name": "molinet1_ch01-10.xml",
+          "path": "05b32373b434b15d35eb08e4a530697e62f1fdf7_molinet1_ch01-10.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.9a81x8fq/05b32373b434b15d35eb08e4a530697e62f1fdf7",
+          "bytes": 92742,
+          "sha1": "05b32373b434b15d35eb08e4a530697e62f1fdf7",
+          "sha256": "8b862f198ed0551c2a69c55b1d091cb9290674bff9aa9c06c0e7ae922babb576"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.e6e46754",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.e6e46754",
+          "name": "PsArundP.xml",
+          "path": "fa3a960c7b5a2910dbc5baa4be835acc2912b5d6_PsArundP.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.e6e46754/fa3a960c7b5a2910dbc5baa4be835acc2912b5d6",
+          "bytes": 414430,
+          "sha1": "fa3a960c7b5a2910dbc5baa4be835acc2912b5d6",
+          "sha256": "aae908fd8c0322b1233d436bc6a3c980aad9a0559b2cf1f2ef4a40f94f099732"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.7c680kt9",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.7c680kt9",
+          "name": "louis11_215.xml",
+          "path": "afe17242b702a7699e83139fe6850f676770583f_louis11_215.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.7c680kt9/afe17242b702a7699e83139fe6850f676770583f",
+          "bytes": 24331,
+          "sha1": "afe17242b702a7699e83139fe6850f676770583f",
+          "sha256": "b6b5044f0c81c8fbed5524b83a39ac89a69fd2a9ba3eb9e055f3fdd24a72f7ab"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.76a1nvhk",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.76a1nvhk",
+          "name": "leiswillelm.xml",
+          "path": "c283f3fe45c73291a7511ba7e65f6860ffeb7577_leiswillelm.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.76a1nvhk/c283f3fe45c73291a7511ba7e65f6860ffeb7577",
+          "bytes": 35730,
+          "sha1": "c283f3fe45c73291a7511ba7e65f6860ffeb7577",
+          "sha256": "c1ba1ce380c8be30cf9e12b3f6019dbebfa0b3708be9954138c2c8f45c7afc4f"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.436fe0jq",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.436fe0jq",
+          "name": "gcoin2.xml",
+          "path": "dd2e0432ed95e4d873bcaa75e5d0bd761d188fc2_gcoin2.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.436fe0jq/dd2e0432ed95e4d873bcaa75e5d0bd761d188fc2",
+          "bytes": 1018729,
+          "sha1": "dd2e0432ed95e4d873bcaa75e5d0bd761d188fc2",
+          "sha256": "caaf21dfb4b2ed031df8515b0b2844f627068f848d9a66d70d6d16061e341a70"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.1f02318k",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.1f02318k",
+          "name": "pyrame.xml",
+          "path": "db3dbb71807417a3887c124f204caae320e151c2_pyrame.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.1f02318k/db3dbb71807417a3887c124f204caae320e151c2",
+          "bytes": 45315,
+          "sha1": "db3dbb71807417a3887c124f204caae320e151c2",
+          "sha256": "2f8c993a47168f792c61e9a99be436f6957510624ff1d4ab9255072b23aa049f"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.dc4c1s9m",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.dc4c1s9m",
+          "name": "joinville.xml",
+          "path": "ba0c3ff433f0d3c560ac09ec8d70c9ceadca2416_joinville.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.dc4c1s9m/ba0c3ff433f0d3c560ac09ec8d70c9ceadca2416",
+          "bytes": 456506,
+          "sha1": "ba0c3ff433f0d3c560ac09ec8d70c9ceadca2416",
+          "sha256": "8577cc08f6efb56fe9aa84bd320c8ccdb7329628ae86f2c67484b0198f0f2266"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.35ech83h",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.35ech83h",
+          "name": "froissart1.xml",
+          "path": "f362ff97b68c29a40f47c72402b3846153c999eb_froissart1.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.35ech83h/f362ff97b68c29a40f47c72402b3846153c999eb",
+          "bytes": 3678942,
+          "sha1": "f362ff97b68c29a40f47c72402b3846153c999eb",
+          "sha256": "16438d93661b07d125e265194e057f0f4700a0d90c8d37dc3e1cf3d1bb414a9b"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.ed99732g",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.ed99732g",
+          "name": "merlin_suite_litt.xml",
+          "path": "284ebf77abf18685e9d4f6475b00f1b91c95db1b_merlin_suite_litt.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.ed99732g/284ebf77abf18685e9d4f6475b00f1b91c95db1b",
+          "bytes": 3445996,
+          "sha1": "284ebf77abf18685e9d4f6475b00f1b91c95db1b",
+          "sha256": "1a3793d7f319e463d463bc52da2c8af9efa82181725c50f66aa2f23a416258df"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.dc5eig8m",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.dc5eig8m",
+          "name": "cnn.xml",
+          "path": "9245fe725929d90ad679486a41e5510807844041_cnn.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.dc5eig8m/9245fe725929d90ad679486a41e5510807844041",
+          "bytes": 2713089,
+          "sha1": "9245fe725929d90ad679486a41e5510807844041",
+          "sha256": "3d7a5b59e42364934497989ce73d6b0bb177a17a67f3fdbe69f26e520a85d7f4"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.cad77nu8",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.cad77nu8",
+          "name": "gcoin4.xml",
+          "path": "686adc2dab8c2d5bc623565d6732e7ff2fdd5ebb_gcoin4.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.cad77nu8/686adc2dab8c2d5bc623565d6732e7ff2fdd5ebb",
+          "bytes": 2058383,
+          "sha1": "686adc2dab8c2d5bc623565d6732e7ff2fdd5ebb",
+          "sha256": "0cd0761a63d73f1550a974cb8835cbda352bc0df862b960de26940c2997f81d2"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.9fd48i6x",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.9fd48i6x",
+          "name": "mestiersparis.xml",
+          "path": "2d4fd14d46957265faa56a3a77f0a97138705e19_mestiersparis.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.9fd48i6x/2d4fd14d46957265faa56a3a77f0a97138705e19",
+          "bytes": 106829,
+          "sha1": "2d4fd14d46957265faa56a3a77f0a97138705e19",
+          "sha256": "405b2c2619bd97dc5c3aab9d29052c3348c7bcfbfeb5fbac11f8ba4cafc3deba"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.0032v4s0",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.0032v4s0",
+          "name": "villon.xml",
+          "path": "5ab141157130f6089c02d98aee30535b861b6931_villon.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.0032v4s0/5ab141157130f6089c02d98aee30535b861b6931",
+          "bytes": 124960,
+          "sha1": "5ab141157130f6089c02d98aee30535b861b6931",
+          "sha256": "fde75666e67d3d6ac7757bfeb559b663b5b40ebe627e8d9e55102f928a650985"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.a4ddq367",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.a4ddq367",
+          "name": "aliscans1.xml",
+          "path": "e357d4ab125390a5654b18e9df910709c5cf2683_aliscans1.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.a4ddq367/e357d4ab125390a5654b18e9df910709c5cf2683",
+          "bytes": 302033,
+          "sha1": "e357d4ab125390a5654b18e9df910709c5cf2683",
+          "sha256": "4871e8375c1756e3281162e40a328c2dffd8d563ad259a60bc1496bea2489cd7"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.110ctj52",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.110ctj52",
+          "name": "griseld.xml",
+          "path": "6412732703c54bc62c176c03126677b6350e3466_griseld.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.110ctj52/6412732703c54bc62c176c03126677b6350e3466",
+          "bytes": 145607,
+          "sha1": "6412732703c54bc62c176c03126677b6350e3466",
+          "sha256": "f0cd9b2deb7354f25cccaddb649d9112e028a55c072b233f40b4e345a69dc250"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.879d4s17",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.879d4s17",
+          "name": "RegleSBenCotton.xml",
+          "path": "15281692ce5d64b8acb258806d501df4aa020fdc_RegleSBenCotton.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.879d4s17/15281692ce5d64b8acb258806d501df4aa020fdc",
+          "bytes": 10587,
+          "sha1": "15281692ce5d64b8acb258806d501df4aa020fdc",
+          "sha256": "6604535cd561826c85912c357d6ef3690d4d8fa0a9ffaf79f360ad4540f89b5f"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.62ef72d7",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.62ef72d7",
+          "name": "narcisse_lai.xml",
+          "path": "c774074f8068e72fd5d4dd06f7c835fdd78acd39_narcisse_lai.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.62ef72d7/c774074f8068e72fd5d4dd06f7c835fdd78acd39",
+          "bytes": 54011,
+          "sha1": "c774074f8068e72fd5d4dd06f7c835fdd78acd39",
+          "sha256": "34b28587887a08843aab4b29291a73878a46bbc6bcb4db0a9cd6f5bf9f41c1fa"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.ab1ew0z7",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.ab1ew0z7",
+          "name": "gerson_trinite.xml",
+          "path": "083c9a17f2904cec34e6ee2bb68d47b9160ead96_gerson_trinite.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.ab1ew0z7/083c9a17f2904cec34e6ee2bb68d47b9160ead96",
+          "bytes": 55600,
+          "sha1": "083c9a17f2904cec34e6ee2bb68d47b9160ead96",
+          "sha256": "da6588446f2b1ed0092c4458ed233927851fa8173010e60c1dee8596aba1243d"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.b8f4my0k",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.b8f4my0k",
+          "name": "RecMedJute.xml",
+          "path": "a64ac685c3495181a3cf23b3ac6bc5184cce1da5_RecMedJute.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.b8f4my0k/a64ac685c3495181a3cf23b3ac6bc5184cce1da5",
+          "bytes": 22321,
+          "sha1": "a64ac685c3495181a3cf23b3ac6bc5184cce1da5",
+          "sha256": "de24557d8216d5397159002bb2a91bf4f67978c6e66d762397efd0516a80d9a9"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.9a0c078s",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.9a0c078s",
+          "name": "artois.xml",
+          "path": "ee81ec7fbd4d46054812f5df58d848ae6c0c99eb_artois.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.9a0c078s/ee81ec7fbd4d46054812f5df58d848ae6c0c99eb",
+          "bytes": 697567,
+          "sha1": "ee81ec7fbd4d46054812f5df58d848ae6c0c99eb",
+          "sha256": "52e85738b32691f844573355e46b174c24039995836ebf262df32a4be5da7554"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.2f7f5g77",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.2f7f5g77",
+          "name": "oresme.xml",
+          "path": "9fb97a52a265960f9115fe3bc467db8dc20b6067_oresme.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.2f7f5g77/9fb97a52a265960f9115fe3bc467db8dc20b6067",
+          "bytes": 803186,
+          "sha1": "9fb97a52a265960f9115fe3bc467db8dc20b6067",
+          "sha256": "e8bf7c85c596eaa0c739066908f0d436ed1d6c544f299c10f143cf5594f71a04"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.8077jvn0",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.8077jvn0",
+          "name": "ombre.xml",
+          "path": "ddabb4edf8086faf0aa8adf8c6b29f7bb86f02f9_ombre.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.8077jvn0/ddabb4edf8086faf0aa8adf8c6b29f7bb86f02f9",
+          "bytes": 52515,
+          "sha1": "ddabb4edf8086faf0aa8adf8c6b29f7bb86f02f9",
+          "sha256": "e2afff6960bb42bb3e97dc46df0d1e0643c39f7cb35f27a95be75f0f96f3d9dc"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.193a3o2j",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.193a3o2j",
+          "name": "pathelin.xml",
+          "path": "1107e2e1a402f1667ad62b03789e2d1fc441f304_pathelin.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.193a3o2j/1107e2e1a402f1667ad62b03789e2d1fc441f304",
+          "bytes": 111246,
+          "sha1": "1107e2e1a402f1667ad62b03789e2d1fc441f304",
+          "sha256": "af0379e475bdb6da95eaeae8f7914018b7a20afe3fe93cad83db96d6d91a1b36"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.c1602em8",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.c1602em8",
+          "name": "passauv.xml",
+          "path": "b4b3854adc6926b7f62f33a3d32b99b9c1f26504_passauv.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.c1602em8/b4b3854adc6926b7f62f33a3d32b99b9c1f26504",
+          "bytes": 353497,
+          "sha1": "b4b3854adc6926b7f62f33a3d32b99b9c1f26504",
+          "sha256": "28617ef394ccb16dfb56fb09bb4f749088ecd66cae39908911c8128326472898"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.059a3pnh",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.059a3pnh",
+          "name": "donait.xml",
+          "path": "df97bbce7779156a612391f977823115ee7bb54f_donait.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.059a3pnh/df97bbce7779156a612391f977823115ee7bb54f",
+          "bytes": 49816,
+          "sha1": "df97bbce7779156a612391f977823115ee7bb54f",
+          "sha256": "9d2dd4859494f46e7596d9ee7f6dddf5b0f4ae30c8272b8cc1c2e9cc1676f38a"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.b5db83g8",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.b5db83g8",
+          "name": "louis11_234.xml",
+          "path": "7025752e8432da7473941c1b3665d81c833fb51a_louis11_234.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.b5db83g8/7025752e8432da7473941c1b3665d81c833fb51a",
+          "bytes": 94999,
+          "sha1": "7025752e8432da7473941c1b3665d81c833fb51a",
+          "sha256": "81bac56e19148d6292c7532296ce069a703cc83e0c1670d51270e1064bd97144"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.af439t75",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.af439t75",
+          "name": "prunier.xml",
+          "path": "8a6b820280128e37b7caf287994a8b81f5831bdd_prunier.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.af439t75/8a6b820280128e37b7caf287994a8b81f5831bdd",
+          "bytes": 78618,
+          "sha1": "8a6b820280128e37b7caf287994a8b81f5831bdd",
+          "sha256": "ee29fdb22bbca0c6b82f9ec1b8e08ae96e8fdff310bcf5c533a1f6479b97fff5"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.d9df2sq4",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.d9df2sq4",
+          "name": "ponthus.xml",
+          "path": "d9be9635ce734facd8294fe6b0a3321cdccf72e5_ponthus.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.d9df2sq4/d9be9635ce734facd8294fe6b0a3321cdccf72e5",
+          "bytes": 300045,
+          "sha1": "d9be9635ce734facd8294fe6b0a3321cdccf72e5",
+          "sha256": "b6d4bfab7c3f192547372ff579c1fcba8e84d58e80310c9b3d8d9f1cc069a909"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.11a0k77s",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.11a0k77s",
+          "name": "bibleberze.xml",
+          "path": "2c484adc419c493000284f1f150c287f69795b1b_bibleberze.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.11a0k77s/2c484adc419c493000284f1f150c287f69795b1b",
+          "bytes": 54424,
+          "sha1": "2c484adc419c493000284f1f150c287f69795b1b",
+          "sha256": "9c8ff5252fd61b8da6fa1719141df7980c61faa93284003baebc8a2304bc1a2f"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.bdc8t16b",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.bdc8t16b",
+          "name": "saintre.xml",
+          "path": "50320ba22a7cf76c3dad9596ddad44a12e5636c7_saintre.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.bdc8t16b/50320ba22a7cf76c3dad9596ddad44a12e5636c7",
+          "bytes": 1513711,
+          "sha1": "50320ba22a7cf76c3dad9596ddad44a12e5636c7",
+          "sha256": "d879d402ea1351210e75de74929d26d0a8b9c74ad90d0a75a096f67f5bcdbbaf"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.6fe7kl29",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.6fe7kl29",
+          "name": "aliscans2.xml",
+          "path": "ae13cb974f43910936b87d7e8e61ee7edaffb1c4_aliscans2.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.6fe7kl29/ae13cb974f43910936b87d7e8e61ee7edaffb1c4",
+          "bytes": 163636,
+          "sha1": "ae13cb974f43910936b87d7e8e61ee7edaffb1c4",
+          "sha256": "6e13382d8b8e8252598afe4d58365ff62d2834c06bf14a8f5b1335d0cc53562e"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.ddeax556",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.ddeax556",
+          "name": "gcoin3.xml",
+          "path": "b7756c66ba1c46dc61d39a940a7d1b54a72174fc_gcoin3.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.ddeax556/b7756c66ba1c46dc61d39a940a7d1b54a72174fc",
+          "bytes": 1677606,
+          "sha1": "b7756c66ba1c46dc61d39a940a7d1b54a72174fc",
+          "sha256": "6faef3fc826eee382fe953f39ce7011d030fc9a917a98f1fd8e19dcbd1febdfc"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.cafd4j60",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.cafd4j60",
+          "name": "orange.xml",
+          "path": "485831d95f8fed12f154ed6c25b9ca8d2af6e410_orange.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.cafd4j60/485831d95f8fed12f154ed6c25b9ca8d2af6e410",
+          "bytes": 114009,
+          "sha1": "485831d95f8fed12f154ed6c25b9ca8d2af6e410",
+          "sha256": "1d887216e9f84989458185e534f64f013e6d70710563e7e87d87b515031c50a6"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.0c5e8op2",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.0c5e8op2",
+          "name": "archier.xml",
+          "path": "4b449347cf6cc0ce26b0dc2a8d5e064e7ab65b87_archier.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.0c5e8op2/4b449347cf6cc0ce26b0dc2a8d5e064e7ab65b87",
+          "bytes": 28223,
+          "sha1": "4b449347cf6cc0ce26b0dc2a8d5e064e7ab65b87",
+          "sha256": "ae2ce57366fb328a9372ff0d7e45663d2f6ebe3dd361bc0f639547b218d7a263"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.d17cr7tc",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.d17cr7tc",
+          "name": "RecCoulTitH.xml",
+          "path": "cda48f67ebf62f4cde63f8729bbd3950aec7d0c5_RecCoulTitH.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.d17cr7tc/cda48f67ebf62f4cde63f8729bbd3950aec7d0c5",
+          "bytes": 11259,
+          "sha1": "cda48f67ebf62f4cde63f8729bbd3950aec7d0c5",
+          "sha256": "744f129fa4f5ee808794c562e80d41f3f4f0e3a4119ae5cdf9865ebf21f4489e"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.d266x082",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.d266x082",
+          "name": "OrnDamesR.xml",
+          "path": "361acbe8172febf2e8d101a86aabd1298839250c_OrnDamesR.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.d266x082/361acbe8172febf2e8d101a86aabd1298839250c",
+          "bytes": 136333,
+          "sha1": "361acbe8172febf2e8d101a86aabd1298839250c",
+          "sha256": "743fc0e051b260433fb14e7f2b8c74c7f8c8bef1d018a003b1e1fd325e3a5754"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.91adot44",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.91adot44",
+          "name": "phares.xml",
+          "path": "b79ff0ee6555181f41bc6d5ffc668dc914511902_phares.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.91adot44/b79ff0ee6555181f41bc6d5ffc668dc914511902",
+          "bytes": 778335,
+          "sha1": "b79ff0ee6555181f41bc6d5ffc668dc914511902",
+          "sha256": "cd3064cb5fe7330dbc53355635db03cad901b0b0a7a2fc259b061867fed2faba"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.2913p8ez",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.2913p8ez",
+          "name": "trispr.xml",
+          "path": "294a9eb7fa535734d1f83a64184159e65fbf1c14_trispr.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.2913p8ez/294a9eb7fa535734d1f83a64184159e65fbf1c14",
+          "bytes": 1251450,
+          "sha1": "294a9eb7fa535734d1f83a64184159e65fbf1c14",
+          "sha256": "8e58c0ffd8a8d31788ba865684e528816ff769ae120cb1f317bcaf2e303d3fde"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.63aad7m9",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.63aad7m9",
+          "name": "philomena.xml",
+          "path": "46c605f8c7b336269a9d8799025aa8d21317861e_philomena.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.63aad7m9/46c605f8c7b336269a9d8799025aa8d21317861e",
+          "bytes": 75758,
+          "sha1": "46c605f8c7b336269a9d8799025aa8d21317861e",
+          "sha256": "d36d4e988c1c9400cdb8d83e264fd692f6884ee11463f19f3c74e11973fd2cec"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.c3a89n13",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.c3a89n13",
+          "name": "Elucidaireiii.xml",
+          "path": "f2968c7a201e37fa7c7d5f7764bf0a51d7a22d8f_Elucidaireiii.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.c3a89n13/f2968c7a201e37fa7c7d5f7764bf0a51d7a22d8f",
+          "bytes": 195017,
+          "sha1": "f2968c7a201e37fa7c7d5f7764bf0a51d7a22d8f",
+          "sha256": "314c9f0063cd35fe96d9e1643fc60530d30a34bbdc405071656f9077347218ba"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.fc7c329a",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.fc7c329a",
+          "name": "galeran.xml",
+          "path": "a3236e47501cbe542f26e0507e2279fb28c1ac2f_galeran.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.fc7c329a/a3236e47501cbe542f26e0507e2279fb28c1ac2f",
+          "bytes": 1410650,
+          "sha1": "a3236e47501cbe542f26e0507e2279fb28c1ac2f",
+          "sha256": "d63cf44a3ac4580212e38def9390eb09b1e7f021996c66dbbd1f1e99e3602ec4"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.ec7bvmfy",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.ec7bvmfy",
+          "name": "jehan.xml",
+          "path": "db8935c1aa05f891b01a97ab641c0ca6284e2138_jehan.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.ec7bvmfy/db8935c1aa05f891b01a97ab641c0ca6284e2138",
+          "bytes": 318943,
+          "sha1": "db8935c1aa05f891b01a97ab641c0ca6284e2138",
+          "sha256": "5a976821df53806e0640f9a154fa2ea0c53c0bd38e40e83862219c931935faa0"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.7428bkfv",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.7428bkfv",
+          "name": "louis11_223.xml",
+          "path": "173578cc660c79aef4e1b28bba47ccab56e5cbe9_louis11_223.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.7428bkfv/173578cc660c79aef4e1b28bba47ccab56e5cbe9",
+          "bytes": 68895,
+          "sha1": "173578cc660c79aef4e1b28bba47ccab56e5cbe9",
+          "sha256": "c79203c221707ede723a74ebcfec406037ce5e98a542d06d0d552b70b722efd5"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.f638e070",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.f638e070",
+          "name": "escoufle.xml",
+          "path": "3f69bfff11fac14d70185ac8c6cba3589de1d4c6_escoufle.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.f638e070/3f69bfff11fac14d70185ac8c6cba3589de1d4c6",
+          "bytes": 1054058,
+          "sha1": "3f69bfff11fac14d70185ac8c6cba3589de1d4c6",
+          "sha256": "a551d1aaf92f1213834277cf4cffb8c4a235d8b51609e0ddf03d85c579520001"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.91eeza91",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.91eeza91",
+          "name": "bodelnic.xml",
+          "path": "cd7dddf016220b08334b2864257281f52c9a02bd_bodelnic.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.91eeza91/cd7dddf016220b08334b2864257281f52c9a02bd",
+          "bytes": 115513,
+          "sha1": "cd7dddf016220b08334b2864257281f52c9a02bd",
+          "sha256": "10f9c618ac9809bf0828b0dfb07d7209391177380f91c2f2ac7992213cf181e5"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "identifier": "10.34847/nkl.2b0837xc",
+      "files": [
+        {
+          "identifier": "10.34847/nkl.2b0837xc",
+          "name": "AlexisProlRaM.xml",
+          "path": "daca26a85c3edebbd2d9ef9b48d25d250bb90fd1_AlexisProlRaM.xml",
+          "url": "https://api.nakala.fr/data/10.34847/nkl.2b0837xc/daca26a85c3edebbd2d9ef9b48d25d250bb90fd1",
+          "bytes": 25066,
+          "sha1": "daca26a85c3edebbd2d9ef9b48d25d250bb90fd1",
+          "sha256": "b54235d9fb807be6ddf2096fd2580f1b7655299ae6720f2e4cceb6187abfa95a"
+        }
+      ],
+      "skipped": []
+    }
+  ],
+  "errors": [],
+  "identifiers": [
+    "10.34847/nkl.422d4qq6",
+    "10.34847/nkl.953cu90o",
+    "10.34847/nkl.af360929",
+    "10.34847/nkl.9bcc76f7",
+    "10.34847/nkl.751a1469",
+    "10.34847/nkl.0dbd4j6v",
+    "10.34847/nkl.2f99gszy",
+    "10.34847/nkl.bfb79265",
+    "10.34847/nkl.dff6u8rs",
+    "10.34847/nkl.648457te",
+    "10.34847/nkl.6ae5qr5c",
+    "10.34847/nkl.d4029n9w",
+    "10.34847/nkl.7dfa18ky",
+    "10.34847/nkl.f30ao7o6",
+    "10.34847/nkl.9c0aglfv",
+    "10.34847/nkl.74d66vu0",
+    "10.34847/nkl.dc8984n7",
+    "10.34847/nkl.ceacjov7",
+    "10.34847/nkl.f57b23q4",
+    "10.34847/nkl.dbdb12yj",
+    "10.34847/nkl.9aadsffn",
+    "10.34847/nkl.8b237bwt",
+    "10.34847/nkl.9eeaco4j",
+    "10.34847/nkl.1e41e350",
+    "10.34847/nkl.afe49t0o",
+    "10.34847/nkl.f87ara6z",
+    "10.34847/nkl.9bc22j5d",
+    "10.34847/nkl.ba45x88s",
+    "10.34847/nkl.afa2z894",
+    "10.34847/nkl.b535yzo2",
+    "10.34847/nkl.eedfj70s",
+    "10.34847/nkl.f0df59um",
+    "10.34847/nkl.7af4r7nv",
+    "10.34847/nkl.7589rtfi",
+    "10.34847/nkl.837c3143",
+    "10.34847/nkl.5443624a",
+    "10.34847/nkl.9c5d327b",
+    "10.34847/nkl.42e06nx5",
+    "10.34847/nkl.289fbm08",
+    "10.34847/nkl.4fbf96c2",
+    "10.34847/nkl.ac79n6xq",
+    "10.34847/nkl.49fefla8",
+    "10.34847/nkl.0af1k30s",
+    "10.34847/nkl.ed664i29",
+    "10.34847/nkl.6b388id9",
+    "10.34847/nkl.4c0539z6",
+    "10.34847/nkl.92630s0p",
+    "10.34847/nkl.1d7av3je",
+    "10.34847/nkl.dfb27v81",
+    "10.34847/nkl.3cf826l8",
+    "10.34847/nkl.b71e8eus",
+    "10.34847/nkl.cedcus2w",
+    "10.34847/nkl.aa6b61y9",
+    "10.34847/nkl.558cd5pt",
+    "10.34847/nkl.3f0e8ioj",
+    "10.34847/nkl.0abavpd9",
+    "10.34847/nkl.afa206ms",
+    "10.34847/nkl.e4d2369t",
+    "10.34847/nkl.c9c81ul5",
+    "10.34847/nkl.2c72p8d6",
+    "10.34847/nkl.cec351oi",
+    "10.34847/nkl.7b11q6yo",
+    "10.34847/nkl.37a2q4iu",
+    "10.34847/nkl.03afsboc",
+    "10.34847/nkl.32fd0ho5",
+    "10.34847/nkl.aa50v9q6",
+    "10.34847/nkl.e4375465",
+    "10.34847/nkl.7015yg08",
+    "10.34847/nkl.53880se8",
+    "10.34847/nkl.24d97ixm",
+    "10.34847/nkl.83044d4b",
+    "10.34847/nkl.11cfomx6",
+    "10.34847/nkl.7f23c940",
+    "10.34847/nkl.bcb2o7tt",
+    "10.34847/nkl.2f683c5s",
+    "10.34847/nkl.34af7q17",
+    "10.34847/nkl.17a57o47",
+    "10.34847/nkl.f4fby86r",
+    "10.34847/nkl.29bdm1f6",
+    "10.34847/nkl.add73700",
+    "10.34847/nkl.37b089er",
+    "10.34847/nkl.faeebcnf",
+    "10.34847/nkl.4ec9qmgu",
+    "10.34847/nkl.28eb61ym",
+    "10.34847/nkl.a95a31c0",
+    "10.34847/nkl.b47cny05",
+    "10.34847/nkl.abb18883",
+    "10.34847/nkl.f4bf60v0",
+    "10.34847/nkl.9cafuiw9",
+    "10.34847/nkl.e15d3n43",
+    "10.34847/nkl.2c8fz0ry",
+    "10.34847/nkl.eda527iv",
+    "10.34847/nkl.3764kli3",
+    "10.34847/nkl.39bec375",
+    "10.34847/nkl.4865r68a",
+    "10.34847/nkl.1503sv9a",
+    "10.34847/nkl.6a8d0n5f",
+    "10.34847/nkl.3cc47izc",
+    "10.34847/nkl.ffcf0e15",
+    "10.34847/nkl.0faan7tq",
+    "10.34847/nkl.540b76y4",
+    "10.34847/nkl.19bbm590",
+    "10.34847/nkl.19d8kke3",
+    "10.34847/nkl.ea8b1104",
+    "10.34847/nkl.dbcc1dmo",
+    "10.34847/nkl.d834xuuo",
+    "10.34847/nkl.07af5m77",
+    "10.34847/nkl.0269735z",
+    "10.34847/nkl.80faksz3",
+    "10.34847/nkl.0c18j959",
+    "10.34847/nkl.ec2553q4",
+    "10.34847/nkl.6f8aryxb",
+    "10.34847/nkl.e2d7rwl6",
+    "10.34847/nkl.15041hh1",
+    "10.34847/nkl.d44d4o6f",
+    "10.34847/nkl.00008n3p",
+    "10.34847/nkl.dd17p18k",
+    "10.34847/nkl.2eb455u4",
+    "10.34847/nkl.f997i2cw",
+    "10.34847/nkl.ab5bx81c",
+    "10.34847/nkl.1d7di913",
+    "10.34847/nkl.4ea96xnk",
+    "10.34847/nkl.7e6327z2",
+    "10.34847/nkl.1dc28p00",
+    "10.34847/nkl.2b0fek68",
+    "10.34847/nkl.1fa520sn",
+    "10.34847/nkl.a10ct92c",
+    "10.34847/nkl.b31bd3oj",
+    "10.34847/nkl.56dfrgf2",
+    "10.34847/nkl.fcdfas7p",
+    "10.34847/nkl.2bffh5kx",
+    "10.34847/nkl.abfaa9c1",
+    "10.34847/nkl.e0cbk77i",
+    "10.34847/nkl.689ej8cd",
+    "10.34847/nkl.fca5848n",
+    "10.34847/nkl.e1a31q5g",
+    "10.34847/nkl.f31fb17k",
+    "10.34847/nkl.a55aoth6",
+    "10.34847/nkl.f7f963fz",
+    "10.34847/nkl.c47fw9b0",
+    "10.34847/nkl.ec7185r8",
+    "10.34847/nkl.9382r8ds",
+    "10.34847/nkl.215df441",
+    "10.34847/nkl.0e110prw",
+    "10.34847/nkl.8fbc8004",
+    "10.34847/nkl.779ekp22",
+    "10.34847/nkl.7c3a52x8",
+    "10.34847/nkl.84b16zc5",
+    "10.34847/nkl.a8178r8j",
+    "10.34847/nkl.2f8f9g8w",
+    "10.34847/nkl.c2868c3y",
+    "10.34847/nkl.2bfd2370",
+    "10.34847/nkl.fadcnf3b",
+    "10.34847/nkl.dcb60bl8",
+    "10.34847/nkl.d378a4l2",
+    "10.34847/nkl.df8c1c0k",
+    "10.34847/nkl.e5fc9s6e",
+    "10.34847/nkl.16beabfc",
+    "10.34847/nkl.e1733451",
+    "10.34847/nkl.ec8byys0",
+    "10.34847/nkl.cd5dio5e",
+    "10.34847/nkl.c6ae1426",
+    "10.34847/nkl.4dee4d8b",
+    "10.34847/nkl.0394g32i",
+    "10.34847/nkl.a2a5koj5",
+    "10.34847/nkl.2135yn36",
+    "10.34847/nkl.d568g1d9",
+    "10.34847/nkl.d3bd48f0",
+    "10.34847/nkl.bbfc1k15",
+    "10.34847/nkl.7bbe37x6",
+    "10.34847/nkl.cd9ery9h",
+    "10.34847/nkl.846ers85",
+    "10.34847/nkl.d5e4a0m1",
+    "10.34847/nkl.9a81x8fq",
+    "10.34847/nkl.e6e46754",
+    "10.34847/nkl.7c680kt9",
+    "10.34847/nkl.76a1nvhk",
+    "10.34847/nkl.436fe0jq",
+    "10.34847/nkl.1f02318k",
+    "10.34847/nkl.dc4c1s9m",
+    "10.34847/nkl.35ech83h",
+    "10.34847/nkl.ed99732g",
+    "10.34847/nkl.dc5eig8m",
+    "10.34847/nkl.cad77nu8",
+    "10.34847/nkl.9fd48i6x",
+    "10.34847/nkl.0032v4s0",
+    "10.34847/nkl.a4ddq367",
+    "10.34847/nkl.110ctj52",
+    "10.34847/nkl.879d4s17",
+    "10.34847/nkl.62ef72d7",
+    "10.34847/nkl.ab1ew0z7",
+    "10.34847/nkl.b8f4my0k",
+    "10.34847/nkl.9a0c078s",
+    "10.34847/nkl.2f7f5g77",
+    "10.34847/nkl.8077jvn0",
+    "10.34847/nkl.193a3o2j",
+    "10.34847/nkl.c1602em8",
+    "10.34847/nkl.059a3pnh",
+    "10.34847/nkl.b5db83g8",
+    "10.34847/nkl.af439t75",
+    "10.34847/nkl.d9df2sq4",
+    "10.34847/nkl.11a0k77s",
+    "10.34847/nkl.bdc8t16b",
+    "10.34847/nkl.6fe7kl29",
+    "10.34847/nkl.ddeax556",
+    "10.34847/nkl.cafd4j60",
+    "10.34847/nkl.0c5e8op2",
+    "10.34847/nkl.d17cr7tc",
+    "10.34847/nkl.d266x082",
+    "10.34847/nkl.91adot44",
+    "10.34847/nkl.2913p8ez",
+    "10.34847/nkl.63aad7m9",
+    "10.34847/nkl.c3a89n13",
+    "10.34847/nkl.fc7c329a",
+    "10.34847/nkl.ec7bvmfy",
+    "10.34847/nkl.7428bkfv",
+    "10.34847/nkl.f638e070",
+    "10.34847/nkl.91eeza91",
+    "10.34847/nkl.2b0837xc"
+  ]
+}
