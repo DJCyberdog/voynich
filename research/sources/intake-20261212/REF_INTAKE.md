@@ -1,0 +1,7 @@
+# ReF v1.0.2 — E078
+
+Source: https://zenodo.org/records/5793616 ; original archive `ReF-v1.0.2.tar.gz`, 143463482 bytes, SHA-256 `288a478d02de5796d14faa0b669879dc6bf67c47e2d7ee261815e15120b99f0e`. User library file ID `file_00000000380c821092dd67b6dd3bf497`. CC BY-SA 4.0 per included LICENSE and README. Cite Wegera, Klaus-Peter; Solms, Hans-Joachim; Demske, Ulrike; Dipper, Stefanie (2021). Referenzkorpus Frühneuhochdeutsch (1350–1650), Version 1.0. ISLRN 918-968-828-554-7.
+
+216 XML files (136 ReF.MLU CorA-XML, 54 ReF.RUB CorA-XML, 26 ReF.UP TigerXML), 3 documentation files. 1,525,636,310 uncompressed bytes. Original bytes in library, not in GitHub; direct transport fails DNS. Import may use ordered 64 MiB archive parts and SHA-256, with attribution intact. No paid LFS dependency.
+
+Actual E078 computation in VGM377 v0.4.13: 20 selected works, 10 conservative document groups, 288917 eligible source words, separate MI and CV exact 3633-window / 27266-transition matches; MI 0.0073016527919138674 bit; marginal entropy 1.3338639410056436 bit; CV gain 0.0032251780810506354 nat/transition. One negative CV fold. A second full run reproduced JSON byte for byte. Status ANALYZED; this refers to the specified comparison, not language identification. Frozen protocol unchanged; use editorial ASCII word forms, punctuation sentence proxies, and retain source/group exclusions. See VGM archive for code, full result and tests.
