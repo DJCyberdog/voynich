@@ -1,5 +1,9 @@
 # PROJECT VOYNICH
 
+## Scientific experiment outcomes (2026-12-13)
+
+[Binding status policy](docs/EXPERIMENT_STATUS_POLICY.md) · [Machine-readable schema](docs/experiment-status.schema.json) · [VGM/YLR mandatory programme checkpoint](research/methodology/VGM_YLR_COMPLETION_CHECKPOINT.md). Execution and scientific outcome are separate; negative and inconclusive results count as completed when the prescribed analysis is complete. Legacy records remain intact until individual evidence-based adjudication. This policy update does not rerun or close any experiment.
+
 ## Current integration checkpoint — 2026-11-25
 
 This consolidated branch contains the complete reviewed research stack #65–#91 (including historical PASS and NOT_MET results). The earlier proposed-status sections below are retained as dated history; this checkpoint supersedes their progress/next-step statements once merged to main. No experiment is independently rerun by the integration itself.
