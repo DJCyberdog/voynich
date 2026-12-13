@@ -1,0 +1,11 @@
+experiment_id,title,execution_status,scientific_outcome,preregistration,evidence,blocker
+VIG-01,Representation sensitivity,NOT_RUN,,,,Prospective protocol and qualified evaluation data required
+VIG-02,Productive morphology,NOT_RUN,,,,Prospective protocol and qualified evaluation data required
+VIG-03,Grammar induction,NOT_RUN,,,,Prospective protocol and qualified evaluation data required
+VIG-04,Finite-state generation,NOT_RUN,,,,Prospective protocol and qualified evaluation data required
+VIG-05,Word transformations,NOT_RUN,,,,Prospective protocol and qualified evaluation data required
+VIG-06,Hand invariance,NOT_RUN,,,,Prospective protocol and qualified evaluation data required
+VIG-07,Currier A/B invariance,NOT_RUN,,,,Prospective protocol and qualified evaluation data required
+VIG-08,Section invariance,NOT_RUN,,,,Prospective protocol and qualified evaluation data required
+VIG-09,Line structure,NOT_RUN,,,,Prospective protocol and qualified evaluation data required
+VIG-10,Integrated confirmatory model,NOT_RUN,,,,Prospective protocol and qualified evaluation data required

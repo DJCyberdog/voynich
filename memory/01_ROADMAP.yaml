@@ -1,6 +1,18 @@
 schema_version: 1
-updated: '2026-11-25'
+updated: '2026-12-13'
 priorities:
+  - id: RM-064
+    title: 'Franke 1.0 — mandatory integrated research release gate'
+    status: ACTIVE
+    next: 'Complete and individually adjudicate all 152 original VGM/YLR/HISP/GRP experiments, then SDR-01..12, then VIG-01..10 including every prospectively registered required subexperiment. No Franke 1.0 release or final dispatch before all gates and reproducibility audits pass. See research/methodology/FRANKE_1_0_RELEASE_GATE.md. No RC2 or automation changes.'
+  - id: RM-063
+    title: 'SDR — Schechter Decipherment Replication, mandatory before VIG'
+    status: WATCHING
+    next: 'After the 152 original mandatory IDs are completed and individually adjudicated, execute all SDR-01..12 and required subexperiments; preserve negative results and feed adjudicated outputs into VIG. See research/sdr/ROADMAP.md. No credit toward original 152.'
+  - id: RM-062
+    title: 'VIG — Voynich Invariant Grammar, independent research programme'
+    status: WATCHING
+    next: 'After the original 152 and SDR completion gates, audit existing EXP evidence, preregister leakage-safe designs, and execute VIG-01..10 and all required subexperiments before Franke 1.0. See research/vig/ROADMAP.md. No duplicate completion credit, RC2 or automation changes.'
   - id: RM-061
     title: 'EXP-0038b-g integrated evidence checkpoint; semantic validation blocked'
     status: ACTIVE

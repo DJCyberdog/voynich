@@ -4,6 +4,10 @@
 
 [Binding status policy](docs/EXPERIMENT_STATUS_POLICY.md) · [Machine-readable schema](docs/experiment-status.schema.json) · [VGM/YLR mandatory programme checkpoint](research/methodology/VGM_YLR_COMPLETION_CHECKPOINT.md). Execution and scientific outcome are separate; negative and inconclusive results count as completed when the prescribed analysis is complete. Legacy records remain intact until individual evidence-based adjudication. This policy update does not rerun or close any experiment.
 
+## Franke 1.0 research roadmap — owner decision 2026-12-13
+
+[Binding release gate](research/methodology/FRANKE_1_0_RELEASE_GATE.md) · [Research roadmap](memory/01_ROADMAP.yaml) · [SDR roadmap](research/sdr/ROADMAP.md) · [VIG roadmap](research/vig/ROADMAP.md). Required order: original 152 VGM/YLR/HISP/GRP experiments → 12 SDR work packages → 10 VIG work packages → integrated audit → Franke 1.0. All required subexperiments must be completed and scientifically adjudicated; 174 top-level entries are not a fixed total of atomic experiments. No release or final dispatch while incomplete; no new results or VRS release changes.
+
 ## Current integration checkpoint — 2026-11-25
 
 This consolidated branch contains the complete reviewed research stack #65–#91 (including historical PASS and NOT_MET results). The earlier proposed-status sections below are retained as dated history; this checkpoint supersedes their progress/next-step statements once merged to main. No experiment is independently rerun by the integration itself.

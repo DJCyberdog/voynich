@@ -17,3 +17,7 @@ Archives remain in the owner library; these hashes identify the exact local byte
 Source intake branch: [research/franke-source-intake-20261212](https://github.com/DJCyberdog/voynich/tree/research/franke-source-intake-20261212). ReF archive parts are present at [fda6411](https://github.com/DJCyberdog/voynich/commit/fda6411124e6fce76dcf7663566c6f5da4abbece); BFM2022 is present at [aab3efe](https://github.com/DJCyberdog/voynich/commit/aab3efeab0dd0f5a6649dbf7ea7fe0b3b8193d9f). No data branch merge or RC2 change is needed for this policy update.
 
 Next manual research release: VGM v0.4.14 / YLR v0.12. Execute outstanding mandatory work, adjudicate every experiment individually, and synchronize PDF, register and roadmap. See [scientific status policy](../../docs/EXPERIMENT_STATUS_POLICY.md).
+
+## Subsequent owner release decision — 2026-12-13
+
+This historical 152-ID checkpoint remains intact and is the first mandatory phase, not the final release criterion. Complete and adjudicate the original programme, then [SDR](../sdr/ROADMAP.md), then [VIG](../vig/ROADMAP.md). All are prerequisites for [Franke 1.0](FRANKE_1_0_RELEASE_GATE.md). Synchronize the expanded gate into subsequent owner-library working releases; do not rewrite historical archive bytes, protocols or status. No numerical status update is claimed here.

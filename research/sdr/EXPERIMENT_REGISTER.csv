@@ -1,0 +1,13 @@
+experiment_id,title,execution_status,scientific_outcome,preregistration,evidence,blocker
+SDR-01,Coverage replication,NOT_RUN,,,,Prospective protocol and qualified evaluation data required
+SDR-02,Glossary audit,NOT_RUN,,,,Prospective protocol and qualified evaluation data required
+SDR-03,Substitution and null-sign consistency,NOT_RUN,,,,Prospective protocol and qualified evaluation data required
+SDR-04,Rule-only decoding,NOT_RUN,,,,Prospective protocol and qualified evaluation data required
+SDR-05,Leakage-safe holdout,NOT_RUN,,,,Prospective protocol and qualified evaluation data required
+SDR-06,Semantic placebo,NOT_RUN,,,,Prospective protocol and qualified evaluation data required
+SDR-07,Structural nulls,NOT_RUN,,,,Prospective protocol and qualified evaluation data required
+SDR-08,Syntax and ordering,NOT_RUN,,,,Prospective protocol and qualified evaluation data required
+SDR-09,Historical comparators,NOT_RUN,,,,Prospective protocol and qualified evaluation data required
+SDR-10,Reverse encoding and VGM interface,NOT_RUN,,,,Prospective protocol and qualified evaluation data required
+SDR-11,Botanical and semantic anchors,NOT_RUN,,,,Prospective protocol and qualified evaluation data required
+SDR-12,Kabbalistic and numerical claims,NOT_RUN,,,,Prospective protocol and qualified evaluation data required
