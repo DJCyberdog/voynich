@@ -1,0 +1,84 @@
+{
+  "version": 1,
+  "qualification": "CANDIDATE_ONLY; actual implementation, rights, parameterization and qualification per protocol required",
+  "records": [
+    {
+      "id": "MOD-LANG",
+      "family": "Historical natural language",
+      "locator": null,
+      "status": "INTAKE_REQUIRED"
+    },
+    {
+      "id": "MOD-MARKOV",
+      "family": "Markov/variable-order generators",
+      "locator": "research/scripts/exp0035_competing_generators.py",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "MOD-TIMM",
+      "family": "Timm-Schinner",
+      "locator": null,
+      "status": "INTAKE_REQUIRED"
+    },
+    {
+      "id": "MOD-COPY",
+      "family": "Copy/edit",
+      "locator": "research/scripts/exp0028_eva_generative_copy_channel.py",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "MOD-POS",
+      "family": "Position and line-aware nulls",
+      "locator": "research/experiments/2026-11-06_EXP-0018_position-length-null-controls.md",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "MOD-NAIBBE",
+      "family": "Naibbe cipher",
+      "locator": null,
+      "status": "INTAKE_REQUIRED"
+    },
+    {
+      "id": "MOD-ABBR",
+      "family": "Historical abbreviation systems",
+      "locator": null,
+      "status": "INTAKE_REQUIRED"
+    },
+    {
+      "id": "MOD-HOM",
+      "family": "Homophonic substitution",
+      "locator": null,
+      "status": "INTAKE_REQUIRED"
+    },
+    {
+      "id": "MOD-NOTATION",
+      "family": "Functional notation",
+      "locator": null,
+      "status": "INTAKE_REQUIRED"
+    },
+    {
+      "id": "MOD-FRANKE",
+      "family": "Franke generator",
+      "locator": "research/experiments/2026-11-05_EXP-0012_vgm377-null-baseline.md",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "MOD-SDR",
+      "family": "Schechter candidate generator",
+      "locator": "research/sdr/ROADMAP.md",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "MOD-VIG",
+      "family": "VIG candidate grammar",
+      "locator": "research/vig/ROADMAP.md",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "MOD-COMPOSE",
+      "family": "Existing productive subword comparator",
+      "locator": "research/scripts/exp0033_composition.py",
+      "status": "CANDIDATE"
+    }
+  ]
+}

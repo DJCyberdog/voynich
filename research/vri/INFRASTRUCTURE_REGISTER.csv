@@ -1,0 +1,11 @@
+package_id,title,execution_status,acceptance_evidence,blocker
+VRI-01,Source and provenance registry,NOT_RUN,,Operational implementation and acceptance evidence pending
+VRI-02,Corpus management,NOT_RUN,,Operational implementation and acceptance evidence pending
+VRI-03,Transcription normalization,NOT_RUN,,Operational implementation and acceptance evidence pending
+VRI-04,Statistical library,NOT_RUN,,Operational implementation and acceptance evidence pending
+VRI-05,Generative model library,NOT_RUN,,Operational implementation and acceptance evidence pending
+VRI-06,Cross-validation,NOT_RUN,,Operational implementation and acceptance evidence pending
+VRI-07,Exposure and holdout management,NOT_RUN,,Operational implementation and acceptance evidence pending
+VRI-08,Research integrity checks,NOT_RUN,,Operational implementation and acceptance evidence pending
+VRI-09,Dependencies and content-addressed cache,NOT_RUN,,Operational implementation and acceptance evidence pending
+VRI-10,Report and archive assembly,NOT_RUN,,Operational implementation and acceptance evidence pending

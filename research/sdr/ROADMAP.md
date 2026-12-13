@@ -4,7 +4,7 @@ Owner decision 2026-12-13. Version 0.1-plan; no experiment executed. Audit and i
 
 ## Mandatory order and scope
 
-Complete and individually adjudicate the original 152 VGM/YLR/HISP/GRP IDs first, then all SDR packages and their required preregistered subexperiments, then [VIG](../vig/ROADMAP.md). SDR is an independent ledger, no credit toward the 152. All three phases are required by the [Franke 1.0 release gate](../methodology/FRANKE_1_0_RELEASE_GATE.md). No RC2 changes, automation or dispatch. Audit author claims in their exact scope; separate glossary coverage, cryptographic accuracy, linguistic plausibility and independent semantic evidence. A reported numerical value is not a verified observation until reproduced or otherwise qualified.
+Complete and individually adjudicate the original 152 VGM/YLR/HISP/GRP IDs first, then all SDR packages and their required preregistered subexperiments, then [VIG](../vig/ROADMAP.md). SDR is an independent ledger, no credit toward the 152. VMI follows VIG; all four scientific phases, ten VRI operational deliverables and integrated audit are required by the [Franke 1.0 release gate](../methodology/FRANKE_1_0_RELEASE_GATE.md). No RC2 changes, automation or dispatch. Audit author claims in their exact scope; separate glossary coverage, cryptographic accuracy, linguistic plausibility and independent semantic evidence. A reported numerical value is not a verified observation until reproduced or otherwise qualified.
 
 ## Twelve required work packages
 

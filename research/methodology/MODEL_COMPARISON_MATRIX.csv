@@ -1,0 +1,13 @@
+dimension,metric,unit_or_scope,qualification
+information_theory,entropy and MI,bits per specified unit,same estimator and cohort
+graphotactics,conditional transition prediction,bits per glyph,fixed unit mapping
+morphology,productive composition,held-out novel type loss,train-only induction
+sequence,Markov gain,nats per transition,same cohort and baseline
+lexicon,frequency and OOV generalization,coverage and loss,type and token separately
+layout,position and line effects,effect size with uncertainty,matched controls
+invariance,cross-domain transfer,loss difference on same cohort,predeclared equivalence margin
+complexity,MDL and parameter count,bits and effective parameters,same encoding accounting
+cryptography,reversibility and collision rate,fraction and uncertainty,known plaintext truth where required
+semantics,independent specific predictions,blinded adjudicated outcomes,not proxy coverage
+robustness,witness and sampling sensitivity,effect and uncertainty,same leaf not independent
+falsifiability,prespecified rejection gates,scoped decision,no retroactive thresholds

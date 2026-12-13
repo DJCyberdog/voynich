@@ -21,3 +21,7 @@ Next manual research release: VGM v0.4.14 / YLR v0.12. Execute outstanding manda
 ## Subsequent owner release decision — 2026-12-13
 
 This historical 152-ID checkpoint remains intact and is the first mandatory phase, not the final release criterion. Complete and adjudicate the original programme, then [SDR](../sdr/ROADMAP.md), then [VIG](../vig/ROADMAP.md). All are prerequisites for [Franke 1.0](FRANKE_1_0_RELEASE_GATE.md). Synchronize the expanded gate into subsequent owner-library working releases; do not rewrite historical archive bytes, protocols or status. No numerical status update is claimed here.
+
+## Roadmap 2.0 owner decision — 2026-12-13
+
+The preceding historical checkpoint remains unchanged. The current [release gate](FRANKE_1_0_RELEASE_GATE.md) now requires original 152 → SDR → VIG → [VMI](../vmi/ROADMAP.md), all 10 [VRI](../vri/ROADMAP.md) infrastructure acceptances, prospective final validation and integrated audit. See [execution contract](ROADMAP_2_EXECUTION.md) and propagate to next working archives; no historical archive rewrite, numerical progress or scientific outcome asserted.
