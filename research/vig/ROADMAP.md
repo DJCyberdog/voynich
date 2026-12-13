@@ -13,7 +13,7 @@ Keep the mandatory 152 original IDs intact: E001–E100 (100), YLR-01–28 (28),
 The independent EXP programme already investigated parts of this question. Before fitting anything, reconcile data, code, scope, splits and negative results. In particular:
 
 - [EXP-0025](../experiments/2026-11-13_EXP-0025_masked_eva_bridge_result.md): internal-EVA structure; independent physical-leaf validation remains important.
-- [EXP-0028](../experiments/2026-11-24_EXP-0028_report.md): copy/edit comparator.
+- [EXP-0028](../experiments/2026-11-22_EXP-0028_report.md): copy/edit comparator.
 - [EXP-0032](../experiments/2026-11-24_EXP-0032_report.md): fixed whole-word templates failed the OOV gate; preserve sensitivity failures (0032b/c).
 - [EXP-0033](../experiments/2026-11-24_EXP-0033_report.md): productive subword composition passed its scoped OOV criteria.
 - [EXP-0034](../experiments/2026-11-24_EXP-0034_report.md): Currier A/B transfer NOT_MET; cross vs own penalties +1.582186 / +0.704198 nats/word exceeded the frozen .50 ceiling. This is evidence against that particular transfer model, not against all shared grammars.
