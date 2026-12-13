@@ -1,0 +1,27 @@
+{
+  "source": "https://zenodo.org/records/5793616",
+  "original": "ReF-v1.0.2.tar.gz",
+  "bytes": 143463482,
+  "sha256": "288a478d02de5796d14faa0b669879dc6bf67c47e2d7ee261815e15120b99f0e",
+  "license": "CC BY-SA 4.0",
+  "parts": [
+    {
+      "file": "ReF-v1.0.2.tar.gz.part01",
+      "bytes": 67108864,
+      "sha256": "903240dc32ab4bd35a09baf48bce51a352eb87caee93e02e4bba5fc5030f1872"
+    },
+    {
+      "file": "ReF-v1.0.2.tar.gz.part02",
+      "bytes": 67108864,
+      "sha256": "889a4063d3a65bbf2c45a6df61ca8aaaf5e1397980ac6faf8c2036d29c502ef1"
+    },
+    {
+      "file": "ReF-v1.0.2.tar.gz.part03",
+      "bytes": 9245754,
+      "sha256": "4a7a3e5a860bb143357b896dd99ef58c727e137d3926f1bcbfca9c67b7a8145a"
+    }
+  ],
+  "xml_files": 216,
+  "other_files": 3,
+  "citation": "Wegera, Klaus-Peter; Solms, Hans-Joachim; Demske, Ulrike; Dipper, Stefanie (2021). Referenzkorpus Frühneuhochdeutsch (1350–1650), Version 1.0. ISLRN 918-968-828-554-7."
+}
