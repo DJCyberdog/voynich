@@ -1,0 +1,144 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Adjudicated research experiment status",
+  "type": "object",
+  "required": [
+    "id",
+    "execution_status",
+    "scientific_outcome",
+    "protocol_ref",
+    "evidence_refs",
+    "decision_basis",
+    "result_summary",
+    "limitations"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "execution_status": {
+      "enum": [
+        "COMPLETED",
+        "INCOMPLETE",
+        "NOT_RUN"
+      ]
+    },
+    "scientific_outcome": {
+      "enum": [
+        "REPRODUCED",
+        "NOT REPRODUCED",
+        "SUPPORTED",
+        "PARTIALLY SUPPORTED",
+        "NOT SUPPORTED",
+        "REFUTED",
+        "INCONCLUSIVE",
+        "CHARACTERIZED",
+        null
+      ]
+    },
+    "legacy_status": {
+      "type": "string"
+    },
+    "classification_pending": {
+      "type": "boolean",
+      "default": false
+    },
+    "protocol_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidence_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "decision_basis": {
+      "type": "string",
+      "minLength": 1
+    },
+    "result_summary": {
+      "type": "string",
+      "minLength": 1
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "blockers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "prerequisite",
+          "evidence",
+          "next_action"
+        ],
+        "properties": {
+          "prerequisite": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence": {
+            "type": "string",
+            "minLength": 1
+          },
+          "next_action": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "execution_status": {
+            "const": "COMPLETED"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "scientific_outcome": {
+            "enum": [
+              "REPRODUCED",
+              "NOT REPRODUCED",
+              "SUPPORTED",
+              "PARTIALLY SUPPORTED",
+              "NOT SUPPORTED",
+              "REFUTED",
+              "INCONCLUSIVE",
+              "CHARACTERIZED"
+            ]
+          },
+          "evidence_refs": {
+            "minItems": 1
+          },
+          "classification_pending": {
+            "const": false
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "scientific_outcome": {
+            "const": null
+          },
+          "classification_pending": {
+            "const": false
+          }
+        }
+      }
+    }
+  ],
+  "additionalProperties": true
+}
