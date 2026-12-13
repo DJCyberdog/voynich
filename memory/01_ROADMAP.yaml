@@ -1,6 +1,10 @@
 schema_version: 1
-updated: '2026-11-25'
+updated: '2026-12-13'
 priorities:
+  - id: RM-062
+    title: 'VIG — Voynich Invariant Grammar, independent research programme'
+    status: WATCHING
+    next: 'Owner-approved roadmap addition 2026-12-13. Preserve the mandatory 152-ID VGM/YLR/HISP/GRP programme and all prior EXP outcomes; VIG has its own VIG-01..10 ledger and no completion credit in the 152. After the mandatory completion gate or separate owner approval, audit EXP-0025 and EXP-0028..0037 evidence, freeze a leakage-safe prospective design, and test shared vs domain-specific generation with strong matched controls. See research/vig/ROADMAP.md. No RC2, automation, or semantic claims.'
   - id: RM-061
     title: 'EXP-0038b-g integrated evidence checkpoint; semantic validation blocked'
     status: ACTIVE
