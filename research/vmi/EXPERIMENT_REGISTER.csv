@@ -1,0 +1,9 @@
+experiment_id,title,execution_status,scientific_outcome,preregistration,evidence,blocker
+VMI-01,Joint statistical resemblance,NOT_RUN,,,,Prospective protocol and qualified evaluation data required
+VMI-02,Discriminating diagnostics,NOT_RUN,,,,Prospective protocol and qualified evaluation data required
+VMI-03,False classification,NOT_RUN,,,,Prospective protocol and qualified evaluation data required
+VMI-04,Encrypted natural language,NOT_RUN,,,,Prospective protocol and qualified evaluation data required
+VMI-05,Nonsemantic generation,NOT_RUN,,,,Prospective protocol and qualified evaluation data required
+VMI-06,Blind mechanism recovery,NOT_RUN,,,,Prospective protocol and qualified evaluation data required
+VMI-07,Complexity-matched comparison,NOT_RUN,,,,Prospective protocol and qualified evaluation data required
+VMI-08,Limits of identifiability,NOT_RUN,,,,Prospective protocol and qualified evaluation data required

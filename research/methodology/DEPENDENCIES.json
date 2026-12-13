@@ -1,0 +1,526 @@
+{
+  "version": "2.0",
+  "owner_decision": "2026-12-13",
+  "scope_frozen": true,
+  "scientific_top_level_count": 182,
+  "infrastructure_count": 10,
+  "phases": [
+    {
+      "id": "ORIGINAL",
+      "ids": [
+        "E001",
+        "E002",
+        "E003",
+        "E004",
+        "E005",
+        "E006",
+        "E007",
+        "E008",
+        "E009",
+        "E010",
+        "E011",
+        "E012",
+        "E013",
+        "E014",
+        "E015",
+        "E016",
+        "E017",
+        "E018",
+        "E019",
+        "E020",
+        "E021",
+        "E022",
+        "E023",
+        "E024",
+        "E025",
+        "E026",
+        "E027",
+        "E028",
+        "E029",
+        "E030",
+        "E031",
+        "E032",
+        "E033",
+        "E034",
+        "E035",
+        "E036",
+        "E037",
+        "E038",
+        "E039",
+        "E040",
+        "E041",
+        "E042",
+        "E043",
+        "E044",
+        "E045",
+        "E046",
+        "E047",
+        "E048",
+        "E049",
+        "E050",
+        "E051",
+        "E052",
+        "E053",
+        "E054",
+        "E055",
+        "E056",
+        "E057",
+        "E058",
+        "E059",
+        "E060",
+        "E061",
+        "E062",
+        "E063",
+        "E064",
+        "E065",
+        "E066",
+        "E067",
+        "E068",
+        "E069",
+        "E070",
+        "E071",
+        "E072",
+        "E073",
+        "E074",
+        "E075",
+        "E076",
+        "E077",
+        "E078",
+        "E079",
+        "E080",
+        "E081",
+        "E082",
+        "E083",
+        "E084",
+        "E085",
+        "E086",
+        "E087",
+        "E088",
+        "E089",
+        "E090",
+        "E091",
+        "E092",
+        "E093",
+        "E094",
+        "E095",
+        "E096",
+        "E097",
+        "E098",
+        "E099",
+        "E100",
+        "YLR-01",
+        "YLR-02",
+        "YLR-03",
+        "YLR-04",
+        "YLR-05",
+        "YLR-06",
+        "YLR-07",
+        "YLR-08",
+        "YLR-09",
+        "YLR-10",
+        "YLR-11",
+        "YLR-12",
+        "YLR-13",
+        "YLR-14",
+        "YLR-15",
+        "YLR-16",
+        "YLR-17",
+        "YLR-18",
+        "YLR-19",
+        "YLR-20",
+        "YLR-21",
+        "YLR-22",
+        "YLR-23",
+        "YLR-24",
+        "YLR-25",
+        "YLR-26",
+        "YLR-27",
+        "YLR-28",
+        "HISP-01",
+        "HISP-02",
+        "HISP-03",
+        "HISP-04",
+        "HISP-05",
+        "HISP-06",
+        "HISP-07",
+        "HISP-08",
+        "GRP-01",
+        "GRP-02",
+        "GRP-03",
+        "GRP-04",
+        "GRP-05",
+        "GRP-06",
+        "GRP-07",
+        "GRP-08",
+        "GRP-09",
+        "GRP-10",
+        "GRP-11",
+        "GRP-12",
+        "HISP×GRP-01",
+        "HISP×GRP-02",
+        "HISP×GRP-03",
+        "HISP×GRP-04"
+      ],
+      "after": []
+    },
+    {
+      "id": "SDR",
+      "ids": [
+        "SDR-01",
+        "SDR-02",
+        "SDR-03",
+        "SDR-04",
+        "SDR-05",
+        "SDR-06",
+        "SDR-07",
+        "SDR-08",
+        "SDR-09",
+        "SDR-10",
+        "SDR-11",
+        "SDR-12"
+      ],
+      "after": [
+        "ORIGINAL"
+      ]
+    },
+    {
+      "id": "VIG",
+      "ids": [
+        "VIG-01",
+        "VIG-02",
+        "VIG-03",
+        "VIG-04",
+        "VIG-05",
+        "VIG-06",
+        "VIG-07",
+        "VIG-08",
+        "VIG-09",
+        "VIG-10"
+      ],
+      "after": [
+        "SDR"
+      ]
+    },
+    {
+      "id": "VMI",
+      "ids": [
+        "VMI-01",
+        "VMI-02",
+        "VMI-03",
+        "VMI-04",
+        "VMI-05",
+        "VMI-06",
+        "VMI-07",
+        "VMI-08"
+      ],
+      "after": [
+        "VIG"
+      ]
+    }
+  ],
+  "original_priority": "Ready outstanding E076–E100 first; then other ready original IDs. Exact prerequisites from frozen protocols/ledgers; resolve unknown prerequisites before execution, never infer from ID order.",
+  "original_ledger": "Owner-library VGM/YLR frozen ledgers; no status imported in this manifest",
+  "original_dependency_resolution": "For each original ID, attach exact frozen protocol, data qualification and prerequisite refs in run manifest; phase/order only here; unknown is not no dependency.",
+  "infrastructure": [
+    {
+      "id": "VRI-01",
+      "depends_on": [],
+      "acceptance": "Versioned source identifiers; exact bytes and SHA-256; origin/edition/date; rights and access; immutable claim and lineage records; source audit and a reproducible manifest."
+    },
+    {
+      "id": "VRI-02",
+      "depends_on": [
+        "VRI-01"
+      ],
+      "acceptance": "Qualified corpus manifests and reusable read-only loaders; preserve source-specific boundaries and metadata; independent parity check against original sources."
+    },
+    {
+      "id": "VRI-03",
+      "depends_on": [
+        "VRI-01",
+        "VRI-02"
+      ],
+      "acceptance": "Versioned loss-aware parsing and normalization adapters; uncertain boundaries, labels and glyph units retained; golden fixtures and round-trip or explicit loss accounting."
+    },
+    {
+      "id": "VRI-04",
+      "depends_on": [
+        "VRI-01"
+      ],
+      "acceptance": "Common tested implementations and units for entropy, MI, prediction loss, effect sizes, uncertainty and multiplicity; verify exact parity for frozen protocol adapters before reuse."
+    },
+    {
+      "id": "VRI-05",
+      "depends_on": [
+        "VRI-01",
+        "VRI-04"
+      ],
+      "acceptance": "Versioned model interfaces and independently reviewed implementations with deterministic seeds, positive recovery, matched controls and complexity accounting; qualify each required comparator or record blocker."
+    },
+    {
+      "id": "VRI-06",
+      "depends_on": [
+        "VRI-02",
+        "VRI-03",
+        "VRI-04"
+      ],
+      "acceptance": "Group-aware nested CV and comparable cohorts; train-only transforms, no leakage, reproducible folds; test group disjointness and reference parity."
+    },
+    {
+      "id": "VRI-07",
+      "depends_on": [
+        "VRI-01",
+        "VRI-02",
+        "VRI-03"
+      ],
+      "acceptance": "Audit all known data exposures; freeze group assignments and hashes, custody and access logs; seal prospective final evaluation; demonstrate isolation and document unavailable independent evidence."
+    },
+    {
+      "id": "VRI-08",
+      "depends_on": [
+        "VRI-01",
+        "VRI-04",
+        "VRI-06",
+        "VRI-07"
+      ],
+      "acceptance": "Manually invoked schema, dependency, leakage, evidence, reproducibility and report checks; positive and deliberately invalid fixtures; no scheduled automation or RC2 change."
+    },
+    {
+      "id": "VRI-09",
+      "depends_on": [
+        "VRI-01",
+        "VRI-07"
+      ],
+      "acceptance": "Explicit dependency map and protocol-specific child dependencies; immutable content-addressed artifacts keyed by source/protocol/code/env/split/seed/config; stale-key and cross-split rejection tests."
+    },
+    {
+      "id": "VRI-10",
+      "depends_on": [
+        "VRI-08",
+        "VRI-09"
+      ],
+      "acceptance": "Versioned reproducible report/registry assembly, cross-check numerical claims and hashes; test archive verification and regeneration on actual evidence before final release."
+    }
+  ],
+  "packages": [
+    {
+      "id": "SDR-01",
+      "depends_on": []
+    },
+    {
+      "id": "SDR-02",
+      "depends_on": [
+        "SDR-01"
+      ]
+    },
+    {
+      "id": "SDR-03",
+      "depends_on": [
+        "SDR-02"
+      ]
+    },
+    {
+      "id": "SDR-04",
+      "depends_on": [
+        "SDR-03"
+      ]
+    },
+    {
+      "id": "SDR-05",
+      "depends_on": [
+        "SDR-02",
+        "SDR-03"
+      ]
+    },
+    {
+      "id": "SDR-06",
+      "depends_on": [
+        "SDR-02",
+        "SDR-05"
+      ]
+    },
+    {
+      "id": "SDR-07",
+      "depends_on": [
+        "SDR-01",
+        "SDR-05"
+      ]
+    },
+    {
+      "id": "SDR-08",
+      "depends_on": [
+        "SDR-05",
+        "SDR-06"
+      ]
+    },
+    {
+      "id": "SDR-09",
+      "depends_on": []
+    },
+    {
+      "id": "SDR-10",
+      "depends_on": [
+        "SDR-03",
+        "SDR-09"
+      ]
+    },
+    {
+      "id": "SDR-11",
+      "depends_on": [
+        "SDR-05"
+      ]
+    },
+    {
+      "id": "SDR-12",
+      "depends_on": [
+        "SDR-01"
+      ]
+    },
+    {
+      "id": "VIG-01",
+      "depends_on": []
+    },
+    {
+      "id": "VIG-02",
+      "depends_on": [
+        "VIG-01"
+      ]
+    },
+    {
+      "id": "VIG-03",
+      "depends_on": [
+        "VIG-01",
+        "VIG-02"
+      ]
+    },
+    {
+      "id": "VIG-04",
+      "depends_on": [
+        "VIG-01",
+        "VIG-02"
+      ]
+    },
+    {
+      "id": "VIG-05",
+      "depends_on": [
+        "VIG-01"
+      ]
+    },
+    {
+      "id": "VIG-06",
+      "depends_on": [
+        "VIG-03"
+      ]
+    },
+    {
+      "id": "VIG-07",
+      "depends_on": [
+        "VIG-03"
+      ]
+    },
+    {
+      "id": "VIG-08",
+      "depends_on": [
+        "VIG-03"
+      ]
+    },
+    {
+      "id": "VIG-09",
+      "depends_on": [
+        "VIG-03",
+        "VIG-05"
+      ]
+    },
+    {
+      "id": "VIG-10",
+      "depends_on": [
+        "VIG-02",
+        "VIG-03",
+        "VIG-04",
+        "VIG-05",
+        "VIG-06",
+        "VIG-07",
+        "VIG-08",
+        "VIG-09"
+      ]
+    },
+    {
+      "id": "VMI-01",
+      "depends_on": []
+    },
+    {
+      "id": "VMI-02",
+      "depends_on": [
+        "VMI-01"
+      ]
+    },
+    {
+      "id": "VMI-03",
+      "depends_on": [
+        "VMI-02"
+      ]
+    },
+    {
+      "id": "VMI-04",
+      "depends_on": [
+        "VMI-03"
+      ]
+    },
+    {
+      "id": "VMI-05",
+      "depends_on": [
+        "VMI-03"
+      ]
+    },
+    {
+      "id": "VMI-06",
+      "depends_on": [
+        "VMI-03",
+        "VMI-04",
+        "VMI-05"
+      ]
+    },
+    {
+      "id": "VMI-07",
+      "depends_on": [
+        "VMI-01",
+        "VMI-02"
+      ]
+    },
+    {
+      "id": "VMI-08",
+      "depends_on": [
+        "VMI-01",
+        "VMI-02",
+        "VMI-03",
+        "VMI-04",
+        "VMI-05",
+        "VMI-06",
+        "VMI-07"
+      ]
+    }
+  ],
+  "shared_requirements": {
+    "all_new_empirical": [
+      "VRI-01",
+      "VRI-02",
+      "VRI-03",
+      "VRI-07",
+      "VRI-09"
+    ],
+    "as_applicable": {
+      "statistics": "VRI-04",
+      "generators": "VRI-05",
+      "grouped_validation": "VRI-06",
+      "integrity_checks": "VRI-08"
+    },
+    "note": "Gate relevant implementation/qualification before use, not all VRI packages before first experiment. VRI-10 final assembly does not depend on completed scientific results as a software capability; final release separately requires actual full audit. Frozen original protocols override new optional comparison adapters; unresolved conflict blocks, no retroactive changes."
+  },
+  "release": {
+    "requires_all_phases": true,
+    "requires_all_infrastructure": true,
+    "requires_all_required_children": true,
+    "requires_integrated_audit": true,
+    "requires_final_validation": true
+  }
+}

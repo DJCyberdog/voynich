@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "qualification": "CANDIDATE_ONLY; actual bytes, rights, hashes, group support and protocol parity not asserted",
+  "records": [
+    {
+      "id": "CORPUS-VOY-ZL",
+      "family": "Voynich transcription ZL",
+      "locator": "research/experiments/2026-11-24_EXP-0036_report.md",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "CORPUS-VOY-IT",
+      "family": "Takahashi EVA",
+      "locator": "research/experiments/2026-11-24_EXP-0036_report.md",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "CORPUS-VOY-GC",
+      "family": "Claston/native STA1",
+      "locator": "research/experiments/2026-11-24_EXP-0036a_native_report.md",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "CORPUS-REF",
+      "family": "Historical German ReF",
+      "locator": "https://github.com/DJCyberdog/voynich/commit/fda6411124e6fce76dcf7663566c6f5da4abbece",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "CORPUS-BFM",
+      "family": "Historical French BFM2022",
+      "locator": "https://github.com/DJCyberdog/voynich/commit/aab3efeab0dd0f5a6649dbf7ea0b3b8193d9f",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "CORPUS-PROIEL",
+      "family": "PROIEL / historical language comparisons",
+      "locator": "https://github.com/UniversalDependencies/UD_Old_Church_Slavonic-PROIEL",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "CORPUS-INTAKE-1",
+      "family": "Latin medical and nonmedical",
+      "locator": null,
+      "status": "INTAKE_REQUIRED"
+    },
+    {
+      "id": "CORPUS-INTAKE-2",
+      "family": "Occitan medical and nonmedical",
+      "locator": null,
+      "status": "INTAKE_REQUIRED"
+    },
+    {
+      "id": "CORPUS-INTAKE-3",
+      "family": "Hebrew medical and nonmedical",
+      "locator": null,
+      "status": "INTAKE_REQUIRED"
+    },
+    {
+      "id": "CORPUS-INTAKE-4",
+      "family": "Other frozen-protocol historical corpora",
+      "locator": null,
+      "status": "INTAKE_REQUIRED"
+    }
+  ]
+}
