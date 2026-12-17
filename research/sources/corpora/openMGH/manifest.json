@@ -1,0 +1,37 @@
+{
+  "source": "Monumenta Germaniae Historica / Bayerische Staatsbibliothek, openMGH",
+  "source_index_url": "https://www.mgh.de/de/mgh-digital/openmgh/verfuegbare-baende",
+  "source_download_base": "https://data.mgh.de/openmgh/",
+  "intake_date": "2026-12-17",
+  "artifact": {
+    "filename": "openMGH.zip",
+    "bytes": 39650733,
+    "sha256": "8846329f9781dbcb8861343a252f6d7af0eb1cb5f07a46d68ce9fecd04278653",
+    "raw_repository_status": "NOT_UPLOADED",
+    "suggested_release_tag": "openmgh-source-20261217"
+  },
+  "verification": {
+    "outer_zip_crc": "PASS",
+    "inner_zip_count": 153,
+    "inner_zip_crc_pass": 153,
+    "manifest_rows": 153,
+    "manifest_size_and_sha256_matches": 153,
+    "xml_parse_pass": 153,
+    "xml_root_counts": {
+      "TEI": 140,
+      "teiCorpus": 13
+    },
+    "embedded_manifest": {
+      "path": "openMGH/manifest.csv",
+      "bytes": 28792,
+      "sha256": "f512b6762f9f531ea246faddf25a31a0ca2003623cc7ee89cbbcb5ec69cd9423"
+    },
+    "embedded_index": {
+      "path": "openMGH/source-index.html",
+      "bytes": 94906,
+      "sha256": "68d14eb0e95997cd4d267e49f814bef87252786aa9f37a81c17b10ee33479094"
+    }
+  },
+  "rights": "All 153 XML files contain CC BY 4.0 licence notices covering the annotations added by MGH and BSB. Preserve individual edition notices and attribution; do not generalize this licence to all underlying edition materials.",
+  "scientific_qualification": "Intake integrity only; E076 remains subject to historical language, edition date, genre, text-layer and independent-document qualification. No experimental result or status is changed."
+}
