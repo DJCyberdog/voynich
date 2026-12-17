@@ -7,8 +7,17 @@
     "filename": "openMGH.zip",
     "bytes": 39650733,
     "sha256": "8846329f9781dbcb8861343a252f6d7af0eb1cb5f07a46d68ce9fecd04278653",
-    "raw_repository_status": "NOT_UPLOADED",
-    "suggested_release_tag": "openmgh-source-20261217"
+    "raw_repository_status": "RELEASE_ASSET_DIGEST_MATCHED",
+    "suggested_release_tag": "openmgh-source-20261217",
+    "release": {
+      "tag": "openmgh-source-20261217",
+      "url": "https://github.com/DJCyberdog/voynich/releases/tag/openmgh-source-20261217",
+      "asset_url": "https://github.com/DJCyberdog/voynich/releases/download/openmgh-source-20261217/openMGH.zip",
+      "asset_id": 896544426,
+      "bytes": 39650733,
+      "github_reported_digest": "sha256:8846329f9781dbcb8861343a252f6d7af0eb1cb5f07a46d68ce9fecd04278653",
+      "verification": "GitHub-reported size and SHA-256 match independently checked local original; remote bytes not independently downloaded and rehashed."
+    }
   },
   "verification": {
     "outer_zip_crc": "PASS",
